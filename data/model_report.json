@@ -1,0 +1,5523 @@
+{
+ "generated_at": "2026-11-30T13:34:01+00:00",
+ "target": "units per 1,000 households per month (district-months with >= 1 active store); models fit log(rate)",
+ "features": [
+  "sege_score",
+  "hh_size",
+  "log_households",
+  "movers_per_1k",
+  "housing_12m_per_1k",
+  "month",
+  "region"
+ ],
+ "feature_notes": {
+  "hh_size, log_households": "previous year (2023 value for 2023 months)",
+  "movers_per_1k": "housing sales t-1 and t-2 / previous-year households x 1,000; Jan 2023 stands in for Dec 2022",
+  "housing_12m_per_1k": "mean monthly housing sales over the available months t-1..t-12, x 12, / households x 1,000"
+ },
+ "dropped": [
+  "units and anything derived from it",
+  "same-month housing sales",
+  "yearly totals for earlier months",
+  "phase 1 score",
+  "active_stores",
+  "population growth 2023-2025"
+ ],
+ "split": {
+  "seed": 449,
+  "train_share": 0.8,
+  "train_months": [
+   "2023-01",
+   "2025-06"
+  ],
+  "validation_months": [
+   "2025-01",
+   "2025-06"
+  ],
+  "test_months": [
+   "2025-07",
+   "2025-12"
+  ],
+  "districts": {
+   "train": 402,
+   "holdout": 100
+  },
+  "rows": {
+   "train": 11197,
+   "unused": 4596,
+   "validation": 594,
+   "test": 594
+  }
+ },
+ "validation_grid": [
+  {
+   "model": "ridge",
+   "params": {
+    "alpha": 0.01
+   },
+   "mae": 1.5193831671198428,
+   "mape": 0.12531702240667167
+  },
+  {
+   "model": "ridge",
+   "params": {
+    "alpha": 0.1
+   },
+   "mae": 1.519369101397727,
+   "mape": 0.1253167723922159
+  },
+  {
+   "model": "ridge",
+   "params": {
+    "alpha": 1
+   },
+   "mae": 1.5192286604780383,
+   "mape": 0.12531428095588118
+  },
+  {
+   "model": "ridge",
+   "params": {
+    "alpha": 10
+   },
+   "mae": 1.5178455129250037,
+   "mape": 0.12529021636469964
+  },
+  {
+   "model": "ridge",
+   "params": {
+    "alpha": 100
+   },
+   "mae": 1.508647159996033,
+   "mape": 0.12532339643658935
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15,
+    "max_iter": 200,
+    "l2_regularization": 0.0
+   },
+   "mae": 1.53823025870345,
+   "mape": 0.12912249329799697
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15,
+    "max_iter": 200,
+    "l2_regularization": 1.0
+   },
+   "mae": 1.5723701962087424,
+   "mape": 0.13148453081396652
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15,
+    "max_iter": 500,
+    "l2_regularization": 0.0
+   },
+   "mae": 1.5488410787184832,
+   "mape": 0.13059914429553376
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 15,
+    "max_iter": 500,
+    "l2_regularization": 1.0
+   },
+   "mae": 1.5893593752550947,
+   "mape": 0.13333768734977933
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "max_iter": 200,
+    "l2_regularization": 0.0
+   },
+   "mae": 1.5567854924904396,
+   "mape": 0.13144201650355244
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "max_iter": 200,
+    "l2_regularization": 1.0
+   },
+   "mae": 1.5601805108410565,
+   "mape": 0.13113609945026516
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "max_iter": 500,
+    "l2_regularization": 0.0
+   },
+   "mae": 1.5751053348989694,
+   "mape": 0.1333030009361007
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 31,
+    "max_iter": 500,
+    "l2_regularization": 1.0
+   },
+   "mae": 1.5621205441397632,
+   "mape": 0.13167196012313134
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 15,
+    "max_iter": 200,
+    "l2_regularization": 0.0
+   },
+   "mae": 1.5844800698575785,
+   "mape": 0.13250038852179877
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 15,
+    "max_iter": 200,
+    "l2_regularization": 1.0
+   },
+   "mae": 1.5769385132353861,
+   "mape": 0.13251455046774194
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 15,
+    "max_iter": 500,
+    "l2_regularization": 0.0
+   },
+   "mae": 1.5904035096033238,
+   "mape": 0.13316042877653522
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 15,
+    "max_iter": 500,
+    "l2_regularization": 1.0
+   },
+   "mae": 1.5852618887591368,
+   "mape": 0.13392007515227222
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 31,
+    "max_iter": 200,
+    "l2_regularization": 0.0
+   },
+   "mae": 1.5847200565481017,
+   "mape": 0.1329771968696564
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 31,
+    "max_iter": 200,
+    "l2_regularization": 1.0
+   },
+   "mae": 1.6021648327903941,
+   "mape": 0.13434595116934167
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 31,
+    "max_iter": 500,
+    "l2_regularization": 0.0
+   },
+   "mae": 1.5828671413957975,
+   "mape": 0.13342726219431256
+  },
+  {
+   "model": "hgb",
+   "params": {
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 31,
+    "max_iter": 500,
+    "l2_regularization": 1.0
+   },
+   "mae": 1.6017859533730106,
+   "mape": 0.1351809739360688
+  }
+ ],
+ "chosen": {
+  "model": "ridge",
+  "params": {
+   "alpha": 100
+  },
+  "mae": 1.508647159996033,
+  "mape": 0.12532339643658935
+ },
+ "validation": {
+  "B1": {
+   "mae": 3.2093565076436428,
+   "mape": 0.2727488753462982
+  },
+  "B2": {
+   "mae": 2.3455875682752376,
+   "mape": 0.19334002577169201
+  },
+  "ridge": {
+   "mae": 1.508647159996033,
+   "mape": 0.12532339643658935
+  },
+  "hgb": {
+   "mae": 1.53823025870345,
+   "mape": 0.12912249329799697
+  }
+ },
+ "leakage_check": {
+  "set": "validation",
+  "clean": {
+   "mae": 1.508647159996033,
+   "mape": 0.12532339643658935
+  },
+  "required_drop": 0.1,
+  "feature": "log_district_mean_rate",
+  "leaky": {
+   "mae": 1.2664779802026613,
+   "mape": 0.10307688385390579
+  },
+  "relative_mape_drop": 0.17751284449061167,
+  "passed": true,
+  "design_check": {
+   "feature": "same_month_housing_per_1k",
+   "leaky": {
+    "mae": 1.5088354707615306,
+    "mape": 0.12531629943675557
+   },
+   "relative_mape_drop": 5.662948847207083e-05,
+   "corr_with_movers": 0.8700365083491364,
+   "note": "no drop: the dummy sales use housing sales of t-1 and t-2 only, so month t adds nothing"
+  }
+ },
+ "test": {
+  "scored_at": "2026-11-30T13:34:14+00:00",
+  "first_scored_at": "2026-11-30T13:13:27+00:00",
+  "runs": 5,
+  "chosen_model": "ridge",
+  "metrics": {
+   "B1": {
+    "mae": 3.3908846224436666,
+    "mape": 0.25854769553822277,
+    "spearman": 0.986938694754153
+   },
+   "B2": {
+    "mae": 2.7317443248022752,
+    "mape": 0.18859387524701307,
+    "spearman": 0.9904452099460271
+   },
+   "ridge": {
+    "mae": 1.6025119565478476,
+    "mape": 0.11848785033411292,
+    "spearman": 0.9963759825545054
+   },
+   "hgb": {
+    "mae": 1.6989588289834048,
+    "mape": 0.12404409229568217,
+    "spearman": 0.9956214942768887
+   },
+   "phase1_score": {
+    "spearman": 0.9341113317061447
+   }
+  },
+  "note": "test scored once, after the model and its settings were chosen on validation"
+ },
+ "importance": [
+  {
+   "feature": "movers_per_1k",
+   "mae_increase": 1.3957711305399176,
+   "sd": 0.05359063498473777
+  },
+  {
+   "feature": "sege_score",
+   "mae_increase": 1.1563161273093534,
+   "sd": 0.05963405223892876
+  },
+  {
+   "feature": "month",
+   "mae_increase": 0.4297232238991828,
+   "sd": 0.04433117764839636
+  },
+  {
+   "feature": "hh_size",
+   "mae_increase": 0.1904993057806888,
+   "sd": 0.027675177941403666
+  },
+  {
+   "feature": "region",
+   "mae_increase": 0.10603122416599405,
+   "sd": 0.011330957236220504
+  },
+  {
+   "feature": "log_households",
+   "mae_increase": 0.07690837245068509,
+   "sd": 0.010973880889033179
+  },
+  {
+   "feature": "housing_12m_per_1k",
+   "mae_increase": 0.003984159214066784,
+   "sd": 0.0072857089515581085
+  }
+ ],
+ "ridge_coefficients": [
+  {
+   "term": "sege_score",
+   "coef": 0.15166091595732367
+  },
+  {
+   "term": "hh_size",
+   "coef": 0.046597148706346445
+  },
+  {
+   "term": "log_households",
+   "coef": 0.025764874740440726
+  },
+  {
+   "term": "movers_per_1k",
+   "coef": 0.15629385516956237
+  },
+  {
+   "term": "housing_12m_per_1k",
+   "coef": -0.010167205234039682
+  },
+  {
+   "term": "month_1",
+   "coef": -0.13694279695043918
+  },
+  {
+   "term": "month_2",
+   "coef": -0.14093351867177104
+  },
+  {
+   "term": "month_3",
+   "coef": -0.06886773124819835
+  },
+  {
+   "term": "month_4",
+   "coef": -0.02723942404584773
+  },
+  {
+   "term": "month_5",
+   "coef": 0.01372435405121254
+  },
+  {
+   "term": "month_6",
+   "coef": 0.12200240994829874
+  },
+  {
+   "term": "month_7",
+   "coef": 0.1404880361201608
+  },
+  {
+   "term": "month_8",
+   "coef": 0.04509438727473739
+  },
+  {
+   "term": "month_9",
+   "coef": -0.053908427779732565
+  },
+  {
+   "term": "month_10",
+   "coef": -0.051524197021947306
+  },
+  {
+   "term": "month_11",
+   "coef": 0.14664978119035466
+  },
+  {
+   "term": "month_12",
+   "coef": 0.011457127133156383
+  },
+  {
+   "term": "region_TR1 İstanbul",
+   "coef": -0.03893400780872678
+  },
+  {
+   "term": "region_TR2 Batı Marmara",
+   "coef": 0.023545485169624944
+  },
+  {
+   "term": "region_TR3 Ege",
+   "coef": 0.014139598323260788
+  },
+  {
+   "term": "region_TR4 Doğu Marmara",
+   "coef": 0.018668058606629106
+  },
+  {
+   "term": "region_TR5 Batı Anadolu",
+   "coef": 0.01980476071902456
+  },
+  {
+   "term": "region_TR6 Akdeniz",
+   "coef": 0.07782585421711255
+  },
+  {
+   "term": "region_TR7 Orta Anadolu",
+   "coef": 0.009526515667376499
+  },
+  {
+   "term": "region_TR8 Batı Karadeniz",
+   "coef": 0.001135834942285731
+  },
+  {
+   "term": "region_TR9 Doğu Karadeniz",
+   "coef": -0.08745969204514484
+  },
+  {
+   "term": "region_TRA Kuzeydoğu Anadolu",
+   "coef": -0.07776470004637177
+  },
+  {
+   "term": "region_TRB Ortadoğu Anadolu",
+   "coef": 0.013197742491643844
+  },
+  {
+   "term": "region_TRC Güneydoğu Anadolu",
+   "coef": 0.02631454976328661
+  }
+ ],
+ "misses": [
+  {
+   "tuik_code": 1689,
+   "il": "Manisa",
+   "ilce": "Turgutlu",
+   "region": "TR3 Ege",
+   "period": "2025-12",
+   "units": 1486,
+   "pred_units": 770.049,
+   "pct_error": -0.482,
+   "tourism": false
+  },
+  {
+   "tuik_code": 1677,
+   "il": "İzmir",
+   "ilce": "Tire",
+   "region": "TR3 Ege",
+   "period": "2025-08",
+   "units": 255,
+   "pred_units": 365.384,
+   "pct_error": 0.433,
+   "tourism": false
+  },
+  {
+   "tuik_code": 1385,
+   "il": "Edirne",
+   "ilce": "Havsa",
+   "region": "TR2 Batı Marmara",
+   "period": "2025-07",
+   "units": 47,
+   "pred_units": 67.344,
+   "pct_error": 0.433,
+   "tourism": false
+  },
+  {
+   "tuik_code": 1355,
+   "il": "Kocaeli",
+   "ilce": "Gölcük",
+   "region": "TR4 Doğu Marmara",
+   "period": "2025-09",
+   "units": 533,
+   "pred_units": 755.627,
+   "pct_error": 0.418,
+   "tourism": false
+  },
+  {
+   "tuik_code": 1465,
+   "il": "Giresun",
+   "ilce": "Keşap",
+   "region": "TR9 Doğu Karadeniz",
+   "period": "2025-07",
+   "units": 59,
+   "pred_units": 82.382,
+   "pct_error": 0.396,
+   "tourism": false
+  },
+  {
+   "tuik_code": 1797,
+   "il": "Ordu",
+   "ilce": "Gürgentepe",
+   "region": "TR9 Doğu Karadeniz",
+   "period": "2025-12",
+   "units": 27,
+   "pred_units": 37.036,
+   "pct_error": 0.372,
+   "tourism": false
+  },
+  {
+   "tuik_code": 1797,
+   "il": "Ordu",
+   "ilce": "Gürgentepe",
+   "region": "TR9 Doğu Karadeniz",
+   "period": "2025-11",
+   "units": 31,
+   "pred_units": 42.104,
+   "pct_error": 0.358,
+   "tourism": false
+  },
+  {
+   "tuik_code": 1176,
+   "il": "Bayburt",
+   "ilce": "Merkez",
+   "region": "TRA Kuzeydoğu Anadolu",
+   "period": "2025-10",
+   "units": 163,
+   "pred_units": 219.501,
+   "pct_error": 0.347,
+   "tourism": false
+  },
+  {
+   "tuik_code": 1712,
+   "il": "Samsun",
+   "ilce": "Vezirköprü",
+   "region": "TR8 Batı Karadeniz",
+   "period": "2025-10",
+   "units": 177,
+   "pred_units": 237.961,
+   "pct_error": 0.344,
+   "tourism": false
+  },
+  {
+   "tuik_code": 1602,
+   "il": "Yozgat",
+   "ilce": "Sarıkaya",
+   "region": "TR7 Orta Anadolu",
+   "period": "2025-11",
+   "units": 200,
+   "pred_units": 131.308,
+   "pct_error": -0.343,
+   "tourism": false
+  },
+  {
+   "tuik_code": 1526,
+   "il": "Mardin",
+   "ilce": "Midyat",
+   "region": "TRC Güneydoğu Anadolu",
+   "period": "2025-11",
+   "units": 732,
+   "pred_units": 484.513,
+   "pct_error": -0.338,
+   "tourism": false
+  },
+  {
+   "tuik_code": 1807,
+   "il": "Aydın",
+   "ilce": "İncirliova",
+   "region": "TR3 Ege",
+   "period": "2025-12",
+   "units": 314,
+   "pred_units": 209.078,
+   "pct_error": -0.334,
+   "tourism": false
+  },
+  {
+   "tuik_code": 1748,
+   "il": "Adana",
+   "ilce": "Yüreğir",
+   "region": "TR6 Akdeniz",
+   "period": "2025-10",
+   "units": 933,
+   "pred_units": 1244.446,
+   "pct_error": 0.334,
+   "tourism": false
+  },
+  {
+   "tuik_code": 1618,
+   "il": "Eskişehir",
+   "ilce": "Seyitgazi",
+   "region": "TR4 Doğu Marmara",
+   "period": "2025-11",
+   "units": 39,
+   "pred_units": 52.018,
+   "pct_error": 0.334,
+   "tourism": false
+  },
+  {
+   "tuik_code": 2099,
+   "il": "Van",
+   "ilce": "Tuşba",
+   "region": "TRB Ortadoğu Anadolu",
+   "period": "2025-07",
+   "units": 359,
+   "pred_units": 478.24,
+   "pct_error": 0.332,
+   "tourism": false
+  }
+ ],
+ "tourism_check": {
+  "test_rows": 594,
+  "tourism_summer_rows": 18,
+  "share_of_test_rows": 0.030303030303030304,
+  "share_of_30_biggest_under_predictions": 0.13333333333333333,
+  "mean_pct_error_tourism_summer": -0.16151014910474587,
+  "mean_pct_error_other": -0.01821897793767875,
+  "over_represented": true
+ },
+ "tourism_rows": [
+  {
+   "tuik_code": 1294,
+   "il": "Balıkesir",
+   "ilce": "Edremit",
+   "region": "TR2 Batı Marmara",
+   "period": "2025-08",
+   "units": 1653,
+   "pred_units": 1148.348,
+   "pct_error": -0.305,
+   "tourism": true
+  },
+  {
+   "tuik_code": 2000,
+   "il": "Aydın",
+   "ilce": "Didim",
+   "region": "TR3 Ege",
+   "period": "2025-09",
+   "units": 948,
+   "pred_units": 680.72,
+   "pct_error": -0.282,
+   "tourism": true
+  },
+  {
+   "tuik_code": 1161,
+   "il": "Balıkesir",
+   "ilce": "Ayvalık",
+   "region": "TR2 Batı Marmara",
+   "period": "2025-07",
+   "units": 645,
+   "pred_units": 481.622,
+   "pct_error": -0.253,
+   "tourism": true
+  },
+  {
+   "tuik_code": 1266,
+   "il": "Muğla",
+   "ilce": "Datça",
+   "region": "TR3 Ege",
+   "period": "2025-08",
+   "units": 192,
+   "pred_units": 145.959,
+   "pct_error": -0.24,
+   "tourism": true
+  },
+  {
+   "tuik_code": 1266,
+   "il": "Muğla",
+   "ilce": "Datça",
+   "region": "TR3 Ege",
+   "period": "2025-09",
+   "units": 172,
+   "pred_units": 132.884,
+   "pct_error": -0.227,
+   "tourism": true
+  },
+  {
+   "tuik_code": 1294,
+   "il": "Balıkesir",
+   "ilce": "Edremit",
+   "region": "TR2 Batı Marmara",
+   "period": "2025-07",
+   "units": 1631,
+   "pred_units": 1277.943,
+   "pct_error": -0.216,
+   "tourism": true
+  },
+  {
+   "tuik_code": 1161,
+   "il": "Balıkesir",
+   "ilce": "Ayvalık",
+   "region": "TR2 Batı Marmara",
+   "period": "2025-08",
+   "units": 536,
+   "pred_units": 423.121,
+   "pct_error": -0.211,
+   "tourism": true
+  },
+  {
+   "tuik_code": 1161,
+   "il": "Balıkesir",
+   "ilce": "Ayvalık",
+   "region": "TR2 Batı Marmara",
+   "period": "2025-09",
+   "units": 500,
+   "pred_units": 400.744,
+   "pct_error": -0.199,
+   "tourism": true
+  },
+  {
+   "tuik_code": 1266,
+   "il": "Muğla",
+   "ilce": "Datça",
+   "region": "TR3 Ege",
+   "period": "2025-07",
+   "units": 182,
+   "pred_units": 151.626,
+   "pct_error": -0.167,
+   "tourism": true
+  },
+  {
+   "tuik_code": 1331,
+   "il": "Muğla",
+   "ilce": "Fethiye",
+   "region": "TR3 Ege",
+   "period": "2025-07",
+   "units": 1147,
+   "pred_units": 956.252,
+   "pct_error": -0.166,
+   "tourism": true
+  },
+  {
+   "tuik_code": 1331,
+   "il": "Muğla",
+   "ilce": "Fethiye",
+   "region": "TR3 Ege",
+   "period": "2025-09",
+   "units": 957,
+   "pred_units": 807.949,
+   "pct_error": -0.156,
+   "tourism": true
+  },
+  {
+   "tuik_code": 1512,
+   "il": "Antalya",
+   "ilce": "Manavgat",
+   "region": "TR6 Akdeniz",
+   "period": "2025-08",
+   "units": 1526,
+   "pred_units": 1302.524,
+   "pct_error": -0.146,
+   "tourism": true
+  },
+  {
+   "tuik_code": 1512,
+   "il": "Antalya",
+   "ilce": "Manavgat",
+   "region": "TR6 Akdeniz",
+   "period": "2025-07",
+   "units": 1658,
+   "pred_units": 1431.011,
+   "pct_error": -0.137,
+   "tourism": true
+  },
+  {
+   "tuik_code": 1294,
+   "il": "Balıkesir",
+   "ilce": "Edremit",
+   "region": "TR2 Batı Marmara",
+   "period": "2025-09",
+   "units": 1250,
+   "pred_units": 1113.139,
+   "pct_error": -0.109,
+   "tourism": true
+  },
+  {
+   "tuik_code": 2000,
+   "il": "Aydın",
+   "ilce": "Didim",
+   "region": "TR3 Ege",
+   "period": "2025-07",
+   "units": 811,
+   "pred_units": 726.212,
+   "pct_error": -0.105,
+   "tourism": true
+  },
+  {
+   "tuik_code": 1331,
+   "il": "Muğla",
+   "ilce": "Fethiye",
+   "region": "TR3 Ege",
+   "period": "2025-08",
+   "units": 945,
+   "pred_units": 872.288,
+   "pct_error": -0.077,
+   "tourism": true
+  },
+  {
+   "tuik_code": 1512,
+   "il": "Antalya",
+   "ilce": "Manavgat",
+   "region": "TR6 Akdeniz",
+   "period": "2025-09",
+   "units": 1284,
+   "pred_units": 1196.575,
+   "pct_error": -0.068,
+   "tourism": true
+  },
+  {
+   "tuik_code": 2000,
+   "il": "Aydın",
+   "ilce": "Didim",
+   "region": "TR3 Ege",
+   "period": "2025-08",
+   "units": 581,
+   "pred_units": 672.508,
+   "pct_error": 0.158,
+   "tourism": true
+  }
+ ],
+ "error_by_region": [
+  {
+   "region": "TR1 İstanbul",
+   "mae": 2.0199046713058766,
+   "mape": 0.10914577995949881,
+   "rows": 18.0
+  },
+  {
+   "region": "TR2 Batı Marmara",
+   "mae": 1.8003414814788223,
+   "mape": 0.11655195867786232,
+   "rows": 48.0
+  },
+  {
+   "region": "TR3 Ege",
+   "mae": 1.948931723923262,
+   "mape": 0.1344916763652408,
+   "rows": 102.0
+  },
+  {
+   "region": "TR4 Doğu Marmara",
+   "mae": 1.283595898763664,
+   "mape": 0.10662554604492255,
+   "rows": 36.0
+  },
+  {
+   "region": "TR5 Batı Anadolu",
+   "mae": 1.9733710359405352,
+   "mape": 0.09691804746457808,
+   "rows": 30.0
+  },
+  {
+   "region": "TR6 Akdeniz",
+   "mae": 1.4058953644733665,
+   "mape": 0.10286785041964763,
+   "rows": 90.0
+  },
+  {
+   "region": "TR7 Orta Anadolu",
+   "mae": 1.4767544296920216,
+   "mape": 0.1229545494262873,
+   "rows": 60.0
+  },
+  {
+   "region": "TR8 Batı Karadeniz",
+   "mae": 1.5866714965449031,
+   "mape": 0.13460397891851675,
+   "rows": 36.0
+  },
+  {
+   "region": "TR9 Doğu Karadeniz",
+   "mae": 1.129285649446579,
+   "mape": 0.14294024619521398,
+   "rows": 36.0
+  },
+  {
+   "region": "TRA Kuzeydoğu Anadolu",
+   "mae": 1.056240435652482,
+   "mape": 0.1115062328051545,
+   "rows": 12.0
+  },
+  {
+   "region": "TRB Ortadoğu Anadolu",
+   "mae": 1.1014810505692922,
+   "mape": 0.10285418748312203,
+   "rows": 48.0
+  },
+  {
+   "region": "TRC Güneydoğu Anadolu",
+   "mae": 1.8776862336676676,
+   "mape": 0.12123596886607746,
+   "rows": 78.0
+  }
+ ],
+ "scatter_test": [
+  {
+   "tuik_code": 1118,
+   "period": "2025-07",
+   "rate": 13.333,
+   "pred_rate": 13.472,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1118,
+   "period": "2025-08",
+   "rate": 12.183,
+   "pred_rate": 12.355,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1118,
+   "period": "2025-09",
+   "rate": 11.515,
+   "pred_rate": 11.414,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1118,
+   "period": "2025-10",
+   "rate": 11.515,
+   "pred_rate": 11.41,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1118,
+   "period": "2025-11",
+   "rate": 13.955,
+   "pred_rate": 14.307,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1118,
+   "period": "2025-12",
+   "rate": 12.432,
+   "pred_rate": 12.441,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1120,
+   "period": "2025-07",
+   "rate": 12.22,
+   "pred_rate": 16.193,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1120,
+   "period": "2025-08",
+   "rate": 13.817,
+   "pred_rate": 15.275,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1120,
+   "period": "2025-09",
+   "rate": 12.945,
+   "pred_rate": 15.11,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1120,
+   "period": "2025-10",
+   "rate": 13.974,
+   "pred_rate": 15.008,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1120,
+   "period": "2025-11",
+   "rate": 13.582,
+   "pred_rate": 18.004,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1120,
+   "period": "2025-12",
+   "rate": 12.553,
+   "pred_rate": 15.28,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1146,
+   "period": "2025-07",
+   "rate": 10.368,
+   "pred_rate": 10.184,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1146,
+   "period": "2025-08",
+   "rate": 11.782,
+   "pred_rate": 9.269,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1146,
+   "period": "2025-09",
+   "rate": 11.109,
+   "pred_rate": 8.611,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1146,
+   "period": "2025-10",
+   "rate": 9.56,
+   "pred_rate": 8.724,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1146,
+   "period": "2025-11",
+   "rate": 12.321,
+   "pred_rate": 10.878,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1146,
+   "period": "2025-12",
+   "rate": 11.378,
+   "pred_rate": 9.555,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1161,
+   "period": "2025-07",
+   "rate": 21.014,
+   "pred_rate": 15.691,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 1161,
+   "period": "2025-08",
+   "rate": 17.463,
+   "pred_rate": 13.785,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 1161,
+   "period": "2025-09",
+   "rate": 16.29,
+   "pred_rate": 13.056,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 1161,
+   "period": "2025-10",
+   "rate": 15.834,
+   "pred_rate": 13.248,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1161,
+   "period": "2025-11",
+   "rate": 16.713,
+   "pred_rate": 16.768,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1161,
+   "period": "2025-12",
+   "rate": 16.844,
+   "pred_rate": 15.051,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1163,
+   "period": "2025-07",
+   "rate": 8.97,
+   "pred_rate": 11.466,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1163,
+   "period": "2025-08",
+   "rate": 10.329,
+   "pred_rate": 10.595,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1163,
+   "period": "2025-09",
+   "rate": 9.459,
+   "pred_rate": 9.685,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1163,
+   "period": "2025-10",
+   "rate": 8.752,
+   "pred_rate": 9.449,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1163,
+   "period": "2025-11",
+   "rate": 11.688,
+   "pred_rate": 11.614,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1163,
+   "period": "2025-12",
+   "rate": 9.405,
+   "pred_rate": 10.273,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1176,
+   "period": "2025-07",
+   "rate": 10.643,
+   "pred_rate": 10.921,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1176,
+   "period": "2025-08",
+   "rate": 9.396,
+   "pred_rate": 10.083,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1176,
+   "period": "2025-09",
+   "rate": 8.506,
+   "pred_rate": 9.484,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1176,
+   "period": "2025-10",
+   "rate": 7.259,
+   "pred_rate": 9.775,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1176,
+   "period": "2025-11",
+   "rate": 11.623,
+   "pred_rate": 12.282,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1176,
+   "period": "2025-12",
+   "rate": 10.732,
+   "pred_rate": 10.837,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1189,
+   "period": "2025-07",
+   "rate": 13.978,
+   "pred_rate": 9.584,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1189,
+   "period": "2025-08",
+   "rate": 7.581,
+   "pred_rate": 8.712,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1189,
+   "period": "2025-09",
+   "rate": 6.633,
+   "pred_rate": 7.891,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1189,
+   "period": "2025-10",
+   "rate": 6.87,
+   "pred_rate": 7.91,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1189,
+   "period": "2025-11",
+   "rate": 9.24,
+   "pred_rate": 9.644,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1189,
+   "period": "2025-12",
+   "rate": 10.187,
+   "pred_rate": 8.424,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1196,
+   "period": "2025-07",
+   "rate": 11.883,
+   "pred_rate": 14.38,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1196,
+   "period": "2025-08",
+   "rate": 12.333,
+   "pred_rate": 13.26,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1196,
+   "period": "2025-09",
+   "rate": 14.13,
+   "pred_rate": 13.028,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1196,
+   "period": "2025-10",
+   "rate": 13.581,
+   "pred_rate": 13.257,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1196,
+   "period": "2025-11",
+   "rate": 16.577,
+   "pred_rate": 16.737,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1196,
+   "period": "2025-12",
+   "rate": 13.781,
+   "pred_rate": 14.089,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1201,
+   "period": "2025-07",
+   "rate": 14.468,
+   "pred_rate": 11.475,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1201,
+   "period": "2025-08",
+   "rate": 9.359,
+   "pred_rate": 10.632,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1201,
+   "period": "2025-09",
+   "rate": 11.303,
+   "pred_rate": 9.886,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1201,
+   "period": "2025-10",
+   "rate": 10.127,
+   "pred_rate": 10.015,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1201,
+   "period": "2025-11",
+   "rate": 12.569,
+   "pred_rate": 12.299,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1201,
+   "period": "2025-12",
+   "rate": 8.138,
+   "pred_rate": 10.402,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1211,
+   "period": "2025-07",
+   "rate": 10.493,
+   "pred_rate": 12.76,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1211,
+   "period": "2025-08",
+   "rate": 12.133,
+   "pred_rate": 11.771,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1211,
+   "period": "2025-09",
+   "rate": 9.591,
+   "pred_rate": 10.798,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1211,
+   "period": "2025-10",
+   "rate": 11.272,
+   "pred_rate": 10.818,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1211,
+   "period": "2025-11",
+   "rate": 14.797,
+   "pred_rate": 13.517,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1211,
+   "period": "2025-12",
+   "rate": 12.297,
+   "pred_rate": 11.707,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1213,
+   "period": "2025-07",
+   "rate": 10.94,
+   "pred_rate": 10.536,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1213,
+   "period": "2025-08",
+   "rate": 9.219,
+   "pred_rate": 9.544,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1213,
+   "period": "2025-09",
+   "rate": 9.035,
+   "pred_rate": 8.745,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1213,
+   "period": "2025-10",
+   "rate": 9.957,
+   "pred_rate": 8.827,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1213,
+   "period": "2025-11",
+   "rate": 12.047,
+   "pred_rate": 11.064,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1213,
+   "period": "2025-12",
+   "rate": 11.002,
+   "pred_rate": 9.71,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1223,
+   "period": "2025-07",
+   "rate": 15.185,
+   "pred_rate": 13.153,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1223,
+   "period": "2025-08",
+   "rate": 13.37,
+   "pred_rate": 11.996,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1223,
+   "period": "2025-09",
+   "rate": 13.733,
+   "pred_rate": 10.812,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1223,
+   "period": "2025-10",
+   "rate": 12.886,
+   "pred_rate": 10.819,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1223,
+   "period": "2025-11",
+   "rate": 13.702,
+   "pred_rate": 13.368,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1223,
+   "period": "2025-12",
+   "rate": 14.64,
+   "pred_rate": 11.694,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1231,
+   "period": "2025-07",
+   "rate": 39.636,
+   "pred_rate": 32.19,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1231,
+   "period": "2025-08",
+   "rate": 32.239,
+   "pred_rate": 29.127,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1231,
+   "period": "2025-09",
+   "rate": 25.104,
+   "pred_rate": 26.894,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1231,
+   "period": "2025-10",
+   "rate": 24.853,
+   "pred_rate": 27.297,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1231,
+   "period": "2025-11",
+   "rate": 33.831,
+   "pred_rate": 33.749,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1231,
+   "period": "2025-12",
+   "rate": 33.963,
+   "pred_rate": 29.387,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1233,
+   "period": "2025-07",
+   "rate": 11.984,
+   "pred_rate": 9.695,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1233,
+   "period": "2025-08",
+   "rate": 9.776,
+   "pred_rate": 8.919,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1233,
+   "period": "2025-09",
+   "rate": 10.091,
+   "pred_rate": 8.576,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1233,
+   "period": "2025-10",
+   "rate": 9.145,
+   "pred_rate": 8.75,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1233,
+   "period": "2025-11",
+   "rate": 12.614,
+   "pred_rate": 10.67,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1233,
+   "period": "2025-12",
+   "rate": 13.876,
+   "pred_rate": 9.656,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1247,
+   "period": "2025-07",
+   "rate": 9.961,
+   "pred_rate": 9.398,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1247,
+   "period": "2025-08",
+   "rate": 10.672,
+   "pred_rate": 9.019,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1247,
+   "period": "2025-09",
+   "rate": 8.182,
+   "pred_rate": 8.632,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1247,
+   "period": "2025-10",
+   "rate": 7.115,
+   "pred_rate": 8.364,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1247,
+   "period": "2025-11",
+   "rate": 11.384,
+   "pred_rate": 11.152,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1247,
+   "period": "2025-12",
+   "rate": 11.74,
+   "pred_rate": 9.484,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1266,
+   "period": "2025-07",
+   "rate": 16.408,
+   "pred_rate": 13.67,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 1266,
+   "period": "2025-08",
+   "rate": 17.31,
+   "pred_rate": 13.159,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 1266,
+   "period": "2025-09",
+   "rate": 15.507,
+   "pred_rate": 11.98,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 1266,
+   "period": "2025-10",
+   "rate": 12.532,
+   "pred_rate": 11.471,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1266,
+   "period": "2025-11",
+   "rate": 15.507,
+   "pred_rate": 14.031,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1266,
+   "period": "2025-12",
+   "rate": 11.45,
+   "pred_rate": 12.233,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1282,
+   "period": "2025-07",
+   "rate": 8.293,
+   "pred_rate": 10.015,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1282,
+   "period": "2025-08",
+   "rate": 7.511,
+   "pred_rate": 9.025,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1282,
+   "period": "2025-09",
+   "rate": 7.354,
+   "pred_rate": 8.174,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1282,
+   "period": "2025-10",
+   "rate": 7.824,
+   "pred_rate": 8.439,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1282,
+   "period": "2025-11",
+   "rate": 10.64,
+   "pred_rate": 10.797,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1282,
+   "period": "2025-12",
+   "rate": 8.606,
+   "pred_rate": 9.158,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1290,
+   "period": "2025-07",
+   "rate": 10.496,
+   "pred_rate": 9.224,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1290,
+   "period": "2025-08",
+   "rate": 10.655,
+   "pred_rate": 8.36,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1290,
+   "period": "2025-09",
+   "rate": 11.132,
+   "pred_rate": 7.691,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1290,
+   "period": "2025-10",
+   "rate": 7.952,
+   "pred_rate": 7.734,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1290,
+   "period": "2025-11",
+   "rate": 10.178,
+   "pred_rate": 9.343,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1290,
+   "period": "2025-12",
+   "rate": 10.814,
+   "pred_rate": 8.113,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1294,
+   "period": "2025-07",
+   "rate": 23.042,
+   "pred_rate": 18.054,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 1294,
+   "period": "2025-08",
+   "rate": 23.353,
+   "pred_rate": 16.223,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 1294,
+   "period": "2025-09",
+   "rate": 17.659,
+   "pred_rate": 15.726,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 1294,
+   "period": "2025-10",
+   "rate": 16.741,
+   "pred_rate": 16.129,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1294,
+   "period": "2025-11",
+   "rate": 21.799,
+   "pred_rate": 19.653,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1294,
+   "period": "2025-12",
+   "rate": 18.959,
+   "pred_rate": 16.097,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1303,
+   "period": "2025-07",
+   "rate": 9.638,
+   "pred_rate": 11.553,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1303,
+   "period": "2025-08",
+   "rate": 10.458,
+   "pred_rate": 10.558,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1303,
+   "period": "2025-09",
+   "rate": 8.612,
+   "pred_rate": 9.55,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1303,
+   "period": "2025-10",
+   "rate": 7.929,
+   "pred_rate": 9.534,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1303,
+   "period": "2025-11",
+   "rate": 12.714,
+   "pred_rate": 11.698,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1303,
+   "period": "2025-12",
+   "rate": 8.749,
+   "pred_rate": 10.126,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1312,
+   "period": "2025-07",
+   "rate": 14.323,
+   "pred_rate": 14.029,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1312,
+   "period": "2025-08",
+   "rate": 16.86,
+   "pred_rate": 13.03,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1312,
+   "period": "2025-09",
+   "rate": 15.131,
+   "pred_rate": 12.576,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1312,
+   "period": "2025-10",
+   "rate": 12.969,
+   "pred_rate": 12.641,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1312,
+   "period": "2025-11",
+   "rate": 13.702,
+   "pred_rate": 15.532,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1312,
+   "period": "2025-12",
+   "rate": 14.116,
+   "pred_rate": 13.422,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1325,
+   "period": "2025-07",
+   "rate": 14.02,
+   "pred_rate": 15.55,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1325,
+   "period": "2025-08",
+   "rate": 12.805,
+   "pred_rate": 14.041,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1325,
+   "period": "2025-09",
+   "rate": 11.151,
+   "pred_rate": 12.885,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1325,
+   "period": "2025-10",
+   "rate": 12.798,
+   "pred_rate": 12.613,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1325,
+   "period": "2025-11",
+   "rate": 16.491,
+   "pred_rate": 15.819,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1325,
+   "period": "2025-12",
+   "rate": 15.724,
+   "pred_rate": 14.422,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1326,
+   "period": "2025-07",
+   "rate": 15.37,
+   "pred_rate": 12.289,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1326,
+   "period": "2025-08",
+   "rate": 13.105,
+   "pred_rate": 11.31,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1326,
+   "period": "2025-09",
+   "rate": 8.413,
+   "pred_rate": 9.607,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1326,
+   "period": "2025-10",
+   "rate": 9.222,
+   "pred_rate": 9.408,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1326,
+   "period": "2025-11",
+   "rate": 12.619,
+   "pred_rate": 11.63,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1326,
+   "period": "2025-12",
+   "rate": 11.487,
+   "pred_rate": 10.208,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1331,
+   "period": "2025-07",
+   "rate": 17.328,
+   "pred_rate": 14.446,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 1331,
+   "period": "2025-08",
+   "rate": 14.276,
+   "pred_rate": 13.178,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 1331,
+   "period": "2025-09",
+   "rate": 14.457,
+   "pred_rate": 12.206,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 1331,
+   "period": "2025-10",
+   "rate": 11.134,
+   "pred_rate": 12.506,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1331,
+   "period": "2025-11",
+   "rate": 12.327,
+   "pred_rate": 15.5,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1331,
+   "period": "2025-12",
+   "rate": 12.04,
+   "pred_rate": 13.545,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1333,
+   "period": "2025-07",
+   "rate": 16.201,
+   "pred_rate": 16.205,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1333,
+   "period": "2025-08",
+   "rate": 17.241,
+   "pred_rate": 14.687,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1333,
+   "period": "2025-09",
+   "rate": 14.067,
+   "pred_rate": 13.914,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1333,
+   "period": "2025-10",
+   "rate": 17.187,
+   "pred_rate": 13.615,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1333,
+   "period": "2025-11",
+   "rate": 20.142,
+   "pred_rate": 18.464,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1333,
+   "period": "2025-12",
+   "rate": 14.505,
+   "pred_rate": 16.052,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1348,
+   "period": "2025-07",
+   "rate": 10.578,
+   "pred_rate": 11.219,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1348,
+   "period": "2025-08",
+   "rate": 13.394,
+   "pred_rate": 10.197,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1348,
+   "period": "2025-09",
+   "rate": 9.891,
+   "pred_rate": 9.174,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1348,
+   "period": "2025-10",
+   "rate": 10.44,
+   "pred_rate": 9.209,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1348,
+   "period": "2025-11",
+   "rate": 13.05,
+   "pred_rate": 10.978,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1348,
+   "period": "2025-12",
+   "rate": 12.226,
+   "pred_rate": 9.769,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1355,
+   "period": "2025-07",
+   "rate": 14.17,
+   "pred_rate": 14.609,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1355,
+   "period": "2025-08",
+   "rate": 12.647,
+   "pred_rate": 13.163,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1355,
+   "period": "2025-09",
+   "rate": 8.823,
+   "pred_rate": 12.509,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1355,
+   "period": "2025-10",
+   "rate": 14.336,
+   "pred_rate": 12.686,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1355,
+   "period": "2025-11",
+   "rate": 15.859,
+   "pred_rate": 15.318,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1355,
+   "period": "2025-12",
+   "rate": 12.2,
+   "pred_rate": 13.343,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1361,
+   "period": "2025-07",
+   "rate": 11.866,
+   "pred_rate": 9.894,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1361,
+   "period": "2025-08",
+   "rate": 9.889,
+   "pred_rate": 8.982,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1361,
+   "period": "2025-09",
+   "rate": 9.962,
+   "pred_rate": 8.261,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1361,
+   "period": "2025-10",
+   "rate": 8.204,
+   "pred_rate": 8.258,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1361,
+   "period": "2025-11",
+   "rate": 10.035,
+   "pred_rate": 10.124,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1361,
+   "period": "2025-12",
+   "rate": 8.277,
+   "pred_rate": 8.908,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1367,
+   "period": "2025-07",
+   "rate": 9.181,
+   "pred_rate": 10.044,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1367,
+   "period": "2025-08",
+   "rate": 8.544,
+   "pred_rate": 9.174,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1367,
+   "period": "2025-09",
+   "rate": 8.416,
+   "pred_rate": 8.515,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1367,
+   "period": "2025-10",
+   "rate": 7.396,
+   "pred_rate": 8.723,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1367,
+   "period": "2025-11",
+   "rate": 9.309,
+   "pred_rate": 10.502,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1367,
+   "period": "2025-12",
+   "rate": 9.054,
+   "pred_rate": 8.843,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1377,
+   "period": "2025-07",
+   "rate": 12.9,
+   "pred_rate": 11.571,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1377,
+   "period": "2025-08",
+   "rate": 9.546,
+   "pred_rate": 10.476,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1377,
+   "period": "2025-09",
+   "rate": 8.875,
+   "pred_rate": 9.413,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1377,
+   "period": "2025-10",
+   "rate": 9.133,
+   "pred_rate": 9.399,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1377,
+   "period": "2025-11",
+   "rate": 10.578,
+   "pred_rate": 11.459,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1377,
+   "period": "2025-12",
+   "rate": 9.391,
+   "pred_rate": 10.049,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1381,
+   "period": "2025-07",
+   "rate": 8.822,
+   "pred_rate": 9.98,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1381,
+   "period": "2025-08",
+   "rate": 10.2,
+   "pred_rate": 9.312,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1381,
+   "period": "2025-09",
+   "rate": 10.062,
+   "pred_rate": 8.523,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1381,
+   "period": "2025-10",
+   "rate": 9.924,
+   "pred_rate": 8.883,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1381,
+   "period": "2025-11",
+   "rate": 12.543,
+   "pred_rate": 11.23,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1381,
+   "period": "2025-12",
+   "rate": 10.476,
+   "pred_rate": 9.528,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1385,
+   "period": "2025-07",
+   "rate": 6.872,
+   "pred_rate": 9.847,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1385,
+   "period": "2025-08",
+   "rate": 11.113,
+   "pred_rate": 9.078,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1385,
+   "period": "2025-09",
+   "rate": 7.311,
+   "pred_rate": 8.338,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1385,
+   "period": "2025-10",
+   "rate": 8.335,
+   "pred_rate": 8.475,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1385,
+   "period": "2025-11",
+   "rate": 10.382,
+   "pred_rate": 10.361,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1385,
+   "period": "2025-12",
+   "rate": 10.382,
+   "pred_rate": 8.877,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1409,
+   "period": "2025-07",
+   "rate": 15.976,
+   "pred_rate": 11.327,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1409,
+   "period": "2025-08",
+   "rate": 11.877,
+   "pred_rate": 10.506,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1409,
+   "period": "2025-09",
+   "rate": 10.09,
+   "pred_rate": 9.884,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1409,
+   "period": "2025-10",
+   "rate": 12.298,
+   "pred_rate": 10.785,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1409,
+   "period": "2025-11",
+   "rate": 13.349,
+   "pred_rate": 14.593,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1409,
+   "period": "2025-12",
+   "rate": 11.247,
+   "pred_rate": 11.526,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1421,
+   "period": "2025-07",
+   "rate": 27.351,
+   "pred_rate": 22.351,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1421,
+   "period": "2025-08",
+   "rate": 25.968,
+   "pred_rate": 20.207,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1421,
+   "period": "2025-09",
+   "rate": 20.694,
+   "pred_rate": 18.657,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1421,
+   "period": "2025-10",
+   "rate": 18.527,
+   "pred_rate": 18.915,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1421,
+   "period": "2025-11",
+   "rate": 23.66,
+   "pred_rate": 23.503,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1421,
+   "period": "2025-12",
+   "rate": 19.63,
+   "pred_rate": 20.428,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1433,
+   "period": "2025-07",
+   "rate": 14.086,
+   "pred_rate": 13.194,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1433,
+   "period": "2025-08",
+   "rate": 10.742,
+   "pred_rate": 12.088,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1433,
+   "period": "2025-09",
+   "rate": 10.819,
+   "pred_rate": 11.176,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1433,
+   "period": "2025-10",
+   "rate": 10.915,
+   "pred_rate": 11.573,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1433,
+   "period": "2025-11",
+   "rate": 18.756,
+   "pred_rate": 15.357,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1433,
+   "period": "2025-12",
+   "rate": 14.97,
+   "pred_rate": 13.095,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1438,
+   "period": "2025-07",
+   "rate": 9.171,
+   "pred_rate": 10.837,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1438,
+   "period": "2025-08",
+   "rate": 10.558,
+   "pred_rate": 9.981,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1438,
+   "period": "2025-09",
+   "rate": 12.157,
+   "pred_rate": 9.781,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1438,
+   "period": "2025-10",
+   "rate": 11.837,
+   "pred_rate": 9.744,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1438,
+   "period": "2025-11",
+   "rate": 12.477,
+   "pred_rate": 11.279,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1438,
+   "period": "2025-12",
+   "rate": 9.598,
+   "pred_rate": 9.695,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1448,
+   "period": "2025-07",
+   "rate": 13.245,
+   "pred_rate": 16.52,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1448,
+   "period": "2025-08",
+   "rate": 13.742,
+   "pred_rate": 14.968,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1448,
+   "period": "2025-09",
+   "rate": 14.132,
+   "pred_rate": 13.717,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1448,
+   "period": "2025-10",
+   "rate": 15.553,
+   "pred_rate": 13.79,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1448,
+   "period": "2025-11",
+   "rate": 19.86,
+   "pred_rate": 17.094,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1448,
+   "period": "2025-12",
+   "rate": 14.767,
+   "pred_rate": 14.91,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1453,
+   "period": "2025-07",
+   "rate": 12.25,
+   "pred_rate": 11.899,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1453,
+   "period": "2025-08",
+   "rate": 10.875,
+   "pred_rate": 12.038,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1453,
+   "period": "2025-09",
+   "rate": 8.625,
+   "pred_rate": 10.004,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1453,
+   "period": "2025-10",
+   "rate": 9.75,
+   "pred_rate": 9.243,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1453,
+   "period": "2025-11",
+   "rate": 11.375,
+   "pred_rate": 12.15,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1453,
+   "period": "2025-12",
+   "rate": 9.625,
+   "pred_rate": 10.585,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1465,
+   "period": "2025-07",
+   "rate": 6.704,
+   "pred_rate": 9.361,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1465,
+   "period": "2025-08",
+   "rate": 6.59,
+   "pred_rate": 8.379,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1465,
+   "period": "2025-09",
+   "rate": 7.499,
+   "pred_rate": 7.831,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1465,
+   "period": "2025-10",
+   "rate": 7.613,
+   "pred_rate": 7.97,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1465,
+   "period": "2025-11",
+   "rate": 8.863,
+   "pred_rate": 9.976,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1465,
+   "period": "2025-12",
+   "rate": 10.681,
+   "pred_rate": 9.006,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1472,
+   "period": "2025-07",
+   "rate": 18.228,
+   "pred_rate": 14.247,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1472,
+   "period": "2025-08",
+   "rate": 14.244,
+   "pred_rate": 13.432,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1472,
+   "period": "2025-09",
+   "rate": 16.236,
+   "pred_rate": 12.994,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1472,
+   "period": "2025-10",
+   "rate": 13.839,
+   "pred_rate": 13.49,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1472,
+   "period": "2025-11",
+   "rate": 18.316,
+   "pred_rate": 16.289,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1472,
+   "period": "2025-12",
+   "rate": 19.903,
+   "pred_rate": 14.052,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1486,
+   "period": "2025-07",
+   "rate": 11.525,
+   "pred_rate": 12.379,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1486,
+   "period": "2025-08",
+   "rate": 11.57,
+   "pred_rate": 11.2,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1486,
+   "period": "2025-09",
+   "rate": 9.698,
+   "pred_rate": 10.241,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1486,
+   "period": "2025-10",
+   "rate": 9.585,
+   "pred_rate": 10.404,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1486,
+   "period": "2025-11",
+   "rate": 14.615,
+   "pred_rate": 12.839,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1486,
+   "period": "2025-12",
+   "rate": 14.389,
+   "pred_rate": 11.096,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1493,
+   "period": "2025-07",
+   "rate": 9.82,
+   "pred_rate": 8.89,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1493,
+   "period": "2025-08",
+   "rate": 7.258,
+   "pred_rate": 8.048,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1493,
+   "period": "2025-09",
+   "rate": 9.713,
+   "pred_rate": 7.423,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1493,
+   "period": "2025-10",
+   "rate": 7.365,
+   "pred_rate": 7.487,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1493,
+   "period": "2025-11",
+   "rate": 10.353,
+   "pred_rate": 8.854,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1493,
+   "period": "2025-12",
+   "rate": 8.005,
+   "pred_rate": 7.767,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1500,
+   "period": "2025-07",
+   "rate": 21.548,
+   "pred_rate": 15.043,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1500,
+   "period": "2025-08",
+   "rate": 12.886,
+   "pred_rate": 13.858,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1500,
+   "period": "2025-09",
+   "rate": 14.693,
+   "pred_rate": 12.939,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1500,
+   "period": "2025-10",
+   "rate": 13.81,
+   "pred_rate": 13.159,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1500,
+   "period": "2025-11",
+   "rate": 15.395,
+   "pred_rate": 16.285,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1500,
+   "period": "2025-12",
+   "rate": 13.739,
+   "pred_rate": 13.873,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1512,
+   "period": "2025-07",
+   "rate": 18.977,
+   "pred_rate": 16.379,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 1512,
+   "period": "2025-08",
+   "rate": 17.466,
+   "pred_rate": 14.908,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 1512,
+   "period": "2025-09",
+   "rate": 14.696,
+   "pred_rate": 13.695,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 1512,
+   "period": "2025-10",
+   "rate": 13.334,
+   "pred_rate": 13.747,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1512,
+   "period": "2025-11",
+   "rate": 13.071,
+   "pred_rate": 17.047,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1512,
+   "period": "2025-12",
+   "rate": 12.167,
+   "pred_rate": 14.882,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1518,
+   "period": "2025-07",
+   "rate": 8.818,
+   "pred_rate": 9.15,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1518,
+   "period": "2025-08",
+   "rate": 9.471,
+   "pred_rate": 8.316,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1518,
+   "period": "2025-09",
+   "rate": 8.165,
+   "pred_rate": 7.77,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1518,
+   "period": "2025-10",
+   "rate": 7.838,
+   "pred_rate": 7.839,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1518,
+   "period": "2025-11",
+   "rate": 10.777,
+   "pred_rate": 9.5,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1518,
+   "period": "2025-12",
+   "rate": 8.491,
+   "pred_rate": 8.244,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1526,
+   "period": "2025-07",
+   "rate": 15.544,
+   "pred_rate": 14.197,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1526,
+   "period": "2025-08",
+   "rate": 18.056,
+   "pred_rate": 13.302,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1526,
+   "period": "2025-09",
+   "rate": 15.387,
+   "pred_rate": 12.471,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1526,
+   "period": "2025-10",
+   "rate": 13.126,
+   "pred_rate": 12.483,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1526,
+   "period": "2025-11",
+   "rate": 22.986,
+   "pred_rate": 15.214,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1526,
+   "period": "2025-12",
+   "rate": 16.643,
+   "pred_rate": 13.034,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1528,
+   "period": "2025-07",
+   "rate": 17.021,
+   "pred_rate": 14.566,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1528,
+   "period": "2025-08",
+   "rate": 10.517,
+   "pred_rate": 12.89,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1528,
+   "period": "2025-09",
+   "rate": 13.448,
+   "pred_rate": 12.069,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1528,
+   "period": "2025-10",
+   "rate": 14.218,
+   "pred_rate": 12.235,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1528,
+   "period": "2025-11",
+   "rate": 17.956,
+   "pred_rate": 15.197,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1528,
+   "period": "2025-12",
+   "rate": 15.885,
+   "pred_rate": 13.485,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1558,
+   "period": "2025-07",
+   "rate": 12.917,
+   "pred_rate": 10.63,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1558,
+   "period": "2025-08",
+   "rate": 10.868,
+   "pred_rate": 9.85,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1558,
+   "period": "2025-09",
+   "rate": 8.632,
+   "pred_rate": 8.921,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1558,
+   "period": "2025-10",
+   "rate": 10.433,
+   "pred_rate": 9.213,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1558,
+   "period": "2025-11",
+   "rate": 14.097,
+   "pred_rate": 11.927,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1558,
+   "period": "2025-12",
+   "rate": 12.047,
+   "pred_rate": 10.234,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1560,
+   "period": "2025-07",
+   "rate": 14.189,
+   "pred_rate": 14.215,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1560,
+   "period": "2025-08",
+   "rate": 13.288,
+   "pred_rate": 12.901,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1560,
+   "period": "2025-09",
+   "rate": 11.769,
+   "pred_rate": 11.899,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1560,
+   "period": "2025-10",
+   "rate": 12.647,
+   "pred_rate": 12.016,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1560,
+   "period": "2025-11",
+   "rate": 13.43,
+   "pred_rate": 14.828,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1560,
+   "period": "2025-12",
+   "rate": 13.584,
+   "pred_rate": 12.956,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1567,
+   "period": "2025-07",
+   "rate": 11.601,
+   "pred_rate": 9.647,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1567,
+   "period": "2025-08",
+   "rate": 8.957,
+   "pred_rate": 8.626,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1567,
+   "period": "2025-09",
+   "rate": 9.251,
+   "pred_rate": 7.856,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1567,
+   "period": "2025-10",
+   "rate": 8.517,
+   "pred_rate": 7.919,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1567,
+   "period": "2025-11",
+   "rate": 12.041,
+   "pred_rate": 9.983,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1567,
+   "period": "2025-12",
+   "rate": 9.838,
+   "pred_rate": 8.721,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1570,
+   "period": "2025-07",
+   "rate": 13.164,
+   "pred_rate": 11.835,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1570,
+   "period": "2025-08",
+   "rate": 13.557,
+   "pred_rate": 10.79,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1570,
+   "period": "2025-09",
+   "rate": 10.56,
+   "pred_rate": 10.167,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1570,
+   "period": "2025-10",
+   "rate": 9.971,
+   "pred_rate": 10.173,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1570,
+   "period": "2025-11",
+   "rate": 14.343,
+   "pred_rate": 11.577,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1570,
+   "period": "2025-12",
+   "rate": 10.02,
+   "pred_rate": 10.046,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1602,
+   "period": "2025-07",
+   "rate": 12.149,
+   "pred_rate": 11.095,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1602,
+   "period": "2025-08",
+   "rate": 11.883,
+   "pred_rate": 10.277,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1602,
+   "period": "2025-09",
+   "rate": 9.488,
+   "pred_rate": 10.034,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1602,
+   "period": "2025-10",
+   "rate": 10.641,
+   "pred_rate": 10.125,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1602,
+   "period": "2025-11",
+   "rate": 17.735,
+   "pred_rate": 11.644,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1602,
+   "period": "2025-12",
+   "rate": 9.577,
+   "pred_rate": 10.03,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1605,
+   "period": "2025-07",
+   "rate": 7.297,
+   "pred_rate": 8.845,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1605,
+   "period": "2025-08",
+   "rate": 8.108,
+   "pred_rate": 8.04,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1605,
+   "period": "2025-09",
+   "rate": 6.757,
+   "pred_rate": 7.319,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1605,
+   "period": "2025-10",
+   "rate": 6.757,
+   "pred_rate": 7.41,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1605,
+   "period": "2025-11",
+   "rate": 8.649,
+   "pred_rate": 8.99,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1605,
+   "period": "2025-12",
+   "rate": 7.297,
+   "pred_rate": 7.775,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1611,
+   "period": "2025-07",
+   "rate": 12.173,
+   "pred_rate": 15.472,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1611,
+   "period": "2025-08",
+   "rate": 12.871,
+   "pred_rate": 14.36,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1611,
+   "period": "2025-09",
+   "rate": 16.864,
+   "pred_rate": 12.97,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1611,
+   "period": "2025-10",
+   "rate": 9.692,
+   "pred_rate": 12.788,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1611,
+   "period": "2025-11",
+   "rate": 14.926,
+   "pred_rate": 17.244,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1611,
+   "period": "2025-12",
+   "rate": 16.011,
+   "pred_rate": 15.499,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1618,
+   "period": "2025-07",
+   "rate": 7.922,
+   "pred_rate": 9.446,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1618,
+   "period": "2025-08",
+   "rate": 7.733,
+   "pred_rate": 8.617,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1618,
+   "period": "2025-09",
+   "rate": 7.544,
+   "pred_rate": 7.749,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1618,
+   "period": "2025-10",
+   "rate": 8.865,
+   "pred_rate": 7.878,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1618,
+   "period": "2025-11",
+   "rate": 7.356,
+   "pred_rate": 9.811,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1618,
+   "period": "2025-12",
+   "rate": 6.79,
+   "pred_rate": 8.447,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1621,
+   "period": "2025-07",
+   "rate": 15.261,
+   "pred_rate": 15.287,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1621,
+   "period": "2025-08",
+   "rate": 12.376,
+   "pred_rate": 14.949,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1621,
+   "period": "2025-09",
+   "rate": 19.741,
+   "pred_rate": 14.177,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1621,
+   "period": "2025-10",
+   "rate": 16.419,
+   "pred_rate": 13.295,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1621,
+   "period": "2025-11",
+   "rate": 15.565,
+   "pred_rate": 16.401,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1621,
+   "period": "2025-12",
+   "rate": 15.356,
+   "pred_rate": 14.491,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1623,
+   "period": "2025-07",
+   "rate": 11.937,
+   "pred_rate": 11.938,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1623,
+   "period": "2025-08",
+   "rate": 10.261,
+   "pred_rate": 10.851,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1623,
+   "period": "2025-09",
+   "rate": 10.296,
+   "pred_rate": 9.971,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1623,
+   "period": "2025-10",
+   "rate": 9.543,
+   "pred_rate": 9.975,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1623,
+   "period": "2025-11",
+   "rate": 12.245,
+   "pred_rate": 12.018,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1623,
+   "period": "2025-12",
+   "rate": 10.33,
+   "pred_rate": 10.733,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1677,
+   "period": "2025-07",
+   "rate": 10.461,
+   "pred_rate": 12.367,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1677,
+   "period": "2025-08",
+   "rate": 7.687,
+   "pred_rate": 11.015,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1677,
+   "period": "2025-09",
+   "rate": 7.989,
+   "pred_rate": 10.122,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1677,
+   "period": "2025-10",
+   "rate": 8.17,
+   "pred_rate": 10.194,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1677,
+   "period": "2025-11",
+   "rate": 12.692,
+   "pred_rate": 13.01,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1677,
+   "period": "2025-12",
+   "rate": 9.285,
+   "pred_rate": 11.317,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1681,
+   "period": "2025-07",
+   "rate": 9.188,
+   "pred_rate": 8.536,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1681,
+   "period": "2025-08",
+   "rate": 7.5,
+   "pred_rate": 7.732,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1681,
+   "period": "2025-09",
+   "rate": 5.813,
+   "pred_rate": 7.029,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1681,
+   "period": "2025-10",
+   "rate": 6.375,
+   "pred_rate": 7.023,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1681,
+   "period": "2025-11",
+   "rate": 9.001,
+   "pred_rate": 8.685,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1681,
+   "period": "2025-12",
+   "rate": 7.313,
+   "pred_rate": 7.695,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1689,
+   "period": "2025-07",
+   "rate": 17.873,
+   "pred_rate": 13.769,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1689,
+   "period": "2025-08",
+   "rate": 17.103,
+   "pred_rate": 12.892,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1689,
+   "period": "2025-09",
+   "rate": 15.083,
+   "pred_rate": 11.987,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1689,
+   "period": "2025-10",
+   "rate": 15.545,
+   "pred_rate": 12.08,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1689,
+   "period": "2025-11",
+   "rate": 17.924,
+   "pred_rate": 15.106,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1689,
+   "period": "2025-12",
+   "rate": 25.44,
+   "pred_rate": 13.183,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1703,
+   "period": "2025-07",
+   "rate": 17.692,
+   "pred_rate": 14.803,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1703,
+   "period": "2025-08",
+   "rate": 12.06,
+   "pred_rate": 13.304,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1703,
+   "period": "2025-09",
+   "rate": 12.283,
+   "pred_rate": 12.514,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1703,
+   "period": "2025-10",
+   "rate": 11.933,
+   "pred_rate": 12.559,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1703,
+   "period": "2025-11",
+   "rate": 16.356,
+   "pred_rate": 15.119,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1703,
+   "period": "2025-12",
+   "rate": 16.865,
+   "pred_rate": 13.105,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1704,
+   "period": "2025-07",
+   "rate": 16.085,
+   "pred_rate": 14.687,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1704,
+   "period": "2025-08",
+   "rate": 12.891,
+   "pred_rate": 13.521,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1704,
+   "period": "2025-09",
+   "rate": 14.353,
+   "pred_rate": 12.87,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1704,
+   "period": "2025-10",
+   "rate": 12.954,
+   "pred_rate": 13.155,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1704,
+   "period": "2025-11",
+   "rate": 22.212,
+   "pred_rate": 16.044,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1704,
+   "period": "2025-12",
+   "rate": 15.522,
+   "pred_rate": 13.805,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1712,
+   "period": "2025-07",
+   "rate": 12.469,
+   "pred_rate": 11.164,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1712,
+   "period": "2025-08",
+   "rate": 9.103,
+   "pred_rate": 10.156,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1712,
+   "period": "2025-09",
+   "rate": 11.139,
+   "pred_rate": 9.391,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1712,
+   "period": "2025-10",
+   "rate": 7.357,
+   "pred_rate": 9.891,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1712,
+   "period": "2025-11",
+   "rate": 11.638,
+   "pred_rate": 12.156,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1712,
+   "period": "2025-12",
+   "rate": 10.682,
+   "pred_rate": 10.191,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1722,
+   "period": "2025-07",
+   "rate": 11.222,
+   "pred_rate": 9.961,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1722,
+   "period": "2025-08",
+   "rate": 9.108,
+   "pred_rate": 8.958,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1722,
+   "period": "2025-09",
+   "rate": 7.969,
+   "pred_rate": 8.012,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1722,
+   "period": "2025-10",
+   "rate": 8.864,
+   "pred_rate": 8.31,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1722,
+   "period": "2025-11",
+   "rate": 13.825,
+   "pred_rate": 10.612,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1722,
+   "period": "2025-12",
+   "rate": 8.295,
+   "pred_rate": 9.084,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1728,
+   "period": "2025-07",
+   "rate": 12.923,
+   "pred_rate": 9.737,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1728,
+   "period": "2025-08",
+   "rate": 10.53,
+   "pred_rate": 8.879,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1728,
+   "period": "2025-09",
+   "rate": 8.615,
+   "pred_rate": 8.068,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1728,
+   "period": "2025-10",
+   "rate": 8.615,
+   "pred_rate": 8.184,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1728,
+   "period": "2025-11",
+   "rate": 14.678,
+   "pred_rate": 10.008,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1728,
+   "period": "2025-12",
+   "rate": 10.53,
+   "pred_rate": 8.638,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1729,
+   "period": "2025-07",
+   "rate": 11.96,
+   "pred_rate": 14.394,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1729,
+   "period": "2025-08",
+   "rate": 11.918,
+   "pred_rate": 13.246,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1729,
+   "period": "2025-09",
+   "rate": 10.391,
+   "pred_rate": 12.024,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1729,
+   "period": "2025-10",
+   "rate": 13.217,
+   "pred_rate": 11.929,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1729,
+   "period": "2025-11",
+   "rate": 15.368,
+   "pred_rate": 14.991,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1729,
+   "period": "2025-12",
+   "rate": 15.711,
+   "pred_rate": 13.115,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1731,
+   "period": "2025-07",
+   "rate": 9.452,
+   "pred_rate": 9.582,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1731,
+   "period": "2025-08",
+   "rate": 9.452,
+   "pred_rate": 8.675,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1731,
+   "period": "2025-09",
+   "rate": 8.051,
+   "pred_rate": 7.977,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1731,
+   "period": "2025-10",
+   "rate": 7.585,
+   "pred_rate": 8.295,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1731,
+   "period": "2025-11",
+   "rate": 10.035,
+   "pred_rate": 9.938,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1731,
+   "period": "2025-12",
+   "rate": 7.818,
+   "pred_rate": 8.383,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1740,
+   "period": "2025-07",
+   "rate": 14.419,
+   "pred_rate": 10.976,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1740,
+   "period": "2025-08",
+   "rate": 12.417,
+   "pred_rate": 10.279,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1740,
+   "period": "2025-09",
+   "rate": 11.265,
+   "pred_rate": 9.34,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1740,
+   "period": "2025-10",
+   "rate": 8.712,
+   "pred_rate": 9.364,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1740,
+   "period": "2025-11",
+   "rate": 16.673,
+   "pred_rate": 12.328,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1740,
+   "period": "2025-12",
+   "rate": 10.164,
+   "pred_rate": 10.739,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1744,
+   "period": "2025-07",
+   "rate": 26.376,
+   "pred_rate": 18.253,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1744,
+   "period": "2025-08",
+   "rate": 17.809,
+   "pred_rate": 17.387,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1744,
+   "period": "2025-09",
+   "rate": 19.077,
+   "pred_rate": 16.846,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1744,
+   "period": "2025-10",
+   "rate": 20.969,
+   "pred_rate": 16.409,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1744,
+   "period": "2025-11",
+   "rate": 20.091,
+   "pred_rate": 19.796,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1744,
+   "period": "2025-12",
+   "rate": 18.502,
+   "pred_rate": 17.374,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1748,
+   "period": "2025-07",
+   "rate": 14.974,
+   "pred_rate": 14.165,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1748,
+   "period": "2025-08",
+   "rate": 13.055,
+   "pred_rate": 13.165,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1748,
+   "period": "2025-09",
+   "rate": 11.578,
+   "pred_rate": 11.858,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1748,
+   "period": "2025-10",
+   "rate": 8.775,
+   "pred_rate": 11.705,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1748,
+   "period": "2025-11",
+   "rate": 12.547,
+   "pred_rate": 14.415,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1748,
+   "period": "2025-12",
+   "rate": 14.616,
+   "pred_rate": 12.6,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1791,
+   "period": "2025-07",
+   "rate": 8.952,
+   "pred_rate": 9.881,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1791,
+   "period": "2025-08",
+   "rate": 9.359,
+   "pred_rate": 8.982,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1791,
+   "period": "2025-09",
+   "rate": 8.342,
+   "pred_rate": 8.136,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1791,
+   "period": "2025-10",
+   "rate": 6.307,
+   "pred_rate": 8.155,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1791,
+   "period": "2025-11",
+   "rate": 11.597,
+   "pred_rate": 9.942,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1791,
+   "period": "2025-12",
+   "rate": 8.952,
+   "pred_rate": 8.685,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1797,
+   "period": "2025-07",
+   "rate": 7.457,
+   "pred_rate": 7.801,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1797,
+   "period": "2025-08",
+   "rate": 5.406,
+   "pred_rate": 7.19,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1797,
+   "period": "2025-09",
+   "rate": 5.034,
+   "pred_rate": 6.512,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1797,
+   "period": "2025-10",
+   "rate": 5.22,
+   "pred_rate": 6.438,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1797,
+   "period": "2025-11",
+   "rate": 5.779,
+   "pred_rate": 7.849,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1797,
+   "period": "2025-12",
+   "rate": 5.034,
+   "pred_rate": 6.904,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1807,
+   "period": "2025-07",
+   "rate": 14.627,
+   "pred_rate": 12.261,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1807,
+   "period": "2025-08",
+   "rate": 10.463,
+   "pred_rate": 10.78,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1807,
+   "period": "2025-09",
+   "rate": 9.697,
+   "pred_rate": 10.374,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1807,
+   "period": "2025-10",
+   "rate": 10.025,
+   "pred_rate": 10.805,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1807,
+   "period": "2025-11",
+   "rate": 12.217,
+   "pred_rate": 13.382,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1807,
+   "period": "2025-12",
+   "rate": 17.202,
+   "pred_rate": 11.454,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1809,
+   "period": "2025-07",
+   "rate": 11.07,
+   "pred_rate": 11.017,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1809,
+   "period": "2025-08",
+   "rate": 10.064,
+   "pred_rate": 9.886,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1809,
+   "period": "2025-09",
+   "rate": 8.554,
+   "pred_rate": 9.099,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1809,
+   "period": "2025-10",
+   "rate": 9.561,
+   "pred_rate": 9.39,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1809,
+   "period": "2025-11",
+   "rate": 14.76,
+   "pred_rate": 12.656,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1809,
+   "period": "2025-12",
+   "rate": 12.915,
+   "pred_rate": 10.806,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1818,
+   "period": "2025-07",
+   "rate": 16.148,
+   "pred_rate": 16.956,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1818,
+   "period": "2025-08",
+   "rate": 18.608,
+   "pred_rate": 15.525,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1818,
+   "period": "2025-09",
+   "rate": 16.683,
+   "pred_rate": 16.247,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1818,
+   "period": "2025-10",
+   "rate": 15.506,
+   "pred_rate": 14.885,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1818,
+   "period": "2025-11",
+   "rate": 15.399,
+   "pred_rate": 16.827,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1818,
+   "period": "2025-12",
+   "rate": 12.94,
+   "pred_rate": 13.423,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1825,
+   "period": "2025-07",
+   "rate": 37.402,
+   "pred_rate": 35.02,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1825,
+   "period": "2025-08",
+   "rate": 25.887,
+   "pred_rate": 26.762,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1825,
+   "period": "2025-09",
+   "rate": 24.776,
+   "pred_rate": 26.158,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1825,
+   "period": "2025-10",
+   "rate": 23.823,
+   "pred_rate": 24.085,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1825,
+   "period": "2025-11",
+   "rate": 26.364,
+   "pred_rate": 27.516,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1825,
+   "period": "2025-12",
+   "rate": 20.726,
+   "pred_rate": 21.953,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1831,
+   "period": "2025-07",
+   "rate": 17.219,
+   "pred_rate": 14.513,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1831,
+   "period": "2025-08",
+   "rate": 10.848,
+   "pred_rate": 13.17,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1831,
+   "period": "2025-09",
+   "rate": 12.972,
+   "pred_rate": 12.538,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1831,
+   "period": "2025-10",
+   "rate": 10.664,
+   "pred_rate": 12.746,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1831,
+   "period": "2025-11",
+   "rate": 15.742,
+   "pred_rate": 15.642,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1831,
+   "period": "2025-12",
+   "rate": 12.049,
+   "pred_rate": 13.431,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1832,
+   "period": "2025-07",
+   "rate": 20.455,
+   "pred_rate": 17.116,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1832,
+   "period": "2025-08",
+   "rate": 15.83,
+   "pred_rate": 15.608,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1832,
+   "period": "2025-09",
+   "rate": 13.768,
+   "pred_rate": 14.429,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1832,
+   "period": "2025-10",
+   "rate": 13.391,
+   "pred_rate": 14.571,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1832,
+   "period": "2025-11",
+   "rate": 14.939,
+   "pred_rate": 17.995,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1832,
+   "period": "2025-12",
+   "rate": 14.835,
+   "pred_rate": 15.496,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1834,
+   "period": "2025-07",
+   "rate": 10.212,
+   "pred_rate": 9.577,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1834,
+   "period": "2025-08",
+   "rate": 9.968,
+   "pred_rate": 8.792,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1834,
+   "period": "2025-09",
+   "rate": 8.51,
+   "pred_rate": 8.628,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1834,
+   "period": "2025-10",
+   "rate": 10.698,
+   "pred_rate": 8.814,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1834,
+   "period": "2025-11",
+   "rate": 12.886,
+   "pred_rate": 10.243,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1834,
+   "period": "2025-12",
+   "rate": 11.184,
+   "pred_rate": 9.334,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1841,
+   "period": "2025-07",
+   "rate": 17.467,
+   "pred_rate": 16.273,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1841,
+   "period": "2025-08",
+   "rate": 18.472,
+   "pred_rate": 14.841,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1841,
+   "period": "2025-09",
+   "rate": 16.835,
+   "pred_rate": 13.982,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1841,
+   "period": "2025-10",
+   "rate": 16.121,
+   "pred_rate": 14.131,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1841,
+   "period": "2025-11",
+   "rate": 22.064,
+   "pred_rate": 17.416,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1841,
+   "period": "2025-12",
+   "rate": 16.375,
+   "pred_rate": 14.887,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1844,
+   "period": "2025-07",
+   "rate": 23.385,
+   "pred_rate": 21.435,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1844,
+   "period": "2025-08",
+   "rate": 22.494,
+   "pred_rate": 19.931,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1844,
+   "period": "2025-09",
+   "rate": 16.729,
+   "pred_rate": 18.685,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1844,
+   "period": "2025-10",
+   "rate": 18.808,
+   "pred_rate": 18.508,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1844,
+   "period": "2025-11",
+   "rate": 19.584,
+   "pred_rate": 23.503,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1844,
+   "period": "2025-12",
+   "rate": 16.431,
+   "pred_rate": 20.383,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1922,
+   "period": "2025-07",
+   "rate": 19.262,
+   "pred_rate": 16.99,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1922,
+   "period": "2025-08",
+   "rate": 15.093,
+   "pred_rate": 15.422,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1922,
+   "period": "2025-09",
+   "rate": 14.391,
+   "pred_rate": 14.096,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1922,
+   "period": "2025-10",
+   "rate": 10.896,
+   "pred_rate": 14.255,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1922,
+   "period": "2025-11",
+   "rate": 17.609,
+   "pred_rate": 17.587,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1922,
+   "period": "2025-12",
+   "rate": 14.843,
+   "pred_rate": 15.279,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1970,
+   "period": "2025-07",
+   "rate": 10.393,
+   "pred_rate": 9.993,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1970,
+   "period": "2025-08",
+   "rate": 10.167,
+   "pred_rate": 9.084,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1970,
+   "period": "2025-09",
+   "rate": 7.682,
+   "pred_rate": 8.228,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1970,
+   "period": "2025-10",
+   "rate": 7.456,
+   "pred_rate": 8.247,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1970,
+   "period": "2025-11",
+   "rate": 11.297,
+   "pred_rate": 10.055,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1970,
+   "period": "2025-12",
+   "rate": 10.845,
+   "pred_rate": 8.784,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1982,
+   "period": "2025-07",
+   "rate": 9.954,
+   "pred_rate": 9.573,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1982,
+   "period": "2025-08",
+   "rate": 10.925,
+   "pred_rate": 8.84,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1982,
+   "period": "2025-09",
+   "rate": 10.925,
+   "pred_rate": 8.299,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1982,
+   "period": "2025-10",
+   "rate": 10.439,
+   "pred_rate": 8.407,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1982,
+   "period": "2025-11",
+   "rate": 14.324,
+   "pred_rate": 10.258,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 1982,
+   "period": "2025-12",
+   "rate": 10.682,
+   "pred_rate": 8.873,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2000,
+   "period": "2025-07",
+   "rate": 19.5,
+   "pred_rate": 17.462,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 2000,
+   "period": "2025-08",
+   "rate": 13.97,
+   "pred_rate": 16.17,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 2000,
+   "period": "2025-09",
+   "rate": 22.794,
+   "pred_rate": 16.368,
+   "tourism_summer": true
+  },
+  {
+   "tuik_code": 2000,
+   "period": "2025-10",
+   "rate": 16.687,
+   "pred_rate": 16.498,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2000,
+   "period": "2025-11",
+   "rate": 18.13,
+   "pred_rate": 19.584,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2000,
+   "period": "2025-12",
+   "rate": 15.293,
+   "pred_rate": 16.375,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2014,
+   "period": "2025-07",
+   "rate": 18.234,
+   "pred_rate": 14.957,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2014,
+   "period": "2025-08",
+   "rate": 18.654,
+   "pred_rate": 13.475,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2014,
+   "period": "2025-09",
+   "rate": 11.063,
+   "pred_rate": 12.402,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2014,
+   "period": "2025-10",
+   "rate": 12.743,
+   "pred_rate": 12.442,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2014,
+   "period": "2025-11",
+   "rate": 16.604,
+   "pred_rate": 15.922,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2014,
+   "period": "2025-12",
+   "rate": 19.045,
+   "pred_rate": 14.267,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2034,
+   "period": "2025-07",
+   "rate": 14.285,
+   "pred_rate": 14.578,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2034,
+   "period": "2025-08",
+   "rate": 12.644,
+   "pred_rate": 13.29,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2034,
+   "period": "2025-09",
+   "rate": 11.621,
+   "pred_rate": 12.664,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2034,
+   "period": "2025-10",
+   "rate": 13.706,
+   "pred_rate": 13.1,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2034,
+   "period": "2025-11",
+   "rate": 18.416,
+   "pred_rate": 16.005,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2034,
+   "period": "2025-12",
+   "rate": 15.288,
+   "pred_rate": 13.537,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2036,
+   "period": "2025-07",
+   "rate": 18.133,
+   "pred_rate": 19.348,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2036,
+   "period": "2025-08",
+   "rate": 23.428,
+   "pred_rate": 17.795,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2036,
+   "period": "2025-09",
+   "rate": 18.564,
+   "pred_rate": 17.141,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2036,
+   "period": "2025-10",
+   "rate": 18.626,
+   "pred_rate": 18.108,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2036,
+   "period": "2025-11",
+   "rate": 21.058,
+   "pred_rate": 22.617,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2036,
+   "period": "2025-12",
+   "rate": 18.656,
+   "pred_rate": 19.226,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2039,
+   "period": "2025-07",
+   "rate": 22.896,
+   "pred_rate": 20.486,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2039,
+   "period": "2025-08",
+   "rate": 21.882,
+   "pred_rate": 18.734,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2039,
+   "period": "2025-09",
+   "rate": 15.961,
+   "pred_rate": 17.47,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2039,
+   "period": "2025-10",
+   "rate": 17.79,
+   "pred_rate": 17.73,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2039,
+   "period": "2025-11",
+   "rate": 23.491,
+   "pred_rate": 21.587,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2039,
+   "period": "2025-12",
+   "rate": 19.688,
+   "pred_rate": 18.905,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2043,
+   "period": "2025-07",
+   "rate": 18.835,
+   "pred_rate": 16.936,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2043,
+   "period": "2025-08",
+   "rate": 19.38,
+   "pred_rate": 15.703,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2043,
+   "period": "2025-09",
+   "rate": 15.732,
+   "pred_rate": 14.627,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2043,
+   "period": "2025-10",
+   "rate": 17.63,
+   "pred_rate": 14.585,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2043,
+   "period": "2025-11",
+   "rate": 18.653,
+   "pred_rate": 18.155,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2043,
+   "period": "2025-12",
+   "rate": 14.989,
+   "pred_rate": 15.855,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2047,
+   "period": "2025-07",
+   "rate": 20.308,
+   "pred_rate": 16.573,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2047,
+   "period": "2025-08",
+   "rate": 12.433,
+   "pred_rate": 15.115,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2047,
+   "period": "2025-09",
+   "rate": 13.647,
+   "pred_rate": 14.474,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2047,
+   "period": "2025-10",
+   "rate": 15.823,
+   "pred_rate": 14.776,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2047,
+   "period": "2025-11",
+   "rate": 17.205,
+   "pred_rate": 18.08,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2047,
+   "period": "2025-12",
+   "rate": 15.26,
+   "pred_rate": 15.506,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2082,
+   "period": "2025-07",
+   "rate": 14.145,
+   "pred_rate": 14.013,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2082,
+   "period": "2025-08",
+   "rate": 12.346,
+   "pred_rate": 12.632,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2082,
+   "period": "2025-09",
+   "rate": 10.273,
+   "pred_rate": 10.85,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2082,
+   "period": "2025-10",
+   "rate": 10.205,
+   "pred_rate": 10.871,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2082,
+   "period": "2025-11",
+   "rate": 15.74,
+   "pred_rate": 13.146,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2082,
+   "period": "2025-12",
+   "rate": 10.091,
+   "pred_rate": 11.423,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2084,
+   "period": "2025-07",
+   "rate": 14.204,
+   "pred_rate": 14.142,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2084,
+   "period": "2025-08",
+   "rate": 11.47,
+   "pred_rate": 12.817,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2084,
+   "period": "2025-09",
+   "rate": 13.998,
+   "pred_rate": 11.693,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2084,
+   "period": "2025-10",
+   "rate": 10.712,
+   "pred_rate": 11.701,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2084,
+   "period": "2025-11",
+   "rate": 12.766,
+   "pred_rate": 14.254,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2084,
+   "period": "2025-12",
+   "rate": 12.892,
+   "pred_rate": 12.591,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2088,
+   "period": "2025-07",
+   "rate": 19.241,
+   "pred_rate": 17.172,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2088,
+   "period": "2025-08",
+   "rate": 18.735,
+   "pred_rate": 15.021,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2088,
+   "period": "2025-09",
+   "rate": 16.612,
+   "pred_rate": 14.818,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2088,
+   "period": "2025-10",
+   "rate": 20.624,
+   "pred_rate": 14.935,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2088,
+   "period": "2025-11",
+   "rate": 18.852,
+   "pred_rate": 18.422,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2088,
+   "period": "2025-12",
+   "rate": 19.066,
+   "pred_rate": 15.896,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2091,
+   "period": "2025-07",
+   "rate": 11.97,
+   "pred_rate": 12.416,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2091,
+   "period": "2025-08",
+   "rate": 13.055,
+   "pred_rate": 11.287,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2091,
+   "period": "2025-09",
+   "rate": 9.369,
+   "pred_rate": 10.31,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2091,
+   "period": "2025-10",
+   "rate": 12.167,
+   "pred_rate": 10.422,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2091,
+   "period": "2025-11",
+   "rate": 13.659,
+   "pred_rate": 12.798,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2091,
+   "period": "2025-12",
+   "rate": 11.28,
+   "pred_rate": 11.088,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2092,
+   "period": "2025-07",
+   "rate": 18.548,
+   "pred_rate": 16.625,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2092,
+   "period": "2025-08",
+   "rate": 15.604,
+   "pred_rate": 15.181,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2092,
+   "period": "2025-09",
+   "rate": 15.906,
+   "pred_rate": 14.518,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2092,
+   "period": "2025-10",
+   "rate": 14.126,
+   "pred_rate": 14.748,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2092,
+   "period": "2025-11",
+   "rate": 14.946,
+   "pred_rate": 18.529,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2092,
+   "period": "2025-12",
+   "rate": 18.052,
+   "pred_rate": 16.123,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2093,
+   "period": "2025-07",
+   "rate": 18.073,
+   "pred_rate": 20.452,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2093,
+   "period": "2025-08",
+   "rate": 19.781,
+   "pred_rate": 18.407,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2093,
+   "period": "2025-09",
+   "rate": 18.049,
+   "pred_rate": 18.697,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2093,
+   "period": "2025-10",
+   "rate": 20.548,
+   "pred_rate": 19.645,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2093,
+   "period": "2025-11",
+   "rate": 20.189,
+   "pred_rate": 25.411,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2093,
+   "period": "2025-12",
+   "rate": 25.953,
+   "pred_rate": 21.083,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2095,
+   "period": "2025-07",
+   "rate": 16.568,
+   "pred_rate": 16.09,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2095,
+   "period": "2025-08",
+   "rate": 17.418,
+   "pred_rate": 15.028,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2095,
+   "period": "2025-09",
+   "rate": 19.877,
+   "pred_rate": 14.687,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2095,
+   "period": "2025-10",
+   "rate": 17.999,
+   "pred_rate": 15.191,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2095,
+   "period": "2025-11",
+   "rate": 20.995,
+   "pred_rate": 19.015,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2095,
+   "period": "2025-12",
+   "rate": 19.654,
+   "pred_rate": 16.568,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2099,
+   "period": "2025-07",
+   "rate": 9.245,
+   "pred_rate": 12.315,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2099,
+   "period": "2025-08",
+   "rate": 9.09,
+   "pred_rate": 11.175,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2099,
+   "period": "2025-09",
+   "rate": 9.245,
+   "pred_rate": 10.057,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2099,
+   "period": "2025-10",
+   "rate": 8.987,
+   "pred_rate": 10.248,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2099,
+   "period": "2025-11",
+   "rate": 10.249,
+   "pred_rate": 12.695,
+   "tourism_summer": false
+  },
+  {
+   "tuik_code": 2099,
+   "period": "2025-12",
+   "rate": 9.502,
+   "pred_rate": 10.881,
+   "tourism_summer": false
+  }
+ ],
+ "relationships": [
+  {
+   "id": "R1",
+   "status": "found",
+   "evidence": {
+    "driver_rank": 2,
+    "pct_per_sege_point": 0.14446476951718856,
+    "truth_pct": 0.16183424272828306
+   }
+  },
+  {
+   "id": "R2",
+   "status": "found",
+   "evidence": {
+    "driver_rank": 1,
+    "pct_per_mover_per_1k": 0.019377090847986222
+   }
+  },
+  {
+   "id": "R3",
+   "status": "found",
+   "evidence": {
+    "driver_rank": 3,
+    "month_multiplier": {
+     "1": 0.8720201069148245,
+     "2": 0.8685470519399661,
+     "3": 0.933450138197846,
+     "4": 0.9731282233340129,
+     "5": 1.013818965329026,
+     "6": 1.1297568244325764,
+     "7": 1.150835311027111,
+     "8": 1.04612659628737,
+     "9": 0.9475188689357983,
+     "10": 0.9497806678204879,
+     "11": 1.157948356713403,
+     "12": 1.0115230113885787
+    }
+   }
+  },
+  {
+   "id": "R4",
+   "status": "found",
+   "evidence": {
+    "driver_rank": 5,
+    "region_multiplier": {
+     "TR6 Akdeniz": 1.0809344021108103,
+     "TRC Güneydoğu Anadolu": 1.0266638345550436,
+     "TR9 Doğu Karadeniz": 0.9162558033041082,
+     "TRA Kuzeydoğu Anadolu": 0.9251820962380428
+    }
+   }
+  },
+  {
+   "id": "R5",
+   "status": "found",
+   "evidence": {
+    "driver_rank": 4,
+    "pct_per_person": 0.08396448423116398,
+    "truth_pct": 0.10517091807564771
+   }
+  },
+  {
+   "id": "R6",
+   "status": "not_modelled",
+   "evidence": {
+    "note": "no time-trend feature; +2% a year is small next to the noise"
+   }
+  },
+  {
+   "id": "R7",
+   "status": "missed_as_expected",
+   "evidence": {
+    "test_rows": 594,
+    "tourism_summer_rows": 18,
+    "share_of_test_rows": 0.030303030303030304,
+    "share_of_30_biggest_under_predictions": 0.13333333333333333,
+    "mean_pct_error_tourism_summer": -0.16151014910474587,
+    "mean_pct_error_other": -0.01821897793767875,
+    "over_represented": true
+   }
+  },
+  {
+   "id": "R8",
+   "status": "found",
+   "evidence": {
+    "test_mape": 0.11848785033411292,
+    "noise_floor_mape": 0.116
+   }
+  }
+ ],
+ "decision": {
+  "break_even_units": 1500,
+  "cost_false_yes_mtl": 3.0,
+  "cost_false_no_mtl": 1.5,
+  "fixed_cost_mtl": 4.2,
+  "margin_tl_per_unit": 2800,
+  "threshold": 0.6666666666666666,
+  "validation_log_errors": [
+   -0.1792523410433791,
+   -0.16564288221209295,
+   -0.1548015063016541,
+   -0.15395533465301436,
+   -0.14624604020371135,
+   -0.13887438468167979,
+   -0.13535894859976016,
+   -0.1350331334343258,
+   -0.12793293230738056,
+   -0.11177485577098253,
+   -0.10995430176009893,
+   -0.10386969865576007,
+   -0.08670272971509539,
+   -0.08657803648997889,
+   -0.08177436233397202,
+   -0.07920323161042189,
+   -0.07817085664744253,
+   -0.07657726101252313,
+   -0.07618800896655498,
+   -0.07497141900377988,
+   -0.0734442204604107,
+   -0.0726598519145152,
+   -0.06944090371867132,
+   -0.06403229187424703,
+   -0.06360627077456657,
+   -0.061707573655433445,
+   -0.061069390977658324,
+   -0.050193018365665525,
+   -0.04917272223369441,
+   -0.03711059392952645,
+   -0.035768599032182886,
+   -0.035601947845771136,
+   -0.01956630115459651,
+   -0.019353083310371767,
+   -0.019345038791187832,
+   -0.016675024538132483,
+   -0.006644767818446302,
+   -0.0017816242448319844,
+   0.002016085982430787,
+   0.0025787656715037495,
+   0.0029768531991274504,
+   0.0033470007897532274,
+   0.007287614851624313,
+   0.007544081936800443,
+   0.008667525124054278,
+   0.011912414318001231,
+   0.012030856446551516,
+   0.015004907682168235,
+   0.0221036980547107,
+   0.023785417212527957,
+   0.02975710563729515,
+   0.034091313243588585,
+   0.0366216069130201,
+   0.037622925917149476,
+   0.046206256551246744,
+   0.04818331265150056,
+   0.04946657615183491,
+   0.05149566131988499,
+   0.052518722348698324,
+   0.05442358631172224,
+   0.05780301668461038,
+   0.05788166728548704,
+   0.058715620288690915,
+   0.0594121866000694,
+   0.059753606954438036,
+   0.06472255372757986,
+   0.06729195323234882,
+   0.06987003256110706,
+   0.07134261028563436,
+   0.07335222671686886,
+   0.07863696718057443,
+   0.08152119796541511,
+   0.08351099756400578,
+   0.08723290627755653,
+   0.08961254227979129,
+   0.09165787354179813,
+   0.09391406895957465,
+   0.09595747965028852,
+   0.09690251737270962,
+   0.09701197660184735,
+   0.09791227119208679,
+   0.10233016153774856,
+   0.11530063452141318,
+   0.12121350486776752,
+   0.12253538107851106,
+   0.1258422745417318,
+   0.12623599520682735,
+   0.14046361804158425,
+   0.14836521621632265,
+   0.14934224645006533,
+   0.15597397529064674,
+   0.16096261338326456,
+   0.17389937698089306,
+   0.1877223905057633,
+   0.18987957766386535,
+   0.1964459010134468,
+   0.24482657843269448,
+   0.2461797330655012,
+   0.2533092910750214,
+   0.2681785727559168
+  ],
+  "open_candidates": 61
+ },
+ "refit": "the chosen model is refitted on all store-district months; dashboard predictions use the refit",
+ "segments": {
+  "features": [
+   "log_households",
+   "hh_size",
+   "sege_score",
+   "log_housing_per_1k",
+   "housing_growth",
+   "pop_growth"
+  ],
+  "diagnostics": [
+   {
+    "k": 2,
+    "inertia": 3931.033941490339,
+    "silhouette": 0.30055026706352617
+   },
+   {
+    "k": 3,
+    "inertia": 3268.5896132684084,
+    "silhouette": 0.2373090723070031
+   },
+   {
+    "k": 4,
+    "inertia": 2730.8373198392,
+    "silhouette": 0.26373950729415957
+   },
+   {
+    "k": 5,
+    "inertia": 2442.574335615965,
+    "silhouette": 0.2594926408615783
+   },
+   {
+    "k": 6,
+    "inertia": 2239.6524390884815,
+    "silhouette": 0.23851681934962513
+   },
+   {
+    "k": 7,
+    "inertia": 2056.8846257413034,
+    "silhouette": 0.24924418625876904
+   },
+   {
+    "k": 8,
+    "inertia": 1887.494756146633,
+    "silhouette": 0.25087135457352583
+   },
+   {
+    "k": 9,
+    "inertia": 1770.8038645449112,
+    "silhouette": 0.25265418754567287
+   },
+   {
+    "k": 10,
+    "inertia": 1664.2881073786807,
+    "silhouette": 0.22955643051314695
+   }
+  ],
+  "k": 5,
+  "choice": {
+   "reason_en": "k = 5. Silhouette is highest at k = 2 (0.301), but that only splits big from small districts. Within the useful range 4-6, k = 5 (0.259) is within 0.005 of k = 4 (0.264) and separates small towns where housing is picking up (watch) from shrinking rural districts (no store): two different actions. k = 6 only splits the metropolitan cores into two groups that get the same format, and silhouette drops to 0.239.",
+   "reason_tr": "k = 5. Silhouette en yüksek k = 2'de (0,301) ama bu yalnızca büyük ve küçük ilçeleri ayırır. Kullanışlı 4-6 aralığında k = 5 (0,259), k = 4'ün (0,264) yalnızca 0,005 altında ve konutu canlanan küçük ilçeleri (izle) nüfusu azalan kırsal ilçelerden (mağaza yok) ayırıyor: iki farklı aksiyon. k = 6 yalnızca büyükşehir merkezlerini aynı formatı alan iki gruba böler ve silhouette 0,239'a düşer.",
+   "segments": [
+    {
+     "name": "Metropolitan cores",
+     "name_tr": "Büyükşehir merkezleri",
+     "format": "Mağaza + AVM",
+     "format_tr": "Mağaza + AVM",
+     "action": "Fill the white spaces first: these districts hold most of the value.",
+     "action_tr": "Önce buradaki boşlukları doldurun: değerin büyük kısmı bu ilçelerde."
+    },
+    {
+     "name": "Mid-size towns",
+     "name_tr": "Orta büyüklükte ilçeler",
+     "format": "Bayi",
+     "format_tr": "Bayi",
+     "action": "One dealer per town where predicted demand clears break-even.",
+     "action_tr": "Tahmini talebin başabaş noktasını geçtiği her ilçeye bir bayi."
+    },
+    {
+     "name": "Young, large households",
+     "name_tr": "Genç, kalabalık haneler",
+     "format": "Bayi (value range)",
+     "format_tr": "Bayi (ekonomik seri)",
+     "action": "Dealers with instalment credit and value models.",
+     "action_tr": "Taksitli satış ve ekonomik modellerle çalışan bayiler."
+    },
+    {
+     "name": "Small towns, housing picking up",
+     "name_tr": "Konutu canlanan küçük ilçeler",
+     "format": "Small partner dealer",
+     "format_tr": "Küçük iş ortağı bayi",
+     "action": "Watch: open when predicted demand clears break-even.",
+     "action_tr": "İzleyin: tahmini talep başabaşı geçince açın."
+    },
+    {
+     "name": "Small, shrinking rural",
+     "name_tr": "Küçülen kırsal ilçeler",
+     "format": "No store",
+     "format_tr": "Mağaza yok",
+     "action": "Serve through online sales and the service network.",
+     "action_tr": "Online satış ve servis ağı ile hizmet verin."
+    }
+   ]
+  },
+  "profiles": [
+   {
+    "seg": 0,
+    "districts": 210,
+    "households": 20109819.0,
+    "median_households": 80797.0,
+    "hh_size": 3.0269999999999997,
+    "sege_score": 1.4685952380952383,
+    "housing_per_1k": 76.13963487159461,
+    "housing_growth": 0.29531199488206317,
+    "pop_growth_pct": 2.2439609546779065,
+    "value_units_2025": 3821168.0910066417,
+    "open_candidates": 16
+   },
+   {
+    "seg": 1,
+    "districts": 345,
+    "households": 5095901.0,
+    "median_households": 12231.0,
+    "hh_size": 2.8089565217391304,
+    "sege_score": -0.0837623188405797,
+    "housing_per_1k": 50.397228899812184,
+    "housing_growth": 0.18536283509772578,
+    "pop_growth_pct": -0.38892070795947753,
+    "value_units_2025": 661895.0317314591,
+    "open_candidates": 39
+   },
+   {
+    "seg": 2,
+    "districts": 115,
+    "households": 1599399.0,
+    "median_households": 8341.0,
+    "hh_size": 4.22895652173913,
+    "sege_score": -0.8564521739130435,
+    "housing_per_1k": 19.043545786313935,
+    "housing_growth": 0.2404476666286168,
+    "pop_growth_pct": -3.1668445229718776,
+    "value_units_2025": 203461.10775780244,
+    "open_candidates": 6
+   },
+   {
+    "seg": 3,
+    "districts": 110,
+    "households": 443378.0,
+    "median_households": 3571.5,
+    "hh_size": 2.603909090909091,
+    "sege_score": -0.6012818181818183,
+    "housing_per_1k": 17.728780728404235,
+    "housing_growth": 0.7162362014201351,
+    "pop_growth_pct": -9.234611541072793,
+    "value_units_2025": 44159.82785343363,
+    "open_candidates": 0
+   },
+   {
+    "seg": 4,
+    "districts": 193,
+    "households": 716005.0,
+    "median_households": 3062.0,
+    "hh_size": 2.5595854922279795,
+    "sege_score": -0.595181347150259,
+    "housing_per_1k": 9.095079133772993,
+    "housing_growth": -0.44167003005750616,
+    "pop_growth_pct": -9.55530738145812,
+    "value_units_2025": 68582.35345751379,
+    "open_candidates": 0
+   }
+  ],
+  "test_error": [
+   {
+    "segment_id": 0,
+    "mae": 2.017739043233097,
+    "mape": 0.11918532838163842,
+    "rows": 252.0
+   },
+   {
+    "segment_id": 1,
+    "mae": 1.4218676395379262,
+    "mape": 0.11938095596917266,
+    "rows": 210.0
+   },
+   {
+    "segment_id": 2,
+    "mae": 1.069464897668896,
+    "mape": 0.1000875228118801,
+    "rows": 66.0
+   },
+   {
+    "segment_id": 3,
+    "mae": 0.7506316440384952,
+    "mape": 0.10021330260499171,
+    "rows": 18.0
+   },
+   {
+    "segment_id": 4,
+    "mae": 1.2652834615182627,
+    "mape": 0.14307215917270802,
+    "rows": 48.0
+   }
+  ]
+ }
+}

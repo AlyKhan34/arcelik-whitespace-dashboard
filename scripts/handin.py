@@ -12,11 +12,11 @@ p{margin:3pt 0}table{border-collapse:collapse;width:100%;margin:3pt 0;font-size:
 th,td{border:1px solid #ddd;padding:2.5pt 5pt;text-align:left;vertical-align:top}th{background:#f3f3f1}
 ol{margin:2pt 0;padding-left:16pt}li{margin:1pt 0}code{font-size:8.5pt}"""
 
-def note_pdf():
-    body = markdown.markdown((ROOT / 'docs/note.md').read_text(encoding='utf-8'), extensions=['tables'])
+def note_pdf(src='note.md', out='note.pdf'):
+    body = markdown.markdown((ROOT / 'docs' / src).read_text(encoding='utf-8'), extensions=['tables'])
     html = DIST / 'note.html'
     html.write_text(f'<!doctype html><meta charset="utf-8"><title>Note</title><style>{CSS}</style>{body}', encoding='utf-8')
-    subprocess.run(['node', str(ROOT / 'scripts/print_pdf.mjs'), str(html), str(DIST / 'note.pdf')], check=True)
+    subprocess.run(['node', str(ROOT / 'scripts/print_pdf.mjs'), str(html), str(DIST / out)], check=True)
     html.unlink()
 
 def data_zip():
@@ -31,4 +31,5 @@ def data_zip():
 if __name__ == '__main__':
     DIST.mkdir(exist_ok=True)
     note_pdf()
+    note_pdf('model_note.md', 'model_note.pdf')
     data_zip()

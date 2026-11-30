@@ -152,9 +152,43 @@ def js_safe(text):
     return re.sub(r'</(script)', r'<\\/\1', text, flags=re.I)
 
 
+REPORT_KEYS = ['target', 'features', 'feature_notes', 'dropped', 'split', 'chosen', 'validation', 'leakage_check',
+               'test', 'importance', 'misses', 'tourism_rows', 'tourism_check', 'error_by_region', 'scatter_test', 'decision',
+               'refit', 'segments', 'relationships']
+
+
+def pack_model(data_dir, d):
+    """Phase 2: the model outputs written by scripts/train_models.py (Python computes, the page renders)."""
+    o = pd.read_csv(data_dir / 'model_outputs.csv')
+    mon = pd.read_csv(data_dir / 'model_monthly_2025.csv')
+    sales = pd.read_csv(data_dir / 'sales_dummy_monthly.csv')
+    rep = json.loads((data_dir / 'model_report.json').read_text(encoding='utf-8'))
+    k = rep['segments']['k']
+    check(len(o) == N_DISTRICTS and set(o.tuik_code) == set(d.tuik_code), 'model_outputs.csv: not one row per district')
+    check(o.p_open.between(0, 1).all() and (o.pred_units_2025 >= 0).all(), 'model_outputs.csv: p_open or demand out of range')
+    check(o.segment_id.between(0, k - 1).all(), 'model_outputs.csv: segment id outside 0..k-1')
+    check(len(mon) == N_DISTRICTS * 12, 'model_monthly_2025.csv: expected 973 x 12 rows')
+    check(rep['leakage_check']['passed'], 'model_report.json: the leakage check did not pass')
+    o = o.set_index('tuik_code').reindex(d.tuik_code)
+    months = [f'2025-{m:02d}' for m in range(1, 13)]
+    pm = mon.pivot(index='tuik_code', columns='period', values='pred_units').reindex(index=d.tuik_code, columns=months)
+    am = sales[sales.period.str.startswith('2025')].pivot(index='tuik_code', columns='period', values='units').reindex(index=d.tuik_code, columns=months)
+    return {
+        'months': months,
+        'pred_units': o.pred_units_2025.astype(int).tolist(),
+        'pred_rate': o.pred_rate_2025.round(2).tolist(),
+        'p_open': o.p_open.round(3).tolist(),
+        'segment': o.segment_id.astype(int).tolist(),
+        'pred_monthly': pm.round(0).astype(int).to_numpy().ravel().tolist(),                  # district-major, 12 per district
+        'actual_monthly': [None if pd.isna(x) else int(x) for x in am.to_numpy().ravel()],
+        'report': {key: rep[key] for key in REPORT_KEYS},
+    }
+
+
 def build(data_dir, out):
     d, m, p, s, geo, periods = load_and_check(data_dir)
     data = pack(d, m, p, s, geo, periods)
+    data['model'] = pack_model(data_dir, d)
     site = ROOT / 'site'
     echarts = ROOT / 'node_modules' / 'echarts' / 'dist' / 'echarts.min.js'
     check(echarts.exists(), 'ECharts not found: run "npm install" once (it downloads echarts 5.6.0)')

@@ -1,0 +1,974 @@
+tuik_code,pred_rate_2025,pred_units_2025,p_open,flag_model_open,segment_id,segment_name
+1101,12.256,300,0.0,False,1,Mid-size towns
+1102,10.48,2609,1.0,False,1,Mid-size towns
+1103,12.034,1075,0.0,False,0,Metropolitan cores
+1104,15.387,43635,1.0,False,0,Metropolitan cores
+1105,12.757,12874,1.0,False,0,Metropolitan cores
+1106,9.79,843,0.0,False,2,"Young, large households"
+1107,10.901,3235,1.0,True,1,Mid-size towns
+1108,14.074,17305,1.0,False,0,Metropolitan cores
+1109,8.569,306,0.0,False,3,"Small towns, housing picking up"
+1110,7.281,105,0.0,False,4,"Small, shrinking rural"
+1111,11.073,4874,1.0,False,2,"Young, large households"
+1112,10.572,1481,0.53,False,2,"Young, large households"
+1113,9.813,5254,1.0,False,1,Mid-size towns
+1114,8.255,1168,0.02,False,4,"Small, shrinking rural"
+1115,10.973,2750,1.0,False,2,"Young, large households"
+1116,11.005,2019,1.0,False,1,Mid-size towns
+1117,9.459,1536,0.68,True,1,Mid-size towns
+1118,12.147,9380,1.0,False,0,Metropolitan cores
+1119,6.901,712,0.0,False,3,"Small towns, housing picking up"
+1120,15.087,18475,1.0,False,0,Metropolitan cores
+1121,9.205,553,0.0,False,4,"Small, shrinking rural"
+1122,11.377,4484,1.0,True,1,Mid-size towns
+1123,13.822,5004,1.0,False,1,Mid-size towns
+1124,9.389,1205,0.04,False,1,Mid-size towns
+1125,8.968,954,0.0,False,1,Mid-size towns
+1126,19.965,31566,1.0,False,0,Metropolitan cores
+1127,10.802,4674,1.0,False,1,Mid-size towns
+1128,13.124,5920,1.0,False,0,Metropolitan cores
+1129,8.637,969,0.0,False,1,Mid-size towns
+1130,17.706,29124,1.0,False,0,Metropolitan cores
+1131,9.246,2083,1.0,False,2,"Young, large households"
+1132,8.869,545,0.0,False,4,"Small, shrinking rural"
+1133,7.051,341,0.0,False,4,"Small, shrinking rural"
+1134,12.415,7727,1.0,False,0,Metropolitan cores
+1135,11.877,3483,1.0,False,1,Mid-size towns
+1136,8.907,1233,0.05,False,3,"Small towns, housing picking up"
+1139,9.508,1023,0.0,False,2,"Young, large households"
+1140,8.54,807,0.0,False,1,Mid-size towns
+1141,9.191,1798,1.0,False,1,Mid-size towns
+1142,7.792,445,0.0,False,2,"Young, large households"
+1143,8.343,397,0.0,False,4,"Small, shrinking rural"
+1144,10.078,1644,0.88,False,1,Mid-size towns
+1145,7.544,438,0.0,False,1,Mid-size towns
+1146,9.149,1631,0.86,False,1,Mid-size towns
+1147,9.917,946,0.0,False,1,Mid-size towns
+1148,7.399,256,0.0,False,3,"Small towns, housing picking up"
+1149,7.427,382,0.0,False,4,"Small, shrinking rural"
+1150,9.29,1190,0.04,False,1,Mid-size towns
+1151,8.365,233,0.0,False,4,"Small, shrinking rural"
+1152,10.222,1653,0.88,False,1,Mid-size towns
+1153,8.413,623,0.0,False,4,"Small, shrinking rural"
+1154,11.103,326,0.0,False,1,Mid-size towns
+1155,9.29,1287,0.1,False,1,Mid-size towns
+1156,9.761,1167,0.02,False,1,Mid-size towns
+1157,9.621,624,0.0,False,4,"Small, shrinking rural"
+1158,7.524,715,0.0,False,3,"Small towns, housing picking up"
+1160,11.936,2104,1.0,False,1,Mid-size towns
+1161,14.532,5352,1.0,False,0,Metropolitan cores
+1162,8.022,315,0.0,False,4,"Small, shrinking rural"
+1163,10.23,2258,1.0,False,1,Mid-size towns
+1164,10.86,6650,1.0,False,1,Mid-size towns
+1165,9.97,905,0.0,False,1,Mid-size towns
+1166,18.931,18428,1.0,True,0,Metropolitan cores
+1167,8.253,855,0.0,False,4,"Small, shrinking rural"
+1169,8.112,530,0.0,False,3,"Small towns, housing picking up"
+1170,9.471,1391,0.3,False,1,Mid-size towns
+1171,13.401,10523,1.0,False,0,Metropolitan cores
+1172,11.127,7646,1.0,False,0,Metropolitan cores
+1173,7.862,542,0.0,False,3,"Small towns, housing picking up"
+1174,15.405,21607,1.0,False,0,Metropolitan cores
+1175,8.378,937,0.0,False,2,"Young, large households"
+1176,10.184,2744,1.0,False,1,Mid-size towns
+1177,8.164,498,0.0,False,3,"Small towns, housing picking up"
+1178,8.989,1556,0.7,False,1,Mid-size towns
+1179,9.082,642,0.0,False,2,"Young, large households"
+1180,9.145,1250,0.07,False,1,Mid-size towns
+1181,11.142,5447,1.0,False,1,Mid-size towns
+1182,11.052,2967,1.0,False,1,Mid-size towns
+1183,21.678,18845,1.0,False,0,Metropolitan cores
+1184,9.705,793,0.0,False,2,"Young, large households"
+1185,11.939,11557,1.0,False,0,Metropolitan cores
+1186,15.359,14117,1.0,False,0,Metropolitan cores
+1187,11.538,2453,1.0,False,1,Mid-size towns
+1188,11.342,3797,1.0,False,1,Mid-size towns
+1189,8.423,427,0.0,False,4,"Small, shrinking rural"
+1190,11.531,5050,1.0,True,1,Mid-size towns
+1191,10.11,2214,1.0,False,1,Mid-size towns
+1192,12.313,4373,1.0,True,0,Metropolitan cores
+1193,11.523,7199,1.0,False,0,Metropolitan cores
+1194,10.477,2837,1.0,False,2,"Young, large households"
+1195,10.417,3350,1.0,False,2,"Young, large households"
+1196,13.494,3243,1.0,False,1,Mid-size towns
+1197,16.408,15512,1.0,False,0,Metropolitan cores
+1198,9.71,1449,0.48,False,1,Mid-size towns
+1199,13.976,13099,1.0,False,0,Metropolitan cores
+1200,9.782,1918,1.0,False,1,Mid-size towns
+1201,10.24,2718,1.0,False,1,Mid-size towns
+1202,8.122,745,0.0,False,4,"Small, shrinking rural"
+1203,15.801,30424,1.0,False,0,Metropolitan cores
+1204,9.981,1921,1.0,True,1,Mid-size towns
+1205,10.967,186,0.0,False,1,Mid-size towns
+1206,8.508,1191,0.04,False,1,Mid-size towns
+1207,8.82,1013,0.0,False,1,Mid-size towns
+1208,8.98,453,0.0,False,1,Mid-size towns
+1209,8.907,1378,0.27,False,2,"Young, large households"
+1210,11.8,3957,1.0,True,1,Mid-size towns
+1211,11.582,3391,1.0,False,1,Mid-size towns
+1212,9.914,3137,1.0,False,1,Mid-size towns
+1213,9.193,1795,1.0,False,2,"Young, large households"
+1214,9.739,1161,0.01,False,1,Mid-size towns
+1215,12.616,6851,1.0,False,0,Metropolitan cores
+1216,13.411,4332,1.0,False,1,Mid-size towns
+1218,8.824,1136,0.0,False,1,Mid-size towns
+1219,11.6,6390,1.0,False,1,Mid-size towns
+1220,9.678,2234,1.0,True,2,"Young, large households"
+1221,9.602,1173,0.03,False,1,Mid-size towns
+1222,10.208,1869,1.0,False,1,Mid-size towns
+1223,11.795,4679,1.0,False,2,"Young, large households"
+1224,8.615,757,0.0,False,1,Mid-size towns
+1225,8.078,430,0.0,False,4,"Small, shrinking rural"
+1226,8.068,695,0.0,False,3,"Small towns, housing picking up"
+1227,8.385,428,0.0,False,4,"Small, shrinking rural"
+1228,7.45,241,0.0,False,4,"Small, shrinking rural"
+1229,10.073,2184,1.0,True,1,Mid-size towns
+1230,14.897,14858,1.0,False,0,Metropolitan cores
+1231,29.056,134959,1.0,False,0,Metropolitan cores
+1232,11.82,4839,1.0,False,0,Metropolitan cores
+1233,8.941,340,0.0,False,1,Mid-size towns
+1234,10.895,5708,1.0,False,1,Mid-size towns
+1235,7.266,348,0.0,False,4,"Small, shrinking rural"
+1236,8.265,412,0.0,False,2,"Young, large households"
+1237,10.264,3829,1.0,False,1,Mid-size towns
+1238,8.771,357,0.0,False,3,"Small towns, housing picking up"
+1239,9.289,1152,0.01,False,1,Mid-size towns
+1240,10.568,4157,1.0,False,1,Mid-size towns
+1241,8.752,1577,0.72,False,1,Mid-size towns
+1242,8.412,510,0.0,False,3,"Small towns, housing picking up"
+1243,7.456,257,0.0,False,4,"Small, shrinking rural"
+1244,7.828,499,0.0,False,3,"Small towns, housing picking up"
+1245,8.817,701,0.0,False,1,Mid-size towns
+1246,8.734,434,0.0,False,4,"Small, shrinking rural"
+1247,8.757,295,0.0,False,4,"Small, shrinking rural"
+1248,9.01,750,0.0,False,1,Mid-size towns
+1249,9.071,1328,0.16,False,2,"Young, large households"
+1250,16.647,12894,1.0,False,0,Metropolitan cores
+1251,15.268,3714,1.0,False,0,Metropolitan cores
+1252,7.428,238,0.0,False,4,"Small, shrinking rural"
+1253,9.037,1894,1.0,True,2,"Young, large households"
+1254,8.365,515,0.0,False,4,"Small, shrinking rural"
+1255,8.691,545,0.0,False,4,"Small, shrinking rural"
+1256,9.694,2152,1.0,False,1,Mid-size towns
+1257,9.465,2346,1.0,False,1,Mid-size towns
+1258,16.493,20592,1.0,False,0,Metropolitan cores
+1259,13.155,16770,1.0,False,0,Metropolitan cores
+1260,15.418,6383,1.0,True,0,Metropolitan cores
+1261,9.448,361,0.0,False,2,"Young, large households"
+1262,10.65,2436,1.0,False,1,Mid-size towns
+1263,7.732,310,0.0,False,4,"Small, shrinking rural"
+1264,8.227,298,0.0,False,4,"Small, shrinking rural"
+1265,8.811,937,0.0,False,1,Mid-size towns
+1266,12.29,1636,0.88,False,1,Mid-size towns
+1267,10.09,465,0.0,False,1,Mid-size towns
+1268,8.179,445,0.0,False,4,"Small, shrinking rural"
+1269,8.859,1491,0.58,False,1,Mid-size towns
+1270,11.793,516,0.0,False,1,Mid-size towns
+1272,6.931,718,0.0,False,1,Mid-size towns
+1273,9.53,1537,0.68,True,2,"Young, large households"
+1274,8.636,608,0.0,False,2,"Young, large households"
+1275,11.035,2993,1.0,False,1,Mid-size towns
+1276,9.454,2759,1.0,False,1,Mid-size towns
+1277,8.879,482,0.0,False,3,"Small towns, housing picking up"
+1278,9.153,916,0.0,False,2,"Young, large households"
+1279,7.526,400,0.0,False,2,"Young, large households"
+1280,13.95,3608,1.0,False,1,Mid-size towns
+1281,9.898,1989,1.0,False,1,Mid-size towns
+1282,8.71,668,0.0,False,4,"Small, shrinking rural"
+1283,8.024,795,0.0,False,2,"Young, large households"
+1285,8.095,575,0.0,False,3,"Small towns, housing picking up"
+1286,8.338,1256,0.07,False,1,Mid-size towns
+1287,9.905,3280,1.0,False,2,"Young, large households"
+1288,8.405,565,0.0,False,1,Mid-size towns
+1289,12.081,5637,1.0,False,0,Metropolitan cores
+1290,8.224,621,0.0,False,4,"Small, shrinking rural"
+1291,8.803,1376,0.27,False,1,Mid-size towns
+1292,14.203,14693,1.0,False,0,Metropolitan cores
+1293,10.35,443,0.0,False,1,Mid-size towns
+1294,16.617,14115,1.0,False,0,Metropolitan cores
+1295,14.565,13342,1.0,False,0,Metropolitan cores
+1296,8.501,359,0.0,False,3,"Small towns, housing picking up"
+1297,9.906,1295,0.12,False,1,Mid-size towns
+1298,14.248,25993,1.0,False,0,Metropolitan cores
+1299,12.346,5892,1.0,True,1,Mid-size towns
+1300,8.186,268,0.0,False,3,"Small towns, housing picking up"
+1301,7.765,683,0.0,False,2,"Young, large households"
+1302,11.359,2131,1.0,False,1,Mid-size towns
+1303,10.214,1793,0.99,False,1,Mid-size towns
+1304,8.851,778,0.0,False,1,Mid-size towns
+1306,9.919,1856,1.0,True,1,Mid-size towns
+1307,11.267,574,0.0,False,1,Mid-size towns
+1308,9.72,4117,1.0,False,1,Mid-size towns
+1309,11.043,5103,1.0,False,2,"Young, large households"
+1310,11.427,1880,1.0,False,1,Mid-size towns
+1311,28.653,18682,1.0,False,0,Metropolitan cores
+1312,13.087,8355,1.0,False,0,Metropolitan cores
+1313,11.442,8319,1.0,False,0,Metropolitan cores
+1314,8.381,510,0.0,False,1,Mid-size towns
+1315,11.658,4826,1.0,False,2,"Young, large households"
+1316,9.112,1162,0.01,False,1,Mid-size towns
+1317,8.684,449,0.0,False,2,"Young, large households"
+1318,11.778,8436,1.0,False,0,Metropolitan cores
+1320,10.891,1954,1.0,True,1,Mid-size towns
+1321,8.276,538,0.0,False,4,"Small, shrinking rural"
+1323,9.072,1448,0.48,False,1,Mid-size towns
+1324,8.084,507,0.0,False,1,Mid-size towns
+1325,13.946,23564,1.0,False,0,Metropolitan cores
+1326,10.316,1530,0.68,False,1,Mid-size towns
+1327,18.511,28211,1.0,False,0,Metropolitan cores
+1328,10.441,5749,1.0,False,0,Metropolitan cores
+1329,8.132,636,0.0,False,4,"Small, shrinking rural"
+1330,7.719,210,0.0,False,4,"Small, shrinking rural"
+1331,13.234,10512,1.0,False,0,Metropolitan cores
+1332,8.766,639,0.0,False,1,Mid-size towns
+1333,15.306,3356,1.0,False,1,Mid-size towns
+1334,13.512,2591,1.0,False,1,Mid-size towns
+1336,13.05,23122,1.0,True,0,Metropolitan cores
+1337,14.313,3296,1.0,False,1,Mid-size towns
+1338,15.711,23707,1.0,False,0,Metropolitan cores
+1339,9.609,2073,1.0,False,1,Mid-size towns
+1340,13.239,2874,1.0,True,1,Mid-size towns
+1341,8.821,540,0.0,False,4,"Small, shrinking rural"
+1342,8.52,796,0.0,False,1,Mid-size towns
+1343,13.611,7362,1.0,False,0,Metropolitan cores
+1344,9.332,1151,0.01,False,1,Mid-size towns
+1345,8.551,569,0.0,False,4,"Small, shrinking rural"
+1346,10.122,1637,0.88,True,1,Mid-size towns
+1347,8.564,400,0.0,False,3,"Small towns, housing picking up"
+1348,9.829,1717,0.93,False,1,Mid-size towns
+1349,11.365,1668,0.89,True,1,Mid-size towns
+1350,9.065,725,0.0,False,2,"Young, large households"
+1351,10.28,1993,1.0,False,1,Mid-size towns
+1352,11.813,7877,1.0,False,0,Metropolitan cores
+1353,9.858,1951,1.0,True,1,Mid-size towns
+1354,10.076,1869,1.0,False,1,Mid-size towns
+1355,12.995,9420,1.0,False,0,Metropolitan cores
+1356,8.087,699,0.0,False,1,Mid-size towns
+1357,10.632,1163,0.01,False,1,Mid-size towns
+1358,7.432,891,0.0,False,4,"Small, shrinking rural"
+1359,7.992,419,0.0,False,1,Mid-size towns
+1360,11.297,3979,1.0,False,1,Mid-size towns
+1361,8.721,1429,0.44,False,1,Mid-size towns
+1362,8.739,1090,0.0,False,1,Mid-size towns
+1363,7.756,408,0.0,False,4,"Small, shrinking rural"
+1364,8.533,510,0.0,False,1,Mid-size towns
+1365,11.085,506,0.0,False,3,"Small towns, housing picking up"
+1366,9.484,1581,0.73,False,1,Mid-size towns
+1367,8.827,831,0.0,False,1,Mid-size towns
+1368,9.201,982,0.0,False,1,Mid-size towns
+1369,9.76,2288,1.0,False,1,Mid-size towns
+1370,7.945,305,0.0,False,4,"Small, shrinking rural"
+1371,8.233,369,0.0,False,3,"Small towns, housing picking up"
+1372,8.273,729,0.0,False,2,"Young, large households"
+1373,8.685,637,0.0,False,1,Mid-size towns
+1374,8.675,485,0.0,False,3,"Small towns, housing picking up"
+1375,8.775,470,0.0,False,3,"Small towns, housing picking up"
+1376,8.391,366,0.0,False,3,"Small towns, housing picking up"
+1377,9.994,2324,1.0,False,2,"Young, large households"
+1378,10.405,1397,0.32,False,3,"Small towns, housing picking up"
+1379,7.769,294,0.0,False,2,"Young, large households"
+1380,6.936,238,0.0,False,3,"Small towns, housing picking up"
+1381,9.148,796,0.0,False,2,"Young, large households"
+1382,9.694,2013,1.0,False,1,Mid-size towns
+1384,9.293,1090,0.0,False,1,Mid-size towns
+1385,8.871,728,0.0,False,1,Mid-size towns
+1386,9.675,1525,0.65,False,1,Mid-size towns
+1387,8.723,1125,0.0,False,4,"Small, shrinking rural"
+1388,9.486,1230,0.04,False,1,Mid-size towns
+1389,8.369,393,0.0,False,2,"Young, large households"
+1390,7.834,694,0.0,False,4,"Small, shrinking rural"
+1391,11.412,4010,1.0,False,1,Mid-size towns
+1392,8.121,621,0.0,False,2,"Young, large households"
+1393,9.839,1114,0.0,False,2,"Young, large households"
+1394,8.956,847,0.0,False,2,"Young, large households"
+1395,10.605,1162,0.01,False,1,Mid-size towns
+1396,9.228,1028,0.0,False,2,"Young, large households"
+1397,8.975,227,0.0,False,3,"Small towns, housing picking up"
+1398,10.53,5165,1.0,False,1,Mid-size towns
+1399,9.02,637,0.0,False,1,Mid-size towns
+1400,9.821,2161,1.0,True,1,Mid-size towns
+1401,14.908,17609,1.0,False,0,Metropolitan cores
+1403,10.638,1854,1.0,False,2,"Young, large households"
+1404,23.646,1956,1.0,True,1,Mid-size towns
+1405,7.387,247,0.0,False,4,"Small, shrinking rural"
+1406,7.915,301,0.0,False,4,"Small, shrinking rural"
+1407,8.052,279,0.0,False,4,"Small, shrinking rural"
+1408,11.502,654,0.0,False,1,Mid-size towns
+1409,10.362,1183,0.04,False,1,Mid-size towns
+1410,9.384,846,0.0,False,1,Mid-size towns
+1411,14.131,14783,1.0,False,0,Metropolitan cores
+1412,9.247,1047,0.0,False,1,Mid-size towns
+1413,13.54,11919,1.0,False,0,Metropolitan cores
+1414,8.606,1162,0.01,False,1,Mid-size towns
+1415,9.767,2429,1.0,False,1,Mid-size towns
+1416,7.633,536,0.0,False,3,"Small towns, housing picking up"
+1418,8.665,1286,0.1,False,3,"Small towns, housing picking up"
+1420,10.384,1949,1.0,True,1,Mid-size towns
+1421,20.177,48486,1.0,False,0,Metropolitan cores
+1422,9.361,1028,0.0,False,1,Mid-size towns
+1423,11.201,5796,1.0,False,1,Mid-size towns
+1424,8.914,1212,0.04,False,2,"Young, large households"
+1425,10.311,4137,1.0,False,2,"Young, large households"
+1426,8.94,728,0.0,False,4,"Small, shrinking rural"
+1427,8.628,535,0.0,False,3,"Small towns, housing picking up"
+1428,7.458,463,0.0,False,3,"Small towns, housing picking up"
+1429,9.804,1437,0.46,False,1,Mid-size towns
+1430,9.878,2382,1.0,True,1,Mid-size towns
+1431,8.835,712,0.0,False,4,"Small, shrinking rural"
+1432,15.496,1155,0.01,False,1,Mid-size towns
+1433,12.201,7619,1.0,False,0,Metropolitan cores
+1434,12.174,4390,1.0,True,1,Mid-size towns
+1435,8.508,661,0.0,False,1,Mid-size towns
+1436,8.146,369,0.0,False,4,"Small, shrinking rural"
+1437,9.358,921,0.0,False,1,Mid-size towns
+1438,9.595,1080,0.0,False,1,Mid-size towns
+1439,12.502,10541,1.0,False,0,Metropolitan cores
+1440,11.342,2861,1.0,False,1,Mid-size towns
+1441,11.277,2048,1.0,False,1,Mid-size towns
+1442,18.377,6108,1.0,False,1,Mid-size towns
+1443,11.273,1068,0.0,False,1,Mid-size towns
+1444,7.424,524,0.0,False,2,"Young, large households"
+1445,8.089,664,0.0,False,4,"Small, shrinking rural"
+1446,8.316,748,0.0,False,2,"Young, large households"
+1447,13.523,5958,1.0,True,0,Metropolitan cores
+1448,14.913,24807,1.0,False,0,Metropolitan cores
+1449,15.314,30244,1.0,False,0,Metropolitan cores
+1450,12.694,8320,1.0,False,0,Metropolitan cores
+1451,10.477,2773,1.0,False,1,Mid-size towns
+1452,9.694,1054,0.0,False,1,Mid-size towns
+1453,10.093,969,0.0,False,1,Mid-size towns
+1455,8.865,294,0.0,False,3,"Small towns, housing picking up"
+1456,9.292,641,0.0,False,4,"Small, shrinking rural"
+1457,8.098,450,0.0,False,3,"Small towns, housing picking up"
+1458,9.183,1495,0.58,False,1,Mid-size towns
+1459,6.883,266,0.0,False,4,"Small, shrinking rural"
+1460,7.482,203,0.0,False,4,"Small, shrinking rural"
+1461,13.205,6382,1.0,True,0,Metropolitan cores
+1462,8.373,881,0.0,False,3,"Small towns, housing picking up"
+1463,8.206,602,0.0,False,4,"Small, shrinking rural"
+1464,12.203,4694,1.0,False,1,Mid-size towns
+1465,8.346,881,0.0,False,1,Mid-size towns
+1466,7.332,125,0.0,False,1,Mid-size towns
+1467,9.296,1000,0.0,False,1,Mid-size towns
+1468,10.511,3979,1.0,False,1,Mid-size towns
+1469,12.526,10205,1.0,True,0,Metropolitan cores
+1470,9.34,1517,0.64,False,1,Mid-size towns
+1471,12.487,6511,1.0,False,0,Metropolitan cores
+1472,13.248,9018,1.0,False,0,Metropolitan cores
+1473,11.568,1659,0.88,False,1,Mid-size towns
+1474,12.891,9097,1.0,False,2,"Young, large households"
+1475,7.812,174,0.0,False,3,"Small towns, housing picking up"
+1476,12.144,6092,1.0,False,1,Mid-size towns
+1477,8.706,1556,0.7,True,1,Mid-size towns
+1479,8.564,886,0.0,False,1,Mid-size towns
+1480,7.481,92,0.0,False,4,"Small, shrinking rural"
+1482,7.689,797,0.0,False,4,"Small, shrinking rural"
+1483,12.98,3259,1.0,False,1,Mid-size towns
+1484,9.303,585,0.0,False,3,"Small towns, housing picking up"
+1485,8.918,541,0.0,False,4,"Small, shrinking rural"
+1486,11.118,5915,1.0,False,1,Mid-size towns
+1487,10.233,1488,0.56,False,2,"Young, large households"
+1488,9.952,1796,1.0,False,1,Mid-size towns
+1489,9.457,1750,0.96,False,1,Mid-size towns
+1490,8.432,919,0.0,False,2,"Young, large households"
+1491,11.314,2310,1.0,False,1,Mid-size towns
+1492,11.974,3515,1.0,False,1,Mid-size towns
+1493,7.798,877,0.0,False,1,Mid-size towns
+1494,9.477,422,0.0,False,4,"Small, shrinking rural"
+1495,10.573,1730,0.95,True,2,"Young, large households"
+1496,7.848,268,0.0,False,4,"Small, shrinking rural"
+1497,17.682,12299,1.0,False,0,Metropolitan cores
+1498,8.919,1099,0.0,False,1,Mid-size towns
+1499,7.932,195,0.0,False,4,"Small, shrinking rural"
+1500,13.665,16339,1.0,False,0,Metropolitan cores
+1501,9.103,662,0.0,False,1,Mid-size towns
+1502,9.034,251,0.0,False,4,"Small, shrinking rural"
+1503,11.049,1600,0.77,False,1,Mid-size towns
+1504,9.255,746,0.0,False,3,"Small towns, housing picking up"
+1505,12.797,8711,1.0,False,0,Metropolitan cores
+1506,7.95,377,0.0,False,3,"Small towns, housing picking up"
+1507,7.99,1013,0.0,False,4,"Small, shrinking rural"
+1508,8.356,257,0.0,False,3,"Small towns, housing picking up"
+1510,8.758,979,0.0,False,2,"Young, large households"
+1511,10.004,2254,1.0,True,1,Mid-size towns
+1512,14.655,15365,1.0,False,0,Metropolitan cores
+1514,10.764,916,0.0,False,3,"Small towns, housing picking up"
+1517,12.505,5514,1.0,False,0,Metropolitan cores
+1518,7.959,292,0.0,False,4,"Small, shrinking rural"
+1519,9.387,923,0.0,False,2,"Young, large households"
+1520,7.808,492,0.0,False,4,"Small, shrinking rural"
+1521,17.658,15575,1.0,True,0,Metropolitan cores
+1522,8.752,646,0.0,False,1,Mid-size towns
+1523,7.802,502,0.0,False,4,"Small, shrinking rural"
+1524,12.949,4371,1.0,True,1,Mid-size towns
+1525,6.713,469,0.0,False,4,"Small, shrinking rural"
+1526,12.585,4809,1.0,False,1,Mid-size towns
+1527,7.914,344,0.0,False,3,"Small towns, housing picking up"
+1528,13.084,8569,1.0,False,0,Metropolitan cores
+1529,9.303,727,0.0,False,1,Mid-size towns
+1530,12.79,6524,1.0,False,0,Metropolitan cores
+1531,29.093,2358,1.0,True,1,Mid-size towns
+1533,9.048,995,0.0,False,2,"Young, large households"
+1534,12.029,7300,1.0,False,2,"Young, large households"
+1535,10.793,4882,1.0,False,1,Mid-size towns
+1536,10.219,2819,1.0,False,1,Mid-size towns
+1537,8.271,702,0.0,False,3,"Small towns, housing picking up"
+1538,11.535,1462,0.5,False,1,Mid-size towns
+1539,9.049,1180,0.04,False,1,Mid-size towns
+1540,7.62,339,0.0,False,4,"Small, shrinking rural"
+1541,7.29,121,0.0,False,4,"Small, shrinking rural"
+1542,12.388,8895,1.0,False,0,Metropolitan cores
+1543,14.002,9076,1.0,False,0,Metropolitan cores
+1544,12.061,11334,1.0,False,0,Metropolitan cores
+1545,9.434,2823,1.0,False,1,Mid-size towns
+1546,11.434,5723,1.0,False,1,Mid-size towns
+1547,10.909,3726,1.0,False,2,"Young, large households"
+1548,8.581,1662,0.88,True,1,Mid-size towns
+1549,13.381,1762,0.98,False,1,Mid-size towns
+1550,9.034,1165,0.02,False,1,Mid-size towns
+1551,7.05,226,0.0,False,4,"Small, shrinking rural"
+1553,8.496,773,0.0,False,1,Mid-size towns
+1554,11.206,3688,1.0,False,1,Mid-size towns
+1555,8.482,551,0.0,False,1,Mid-size towns
+1556,7.696,242,0.0,False,4,"Small, shrinking rural"
+1557,10.288,1305,0.13,False,1,Mid-size towns
+1558,9.792,1892,1.0,False,1,Mid-size towns
+1559,9.786,868,0.0,False,1,Mid-size towns
+1560,12.705,12850,1.0,False,0,Metropolitan cores
+1561,7.504,160,0.0,False,3,"Small towns, housing picking up"
+1562,8.653,278,0.0,False,3,"Small towns, housing picking up"
+1563,10.753,6358,1.0,False,1,Mid-size towns
+1564,9.165,419,0.0,False,2,"Young, large households"
+1565,8.905,1163,0.01,False,2,"Young, large households"
+1566,8.52,601,0.0,False,4,"Small, shrinking rural"
+1567,8.703,711,0.0,False,2,"Young, large households"
+1568,8.684,2365,1.0,False,2,"Young, large households"
+1569,9.442,1380,0.27,False,1,Mid-size towns
+1570,10.351,2529,1.0,False,1,Mid-size towns
+1571,8.697,405,0.0,False,3,"Small towns, housing picking up"
+1572,8.225,153,0.0,False,4,"Small, shrinking rural"
+1573,7.585,1184,0.04,False,1,Mid-size towns
+1574,8.684,428,0.0,False,1,Mid-size towns
+1575,8.404,629,0.0,False,2,"Young, large households"
+1576,8.469,790,0.0,False,4,"Small, shrinking rural"
+1577,9.59,835,0.0,False,1,Mid-size towns
+1578,12.969,7029,1.0,False,0,Metropolitan cores
+1579,8.143,206,0.0,False,4,"Small, shrinking rural"
+1580,10.099,950,0.0,False,1,Mid-size towns
+1581,11.838,244,0.0,False,3,"Small towns, housing picking up"
+1582,7.763,437,0.0,False,3,"Small towns, housing picking up"
+1583,7.653,435,0.0,False,4,"Small, shrinking rural"
+1584,8.825,1445,0.47,False,1,Mid-size towns
+1585,11.918,4025,1.0,False,2,"Young, large households"
+1586,10.845,6799,1.0,False,0,Metropolitan cores
+1587,10.966,3379,1.0,False,1,Mid-size towns
+1588,8.215,485,0.0,False,4,"Small, shrinking rural"
+1590,11.943,8446,1.0,False,0,Metropolitan cores
+1591,10.65,4719,1.0,True,1,Mid-size towns
+1592,8.211,194,0.0,False,2,"Young, large households"
+1594,10.337,2342,1.0,False,1,Mid-size towns
+1595,12.651,2268,1.0,False,1,Mid-size towns
+1596,11.047,2361,1.0,False,1,Mid-size towns
+1597,10.433,1376,0.27,False,1,Mid-size towns
+1598,9.839,1025,0.0,False,1,Mid-size towns
+1599,7.789,175,0.0,False,4,"Small, shrinking rural"
+1600,9.061,1351,0.18,False,1,Mid-size towns
+1601,8.784,1017,0.0,False,2,"Young, large households"
+1602,9.92,1342,0.18,False,1,Mid-size towns
+1603,8.108,494,0.0,False,3,"Small towns, housing picking up"
+1604,14.976,21747,1.0,True,0,Metropolitan cores
+1605,7.79,346,0.0,False,4,"Small, shrinking rural"
+1606,10.819,2600,1.0,False,1,Mid-size towns
+1607,8.964,683,0.0,False,2,"Young, large households"
+1608,8.395,638,0.0,False,4,"Small, shrinking rural"
+1609,8.448,593,0.0,False,2,"Young, large households"
+1610,8.021,201,0.0,False,4,"Small, shrinking rural"
+1611,14.404,4458,1.0,False,0,Metropolitan cores
+1612,11.487,1955,1.0,False,1,Mid-size towns
+1613,8.488,685,0.0,False,1,Mid-size towns
+1614,8.158,521,0.0,False,2,"Young, large households"
+1615,9.12,437,0.0,False,3,"Small towns, housing picking up"
+1616,13.614,7929,1.0,True,0,Metropolitan cores
+1617,10.79,3012,1.0,False,1,Mid-size towns
+1618,8.238,524,0.0,False,3,"Small towns, housing picking up"
+1619,10.781,1794,0.99,True,1,Mid-size towns
+1620,13.823,7041,1.0,False,2,"Young, large households"
+1621,14.232,8998,1.0,False,0,Metropolitan cores
+1622,14.175,14226,1.0,False,0,Metropolitan cores
+1623,10.515,3689,1.0,False,2,"Young, large households"
+1624,10.483,2458,1.0,True,2,"Young, large households"
+1625,9.6,2729,1.0,False,1,Mid-size towns
+1626,8.796,1192,0.04,False,2,"Young, large households"
+1627,11.13,3571,1.0,True,1,Mid-size towns
+1628,13.933,20646,1.0,False,0,Metropolitan cores
+1629,8.711,687,0.0,False,1,Mid-size towns
+1630,11.906,8138,1.0,False,2,"Young, large households"
+1631,7.768,302,0.0,False,3,"Small towns, housing picking up"
+1632,9.369,912,0.0,False,1,Mid-size towns
+1633,8.955,1032,0.0,False,1,Mid-size towns
+1634,11.171,5024,1.0,True,1,Mid-size towns
+1635,10.767,3507,1.0,False,1,Mid-size towns
+1636,10.387,811,0.0,False,1,Mid-size towns
+1637,12.242,6274,1.0,False,0,Metropolitan cores
+1638,7.336,228,0.0,False,3,"Small towns, housing picking up"
+1639,8.348,584,0.0,False,3,"Small towns, housing picking up"
+1640,9.031,797,0.0,False,1,Mid-size towns
+1641,10.597,1976,1.0,False,1,Mid-size towns
+1642,9.598,2056,1.0,True,1,Mid-size towns
+1643,10.709,2756,1.0,True,2,"Young, large households"
+1644,10.128,1782,0.99,True,1,Mid-size towns
+1645,7.205,239,0.0,False,3,"Small towns, housing picking up"
+1646,9.325,1038,0.0,False,1,Mid-size towns
+1647,8.499,969,0.0,False,1,Mid-size towns
+1648,8.131,395,0.0,False,4,"Small, shrinking rural"
+1649,10.679,604,0.0,False,1,Mid-size towns
+1650,9.825,1455,0.49,False,1,Mid-size towns
+1651,9.605,1042,0.0,False,1,Mid-size towns
+1652,13.176,2349,1.0,False,1,Mid-size towns
+1653,7.363,676,0.0,False,1,Mid-size towns
+1654,7.918,716,0.0,False,1,Mid-size towns
+1655,9.201,579,0.0,False,1,Mid-size towns
+1656,9.371,1068,0.0,False,2,"Young, large households"
+1657,6.818,486,0.0,False,3,"Small towns, housing picking up"
+1658,10.522,1632,0.86,False,1,Mid-size towns
+1659,11.337,2748,1.0,False,1,Mid-size towns
+1660,7.916,743,0.0,False,3,"Small towns, housing picking up"
+1661,11.311,3231,1.0,False,2,"Young, large households"
+1662,8.869,416,0.0,False,2,"Young, large households"
+1663,25.431,33172,1.0,False,0,Metropolitan cores
+1664,8.863,1192,0.04,False,4,"Small, shrinking rural"
+1665,13.22,17554,1.0,False,0,Metropolitan cores
+1666,9.497,1451,0.49,False,1,Mid-size towns
+1667,7.825,401,0.0,False,2,"Young, large households"
+1668,8.636,1250,0.07,False,1,Mid-size towns
+1669,13.477,4323,1.0,False,1,Mid-size towns
+1670,9.022,1696,0.91,False,1,Mid-size towns
+1671,10.785,4613,1.0,False,1,Mid-size towns
+1672,9.326,422,0.0,False,3,"Small towns, housing picking up"
+1674,7.33,483,0.0,False,2,"Young, large households"
+1675,8.005,574,0.0,False,1,Mid-size towns
+1676,9.376,2888,1.0,False,1,Mid-size towns
+1677,11.091,4415,1.0,False,1,Mid-size towns
+1678,9.009,1459,0.5,False,1,Mid-size towns
+1679,13.074,10092,1.0,False,0,Metropolitan cores
+1680,8.381,690,0.0,False,4,"Small, shrinking rural"
+1681,7.444,476,0.0,False,3,"Small towns, housing picking up"
+1682,15.852,13535,1.0,False,0,Metropolitan cores
+1683,7.472,471,0.0,False,3,"Small towns, housing picking up"
+1684,7.553,385,0.0,False,4,"Small, shrinking rural"
+1685,9.467,1791,0.99,False,1,Mid-size towns
+1687,8.851,615,0.0,False,3,"Small towns, housing picking up"
+1688,11.959,2328,1.0,False,1,Mid-size towns
+1689,12.828,8992,1.0,False,0,Metropolitan cores
+1690,10.357,3365,1.0,True,1,Mid-size towns
+1691,7.704,565,0.0,False,2,"Young, large households"
+1692,7.757,569,0.0,False,2,"Young, large households"
+1693,9.315,759,0.0,False,1,Mid-size towns
+1694,10.095,2647,1.0,False,2,"Young, large households"
+1695,10.403,1397,0.32,False,1,Mid-size towns
+1696,6.977,683,0.0,False,4,"Small, shrinking rural"
+1697,8.458,469,0.0,False,4,"Small, shrinking rural"
+1698,8.976,1217,0.04,False,2,"Young, large households"
+1699,9.529,301,0.0,False,4,"Small, shrinking rural"
+1700,12.709,1251,0.07,False,1,Mid-size towns
+1701,8.292,977,0.0,False,1,Mid-size towns
+1703,13.35,5035,1.0,False,0,Metropolitan cores
+1704,13.433,15443,1.0,False,0,Metropolitan cores
+1705,10.209,2839,1.0,False,1,Mid-size towns
+1706,10.237,5921,1.0,False,1,Mid-size towns
+1707,10.956,1891,1.0,False,1,Mid-size towns
+1708,15.614,33812,1.0,False,0,Metropolitan cores
+1709,9.067,1091,0.0,False,1,Mid-size towns
+1711,9.291,910,0.0,False,1,Mid-size towns
+1712,10.143,2928,1.0,False,1,Mid-size towns
+1713,11.353,5913,1.0,False,2,"Young, large households"
+1714,9.908,1357,0.19,False,1,Mid-size towns
+1715,8.961,1225,0.04,False,1,Mid-size towns
+1716,13.976,8917,1.0,False,0,Metropolitan cores
+1717,10.753,2100,1.0,False,1,Mid-size towns
+1718,7.366,275,0.0,False,4,"Small, shrinking rural"
+1719,9.784,1922,1.0,False,1,Mid-size towns
+1720,9.125,626,0.0,False,2,"Young, large households"
+1721,9.366,1369,0.25,False,2,"Young, large households"
+1722,8.775,1295,0.12,False,1,Mid-size towns
+1723,21.417,64612,1.0,False,0,Metropolitan cores
+1724,8.602,493,0.0,False,1,Mid-size towns
+1725,10.544,2338,1.0,False,1,Mid-size towns
+1726,10.54,1518,0.64,False,1,Mid-size towns
+1727,9.069,630,0.0,False,1,Mid-size towns
+1728,8.668,652,0.0,False,4,"Small, shrinking rural"
+1729,12.491,14426,1.0,False,0,Metropolitan cores
+1730,7.797,478,0.0,False,3,"Small towns, housing picking up"
+1731,8.477,872,0.0,False,3,"Small towns, housing picking up"
+1732,11.24,2354,1.0,True,1,Mid-size towns
+1733,13.271,6051,1.0,False,0,Metropolitan cores
+1734,11.124,871,0.0,False,1,Mid-size towns
+1735,8.609,756,0.0,False,3,"Small towns, housing picking up"
+1736,7.354,662,0.0,False,4,"Small, shrinking rural"
+1737,11.002,3778,1.0,False,2,"Young, large households"
+1738,8.774,861,0.0,False,1,Mid-size towns
+1739,15.901,15643,1.0,False,0,Metropolitan cores
+1740,10.051,2409,1.0,False,1,Mid-size towns
+1741,11.582,6234,1.0,False,0,Metropolitan cores
+1742,14.288,3399,1.0,False,1,Mid-size towns
+1743,11.345,3664,1.0,False,1,Mid-size towns
+1744,17.755,12609,1.0,False,0,Metropolitan cores
+1745,14.385,54151,1.0,False,0,Metropolitan cores
+1746,13.85,38893,1.0,False,0,Metropolitan cores
+1747,15.425,35800,1.0,False,0,Metropolitan cores
+1748,12.549,16010,1.0,False,0,Metropolitan cores
+1749,8.432,567,0.0,False,2,"Young, large households"
+1750,7.621,242,0.0,False,4,"Small, shrinking rural"
+1751,10.039,750,0.0,False,1,Mid-size towns
+1752,7.417,204,0.0,False,4,"Small, shrinking rural"
+1753,8.333,206,0.0,False,4,"Small, shrinking rural"
+1754,8.231,257,0.0,False,4,"Small, shrinking rural"
+1755,8.088,190,0.0,False,3,"Small towns, housing picking up"
+1756,7.456,250,0.0,False,3,"Small towns, housing picking up"
+1757,8.391,609,0.0,False,4,"Small, shrinking rural"
+1758,9.567,1676,0.9,False,1,Mid-size towns
+1759,8.109,374,0.0,False,3,"Small towns, housing picking up"
+1760,9.09,408,0.0,False,2,"Young, large households"
+1761,9.128,618,0.0,False,1,Mid-size towns
+1762,7.824,347,0.0,False,4,"Small, shrinking rural"
+1763,8.696,456,0.0,False,2,"Young, large households"
+1764,7.916,260,0.0,False,4,"Small, shrinking rural"
+1765,8.591,224,0.0,False,4,"Small, shrinking rural"
+1766,9.663,482,0.0,False,3,"Small towns, housing picking up"
+1767,7.419,203,0.0,False,3,"Small towns, housing picking up"
+1768,7.986,282,0.0,False,4,"Small, shrinking rural"
+1769,8.484,217,0.0,False,4,"Small, shrinking rural"
+1770,7.945,286,0.0,False,2,"Young, large households"
+1771,8.328,328,0.0,False,4,"Small, shrinking rural"
+1772,12.295,12581,1.0,False,0,Metropolitan cores
+1773,8.528,273,0.0,False,4,"Small, shrinking rural"
+1774,8.325,282,0.0,False,4,"Small, shrinking rural"
+1775,9.045,1030,0.0,False,1,Mid-size towns
+1776,8.462,472,0.0,False,1,Mid-size towns
+1777,8.025,222,0.0,False,3,"Small towns, housing picking up"
+1778,7.735,134,0.0,False,4,"Small, shrinking rural"
+1779,9.967,1146,0.0,False,1,Mid-size towns
+1780,13.628,30103,1.0,False,0,Metropolitan cores
+1781,9.55,540,0.0,False,1,Mid-size towns
+1782,15.216,16737,1.0,False,0,Metropolitan cores
+1783,7.579,356,0.0,False,4,"Small, shrinking rural"
+1784,10.222,656,0.0,False,1,Mid-size towns
+1785,8.786,761,0.0,False,4,"Small, shrinking rural"
+1786,8.908,1127,0.0,False,2,"Young, large households"
+1787,10.065,746,0.0,False,2,"Young, large households"
+1788,7.352,261,0.0,False,4,"Small, shrinking rural"
+1789,7.733,220,0.0,False,4,"Small, shrinking rural"
+1790,8.619,120,0.0,False,4,"Small, shrinking rural"
+1791,8.705,513,0.0,False,2,"Young, large households"
+1792,10.643,1638,0.88,True,1,Mid-size towns
+1793,9.187,514,0.0,False,1,Mid-size towns
+1794,8.858,731,0.0,False,1,Mid-size towns
+1795,10.93,489,0.0,False,1,Mid-size towns
+1796,7.795,509,0.0,False,4,"Small, shrinking rural"
+1797,6.847,441,0.0,False,4,"Small, shrinking rural"
+1798,9.546,1249,0.07,False,2,"Young, large households"
+1799,8.047,246,0.0,False,4,"Small, shrinking rural"
+1800,9.686,1967,1.0,False,2,"Young, large households"
+1801,8.721,642,0.0,False,2,"Young, large households"
+1802,8.244,406,0.0,False,4,"Small, shrinking rural"
+1803,10.795,1436,0.46,False,1,Mid-size towns
+1804,8.182,604,0.0,False,3,"Small towns, housing picking up"
+1805,8.556,186,0.0,False,4,"Small, shrinking rural"
+1806,9.726,1011,0.0,False,1,Mid-size towns
+1807,11.184,2450,1.0,False,1,Mid-size towns
+1808,8.857,271,0.0,False,4,"Small, shrinking rural"
+1809,10.006,716,0.0,False,2,"Young, large households"
+1810,13.845,25314,1.0,False,0,Metropolitan cores
+1811,10.742,1187,0.04,False,1,Mid-size towns
+1812,7.773,428,0.0,False,2,"Young, large households"
+1813,9.838,393,0.0,False,4,"Small, shrinking rural"
+1814,15.898,21620,1.0,False,0,Metropolitan cores
+1815,14.922,3556,1.0,False,0,Metropolitan cores
+1816,8.203,116,0.0,False,3,"Small towns, housing picking up"
+1817,8.041,244,0.0,False,4,"Small, shrinking rural"
+1818,15.054,1689,0.91,False,1,Mid-size towns
+1819,16.682,25723,1.0,False,0,Metropolitan cores
+1820,9.617,1309,0.13,False,1,Mid-size towns
+1821,12.246,8252,1.0,False,0,Metropolitan cores
+1822,7.909,176,0.0,False,3,"Small towns, housing picking up"
+1823,15.032,45112,1.0,False,0,Metropolitan cores
+1824,12.675,753,0.0,False,1,Mid-size towns
+1825,25.972,3925,1.0,False,1,Mid-size towns
+1826,12.536,5854,1.0,False,0,Metropolitan cores
+1827,13.816,17463,1.0,False,0,Metropolitan cores
+1828,8.012,232,0.0,False,1,Mid-size towns
+1829,22.771,55229,1.0,False,0,Metropolitan cores
+1830,10.284,1215,0.04,False,1,Mid-size towns
+1831,13.812,3590,1.0,False,0,Metropolitan cores
+1832,15.123,52381,1.0,False,0,Metropolitan cores
+1833,10.395,1290,0.1,False,1,Mid-size towns
+1834,8.885,439,0.0,False,1,Mid-size towns
+1835,15.669,45176,1.0,False,0,Metropolitan cores
+1836,7.707,257,0.0,False,4,"Small, shrinking rural"
+1837,7.907,576,0.0,False,1,Mid-size towns
+1838,8.317,682,0.0,False,3,"Small towns, housing picking up"
+1839,17.152,45245,1.0,False,0,Metropolitan cores
+1840,9.541,577,0.0,False,1,Mid-size towns
+1841,14.365,46117,1.0,False,0,Metropolitan cores
+1842,7.268,419,0.0,False,3,"Small towns, housing picking up"
+1843,8.125,234,0.0,False,4,"Small, shrinking rural"
+1844,19.513,54954,1.0,False,0,Metropolitan cores
+1845,7.371,161,0.0,False,4,"Small, shrinking rural"
+1846,14.302,9740,1.0,False,0,Metropolitan cores
+1847,11.888,306,0.0,False,1,Mid-size towns
+1848,7.951,227,0.0,False,4,"Small, shrinking rural"
+1849,12.201,2690,1.0,True,1,Mid-size towns
+1850,7.957,214,0.0,False,4,"Small, shrinking rural"
+1851,7.348,296,0.0,False,4,"Small, shrinking rural"
+1852,16.883,47636,1.0,False,0,Metropolitan cores
+1853,7.839,467,0.0,False,1,Mid-size towns
+1854,7.306,521,0.0,False,4,"Small, shrinking rural"
+1855,7.69,79,0.0,False,4,"Small, shrinking rural"
+1856,8.363,847,0.0,False,4,"Small, shrinking rural"
+1857,8.036,112,0.0,False,3,"Small towns, housing picking up"
+1858,8.071,247,0.0,False,4,"Small, shrinking rural"
+1859,12.269,29382,1.0,False,0,Metropolitan cores
+1860,7.986,267,0.0,False,4,"Small, shrinking rural"
+1861,8.427,368,0.0,False,3,"Small towns, housing picking up"
+1862,9.013,191,0.0,False,3,"Small towns, housing picking up"
+1863,16.218,26207,1.0,False,0,Metropolitan cores
+1864,16.051,35487,1.0,False,0,Metropolitan cores
+1865,7.156,125,0.0,False,3,"Small towns, housing picking up"
+1866,7.915,171,0.0,False,4,"Small, shrinking rural"
+1867,8.366,119,0.0,False,4,"Small, shrinking rural"
+1868,7.679,150,0.0,False,4,"Small, shrinking rural"
+1869,7.327,122,0.0,False,4,"Small, shrinking rural"
+1870,7.892,184,0.0,False,4,"Small, shrinking rural"
+1871,13.318,19938,1.0,False,0,Metropolitan cores
+1872,17.512,3074,1.0,False,0,Metropolitan cores
+1873,8.134,177,0.0,False,3,"Small towns, housing picking up"
+1874,8.343,198,0.0,False,4,"Small, shrinking rural"
+1875,8.323,237,0.0,False,4,"Small, shrinking rural"
+1876,8.084,413,0.0,False,4,"Small, shrinking rural"
+1877,7.803,309,0.0,False,4,"Small, shrinking rural"
+1878,8.816,109,0.0,False,2,"Young, large households"
+1879,8.514,592,0.0,False,3,"Small towns, housing picking up"
+1880,9.678,320,0.0,False,4,"Small, shrinking rural"
+1881,8.299,211,0.0,False,3,"Small towns, housing picking up"
+1882,8.187,218,0.0,False,4,"Small, shrinking rural"
+1883,7.458,306,0.0,False,1,Mid-size towns
+1884,8.146,126,0.0,False,4,"Small, shrinking rural"
+1885,6.995,104,0.0,False,4,"Small, shrinking rural"
+1886,14.259,14734,1.0,False,0,Metropolitan cores
+1887,11.301,1690,0.91,True,1,Mid-size towns
+1888,7.931,220,0.0,False,4,"Small, shrinking rural"
+1889,9.762,507,0.0,False,1,Mid-size towns
+1890,7.872,175,0.0,False,4,"Small, shrinking rural"
+1891,7.002,287,0.0,False,4,"Small, shrinking rural"
+1892,9.081,419,0.0,False,3,"Small towns, housing picking up"
+1893,6.491,233,0.0,False,4,"Small, shrinking rural"
+1894,6.846,216,0.0,False,4,"Small, shrinking rural"
+1895,7.963,173,0.0,False,4,"Small, shrinking rural"
+1896,8.082,531,0.0,False,1,Mid-size towns
+1897,7.159,384,0.0,False,4,"Small, shrinking rural"
+1898,7.956,240,0.0,False,4,"Small, shrinking rural"
+1899,9.071,484,0.0,False,4,"Small, shrinking rural"
+1900,7.121,331,0.0,False,4,"Small, shrinking rural"
+1901,7.62,107,0.0,False,4,"Small, shrinking rural"
+1902,8.613,317,0.0,False,3,"Small towns, housing picking up"
+1903,8.316,205,0.0,False,4,"Small, shrinking rural"
+1904,8.229,714,0.0,False,4,"Small, shrinking rural"
+1905,10.182,704,0.0,False,1,Mid-size towns
+1906,9.052,359,0.0,False,2,"Young, large households"
+1907,7.444,142,0.0,False,4,"Small, shrinking rural"
+1908,7.375,234,0.0,False,3,"Small towns, housing picking up"
+1909,7.1,145,0.0,False,3,"Small towns, housing picking up"
+1910,7.4,191,0.0,False,4,"Small, shrinking rural"
+1911,7.952,207,0.0,False,4,"Small, shrinking rural"
+1912,7.226,247,0.0,False,1,Mid-size towns
+1913,7.467,109,0.0,False,4,"Small, shrinking rural"
+1914,7.452,124,0.0,False,4,"Small, shrinking rural"
+1915,7.193,180,0.0,False,4,"Small, shrinking rural"
+1916,7.65,221,0.0,False,4,"Small, shrinking rural"
+1917,7.611,403,0.0,False,4,"Small, shrinking rural"
+1918,11.153,4319,1.0,False,2,"Young, large households"
+1919,8.504,327,0.0,False,3,"Small towns, housing picking up"
+1920,8.819,248,0.0,False,3,"Small towns, housing picking up"
+1921,9.716,862,0.0,False,2,"Young, large households"
+1922,15.155,39391,1.0,False,0,Metropolitan cores
+1923,8.249,240,0.0,False,3,"Small towns, housing picking up"
+1924,7.771,121,0.0,False,4,"Small, shrinking rural"
+1925,10.051,1383,0.29,False,1,Mid-size towns
+1926,9.172,875,0.0,False,1,Mid-size towns
+1927,7.918,131,0.0,False,4,"Small, shrinking rural"
+1928,20.392,1825,1.0,True,1,Mid-size towns
+1929,9.269,316,0.0,False,3,"Small towns, housing picking up"
+1930,7.359,299,0.0,False,3,"Small towns, housing picking up"
+1931,9.128,284,0.0,False,2,"Young, large households"
+1932,8.265,592,0.0,False,3,"Small towns, housing picking up"
+1933,8.256,316,0.0,False,4,"Small, shrinking rural"
+1934,7.724,197,0.0,False,4,"Small, shrinking rural"
+1935,11.682,3976,1.0,False,1,Mid-size towns
+1936,14.648,792,0.0,False,1,Mid-size towns
+1937,8.449,157,0.0,False,4,"Small, shrinking rural"
+1938,7.929,136,0.0,False,4,"Small, shrinking rural"
+1939,7.324,86,0.0,False,4,"Small, shrinking rural"
+1940,8.207,177,0.0,False,3,"Small towns, housing picking up"
+1941,8.787,187,0.0,False,2,"Young, large households"
+1942,6.864,269,0.0,False,4,"Small, shrinking rural"
+1943,7.058,92,0.0,False,3,"Small towns, housing picking up"
+1944,7.92,268,0.0,False,4,"Small, shrinking rural"
+1945,11.992,3076,1.0,False,1,Mid-size towns
+1946,8.987,148,0.0,False,4,"Small, shrinking rural"
+1947,6.846,398,0.0,False,4,"Small, shrinking rural"
+1948,7.519,91,0.0,False,4,"Small, shrinking rural"
+1949,7.665,287,0.0,False,3,"Small towns, housing picking up"
+1950,6.653,274,0.0,False,4,"Small, shrinking rural"
+1951,6.922,329,0.0,False,4,"Small, shrinking rural"
+1952,8.095,308,0.0,False,3,"Small towns, housing picking up"
+1953,7.601,231,0.0,False,1,Mid-size towns
+1954,8.144,110,0.0,False,3,"Small towns, housing picking up"
+1955,9.38,451,0.0,False,1,Mid-size towns
+1956,8.262,274,0.0,False,4,"Small, shrinking rural"
+1957,7.995,379,0.0,False,4,"Small, shrinking rural"
+1958,8.956,404,0.0,False,4,"Small, shrinking rural"
+1959,13.559,2896,1.0,False,0,Metropolitan cores
+1960,12.254,3523,1.0,False,0,Metropolitan cores
+1961,7.468,82,0.0,False,4,"Small, shrinking rural"
+1962,8.756,348,0.0,False,2,"Young, large households"
+1963,8.076,169,0.0,False,4,"Small, shrinking rural"
+1964,8.675,440,0.0,False,2,"Young, large households"
+1965,8.351,504,0.0,False,4,"Small, shrinking rural"
+1966,7.04,159,0.0,False,3,"Small towns, housing picking up"
+1967,7.392,300,0.0,False,2,"Young, large households"
+1968,9.383,1066,0.0,False,1,Mid-size towns
+1969,7.562,251,0.0,False,3,"Small towns, housing picking up"
+1970,8.861,471,0.0,False,2,"Young, large households"
+1971,7.148,412,0.0,False,4,"Small, shrinking rural"
+1972,7.511,152,0.0,False,3,"Small towns, housing picking up"
+1973,7.665,113,0.0,False,4,"Small, shrinking rural"
+1974,8.909,1311,0.13,False,4,"Small, shrinking rural"
+1975,8.713,433,0.0,False,3,"Small towns, housing picking up"
+1976,7.561,168,0.0,False,3,"Small towns, housing picking up"
+1977,7.269,65,0.0,False,4,"Small, shrinking rural"
+1978,7.885,161,0.0,False,4,"Small, shrinking rural"
+1979,7.785,185,0.0,False,4,"Small, shrinking rural"
+1980,8.208,398,0.0,False,2,"Young, large households"
+1981,7.476,235,0.0,False,3,"Small towns, housing picking up"
+1982,8.568,424,0.0,False,1,Mid-size towns
+1983,8.475,417,0.0,False,4,"Small, shrinking rural"
+1984,10.889,208,0.0,False,1,Mid-size towns
+1985,8.483,388,0.0,False,2,"Young, large households"
+1986,9.954,597,0.0,False,1,Mid-size towns
+1987,11.897,309,0.0,False,3,"Small towns, housing picking up"
+1988,8.415,236,0.0,False,4,"Small, shrinking rural"
+1989,8.004,283,0.0,False,3,"Small towns, housing picking up"
+1990,8.224,214,0.0,False,3,"Small towns, housing picking up"
+1991,8.22,244,0.0,False,3,"Small towns, housing picking up"
+1992,19.225,3344,1.0,False,0,Metropolitan cores
+1993,9.696,388,0.0,False,3,"Small towns, housing picking up"
+1994,7.54,62,0.0,False,4,"Small, shrinking rural"
+1995,8.187,435,0.0,False,4,"Small, shrinking rural"
+1996,7.229,102,0.0,False,4,"Small, shrinking rural"
+1997,8.694,259,0.0,False,4,"Small, shrinking rural"
+1998,8.859,212,0.0,False,4,"Small, shrinking rural"
+2000,16.227,8098,1.0,False,0,Metropolitan cores
+2001,8.174,108,0.0,False,3,"Small towns, housing picking up"
+2002,9.075,530,0.0,False,2,"Young, large households"
+2003,13.999,23426,1.0,False,0,Metropolitan cores
+2004,14.899,35638,1.0,False,0,Metropolitan cores
+2005,15.911,32570,1.0,False,0,Metropolitan cores
+2006,15.662,5694,1.0,True,0,Metropolitan cores
+2007,15.088,14622,1.0,False,0,Metropolitan cores
+2008,6.78,163,0.0,False,3,"Small towns, housing picking up"
+2009,14.02,7879,1.0,False,0,Metropolitan cores
+2010,14.578,13952,1.0,False,0,Metropolitan cores
+2011,7.438,308,0.0,False,2,"Young, large households"
+2012,15.495,35502,1.0,False,0,Metropolitan cores
+2013,12.66,3542,1.0,False,0,Metropolitan cores
+2014,13.447,16133,1.0,False,0,Metropolitan cores
+2015,17.079,20886,1.0,False,0,Metropolitan cores
+2016,12.565,18512,1.0,False,0,Metropolitan cores
+2017,10.274,699,0.0,False,1,Mid-size towns
+2018,13.588,2324,1.0,False,0,Metropolitan cores
+2019,12.771,1705,0.92,True,1,Mid-size towns
+2020,109.315,5887,1.0,False,1,Mid-size towns
+2021,16.15,3271,1.0,False,1,Mid-size towns
+2022,17.004,4108,1.0,False,0,Metropolitan cores
+2023,8.144,164,0.0,False,3,"Small towns, housing picking up"
+2024,7.898,323,0.0,False,4,"Small, shrinking rural"
+2025,8.223,144,0.0,False,3,"Small towns, housing picking up"
+2026,26.014,833,0.0,False,1,Mid-size towns
+2027,8.461,201,0.0,False,3,"Small towns, housing picking up"
+2028,8.27,450,0.0,False,4,"Small, shrinking rural"
+2029,10.978,830,0.0,False,1,Mid-size towns
+2030,11.829,6686,1.0,False,0,Metropolitan cores
+2031,9.376,777,0.0,False,1,Mid-size towns
+2032,19.811,19303,1.0,False,0,Metropolitan cores
+2033,15.725,23706,1.0,False,0,Metropolitan cores
+2034,13.446,8359,1.0,False,0,Metropolitan cores
+2035,25.545,8473,1.0,False,0,Metropolitan cores
+2036,18.472,7200,1.0,False,0,Metropolitan cores
+2037,17.727,45420,1.0,False,0,Metropolitan cores
+2038,16.151,14476,1.0,False,0,Metropolitan cores
+2039,18.612,41643,1.0,False,0,Metropolitan cores
+2040,11.627,13927,1.0,False,0,Metropolitan cores
+2041,17.633,23619,1.0,False,0,Metropolitan cores
+2042,11.981,3402,1.0,False,2,"Young, large households"
+2043,15.427,11215,1.0,False,0,Metropolitan cores
+2044,12.122,7413,1.0,False,0,Metropolitan cores
+2045,13.962,9432,1.0,True,0,Metropolitan cores
+2046,15.015,29461,1.0,False,0,Metropolitan cores
+2047,15.02,28820,1.0,False,0,Metropolitan cores
+2048,13.2,15346,1.0,False,0,Metropolitan cores
+2049,16.592,28392,1.0,False,0,Metropolitan cores
+2050,20.752,37550,1.0,False,0,Metropolitan cores
+2051,17.235,27597,1.0,False,0,Metropolitan cores
+2052,13.984,16885,1.0,False,0,Metropolitan cores
+2053,19.266,70118,1.0,False,0,Metropolitan cores
+2054,13.734,24173,1.0,False,0,Metropolitan cores
+2055,12.567,21400,1.0,False,0,Metropolitan cores
+2056,12.896,16042,1.0,False,0,Metropolitan cores
+2057,12.197,24182,1.0,False,0,Metropolitan cores
+2058,17.228,8568,1.0,False,0,Metropolitan cores
+2059,14.884,8625,1.0,False,0,Metropolitan cores
+2060,13.596,11307,1.0,True,0,Metropolitan cores
+2061,11.297,1900,1.0,False,2,"Young, large households"
+2062,14.426,22917,1.0,False,0,Metropolitan cores
+2063,14.795,8539,1.0,False,0,Metropolitan cores
+2064,13.795,11925,1.0,False,0,Metropolitan cores
+2065,18.972,18690,1.0,True,0,Metropolitan cores
+2066,12.638,14449,1.0,False,0,Metropolitan cores
+2067,17.446,19967,1.0,False,0,Metropolitan cores
+2068,13.681,14992,1.0,False,0,Metropolitan cores
+2069,15.768,3121,1.0,False,0,Metropolitan cores
+2070,11.83,3786,1.0,False,0,Metropolitan cores
+2071,13.97,9191,1.0,False,0,Metropolitan cores
+2072,19.7,22588,1.0,True,0,Metropolitan cores
+2073,12.42,4835,1.0,False,0,Metropolitan cores
+2074,13.484,18752,1.0,True,0,Metropolitan cores
+2076,13.875,18317,1.0,False,0,Metropolitan cores
+2077,13.17,11014,1.0,False,0,Metropolitan cores
+2078,12.749,10617,1.0,False,0,Metropolitan cores
+2079,16.958,24137,1.0,False,0,Metropolitan cores
+2080,13.219,15010,1.0,False,0,Metropolitan cores
+2081,11.834,5139,1.0,True,1,Mid-size towns
+2082,11.79,6211,1.0,False,1,Mid-size towns
+2083,11.416,1805,1.0,False,1,Mid-size towns
+2084,12.478,9477,1.0,False,0,Metropolitan cores
+2085,13.826,21339,1.0,False,0,Metropolitan cores
+2086,12.105,8109,1.0,False,0,Metropolitan cores
+2087,14.575,15605,1.0,False,0,Metropolitan cores
+2088,15.518,9562,1.0,False,0,Metropolitan cores
+2089,12.687,7423,1.0,False,0,Metropolitan cores
+2090,9.103,2481,1.0,True,1,Mid-size towns
+2091,10.958,10667,1.0,False,2,"Young, large households"
+2092,15.566,17322,1.0,False,0,Metropolitan cores
+2093,20.15,19546,1.0,False,0,Metropolitan cores
+2094,12.009,3072,1.0,False,1,Mid-size towns
+2095,15.272,8196,1.0,False,0,Metropolitan cores
+2096,15.203,15367,1.0,False,0,Metropolitan cores
+2097,12.663,17321,1.0,False,0,Metropolitan cores
+2098,13.908,15291,1.0,False,0,Metropolitan cores
+2099,10.702,4987,1.0,False,2,"Young, large households"
+2100,8.855,1291,0.1,False,1,Mid-size towns
+2101,11.426,2649,1.0,False,1,Mid-size towns
+2103,12.123,12774,1.0,False,0,Metropolitan cores
+2105,8.442,292,0.0,False,1,Mid-size towns
+2106,9.355,421,0.0,False,1,Mid-size towns
+2107,9.761,479,0.0,False,2,"Young, large households"
