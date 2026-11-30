@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "description": "ECON 449 use case 08: Arçelik store white-space dashboard",
   "scripts": {
+    "train": "python3 scripts/train_models.py all",
     "build": "python3 scripts/build_dashboard.py",
     "test:parity": "node tests/parity.mjs",
     "test:ui": "node tests/ui.mjs",

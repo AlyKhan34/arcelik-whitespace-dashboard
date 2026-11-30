@@ -84,6 +84,16 @@ A store is **active in month M** if `open_month ≤ M` and (`close_month` is bla
 
 `national` = Σ stores / Σ households over all 973 districts × 100,000 = **10.97** (2025, Oct 2026).
 
+## Phase 2 files (`scripts/make_sales.py`, `scripts/train_models.py`)
+
+| File | Rows | Columns |
+|---|---|---|
+| `sales_dummy_monthly.csv` (**dummy**, seed 2026) | 16,981 | `tuik_code`, `period` (YYYY-MM), `active_stores`, `households` (that year), `units` sold |
+| `split.csv` | 502 | `tuik_code`, `set`: `train` (402) or `holdout` (100; validation = Jan–Jun 2025, test = Jul–Dec 2025). Seed 449, fixed before any fit |
+| `model_outputs.csv` | 973 | `pred_rate_2025` (units / 1,000 households / month, mean of 2025), `pred_units_2025` (units a year), `p_open` (P(demand ≥ 1,500)), `flag_model_open` (no store in Oct 2026 and p_open ≥ 0.67), `segment_id`, `segment_name` |
+| `model_monthly_2025.csv` | 11,676 | `tuik_code`, `period`, `pred_units` (refit model, every month of 2025) |
+| `model_report.json` | – | Metrics (validation, test), chosen model, leakage check, test timestamp, importances, misses, tourism check, decision settings, k-means diagnostics, segment profiles, built-in relationships |
+
 ## Other metrics used on the dashboard
 
 | Metric | Formula |

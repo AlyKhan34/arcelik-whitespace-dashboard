@@ -21,6 +21,12 @@ function readCsv(file) {
   return rows.map(r => Object.fromEntries(r.split(',').map((v, i) => [cols[i], v])));
 }
 const districts = readCsv('district_metrics_2025.csv');
+const model = readCsv('model_outputs.csv');                         // phase 2 outputs (Python)
+const report = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/model_report.json'), 'utf8'));
+const byCode = new Map(districts.map(d => [d.tuik_code, d]));
+const topPred = model.reduce((a, b) => (+b.pred_units_2025 > +a.pred_units_2025 ? b : a));
+const openList = model.filter(m => m.flag_model_open === 'True').sort((a, b) => b.pred_units_2025 - a.pred_units_2025);
+const nameOf = (m) => byCode.get(m.tuik_code).ilce;
 const stores = readCsv('stores_dummy.csv');
 function expected(f) {
   const y = f.y || 2025, m = f.m || '2026-10';
@@ -71,7 +77,8 @@ ok(toNum(k[4]) === 30, 'white-space districts 30', k[4]);
 ok(toNum(k[5]) === 1760292, 'housing sales 2025 1,760,292', k[5]);
 await open('#/ranking');
 const chips = await page.$$eval('.chip b', els => els.map(e => e.textContent).join(' / '));
-ok(chips === '30 / 53 / 57 / 23', 'flag chips 30 / 53 / 57 / 23', chips);
+ok(chips === `${openList.length} / 30 / 53 / 57 / 23`, `flag chips: 🟢 ${openList.length}, then 30 / 53 / 57 / 23`, chips);
+await open('#/ranking?s=rank');
 const first = await page.textContent('#tbl tbody tr:first-child');
 ok(first.includes('Esenyurt') && first.includes('97.7'), 'rank 1 = İstanbul / Esenyurt 97.7', first.slice(0, 80));
 
@@ -128,13 +135,13 @@ for (const [w, col] of [['100-0-0', 'households_2025'], ['0-100-0', 'sege_score'
   const txt = await page.textContent('.wsum');
   ok(txt.includes(`${want.il} / ${want.ilce}`) && txt.includes('100.0'), `weights ${w}: rank 1 = ${want.il} / ${want.ilce} (top ${col}), score 100.0`, txt);
 }
-await open('#/ranking?w=100-0-0');
+await open('#/ranking?w=100-0-0&s=rank');
 ok((await page.textContent('#tbl tbody tr:first-child')).includes(maxBy('households_2025').ilce), '  ...and the ranking page uses the same weights');
 // district route + 2023 note
 await open('#/district/2053');
 ok((await page.textContent('.dname')) === 'Esenyurt', '#/district/2053 opens Esenyurt');
 await open('#/ranking?y=2023');
-ok((await page.$('.note')) !== null && (await page.$$eval('.chip b', e => e[2].textContent)) === '–', '2023: housing boom shown as empty with a note');
+ok((await page.$('.note')) !== null && (await page.$$eval('.chip b', e => e[3].textContent)) === '–', '2023: housing boom shown as empty with a note');
 
 // ---------- usability: empty states, notices, filter chips, map, navigation
 console.log('\n== usability');
@@ -163,7 +170,7 @@ ok(!(await page.$('select[data-f="b"]')) && toNum((await kpis())[0]) === 3069 &&
   'no brand filter and no "Beko" anywhere; an old ?b=Beko link shows all 3,069 stores');
 ok(stores.every(s => s.brand === 'Arçelik'), 'stores_dummy.csv: every row is Arçelik');
 await open('#/overview');
-ok((await page.textContent('.opp-list li:first-child')).includes('Atakum'), 'opportunities list starts with Atakum (rank-9 white space)');
+ok((await page.textContent('.opp-list li:first-child')).includes(nameOf(openList[0])), `opportunities list starts with the top 🟢 candidate (${nameOf(openList[0])})`);
 await page.click('.kpi.alert a');
 await page.waitForSelector('#tbl table');
 ok(toNum(await page.textContent('#tbl .tools .muted')) === 30, 'white-space KPI "view list" -> ranking filtered to 30');
@@ -200,7 +207,7 @@ await open('#/ranking');
 await page.focus('#tbl tbody tr:first-child');
 await page.keyboard.press('Enter');
 await page.waitForTimeout(200);
-ok((await page.evaluate(() => window.__ws.state().page)) === 'district' && (await page.textContent('.dname')) === 'Esenyurt', 'Enter on a focused ranking row opens the district');
+ok((await page.evaluate(() => window.__ws.state().page)) === 'district' && (await page.textContent('.dname')) === nameOf(topPred), 'Enter on a focused ranking row opens the district');
 // district search: exact pick opens at once, a partial name + Enter takes the best match, no match says so
 const pickTo = async (text, enter) => {
   await open('#/district/2053');
@@ -235,6 +242,8 @@ await page.waitForTimeout(200);
 const topHH = districts.reduce((a, b) => (+b.households_2025 > +a.households_2025 ? b : a));
 await page.click('#nav a[href^="#/ranking"]');
 await page.waitForSelector('#tbl table');
+await page.click('[data-act="sort"][data-v="score"]');
+await page.waitForTimeout(150);
 ok((await page.textContent('#tbl tbody tr:first-child')).includes(topHH.ilce) && await page.isVisible('.context .fchip[data-k="w"]'),
   `weights 100/0/0, then the sidebar link to Ranking: rank 1 = ${topHH.ilce} (most households) and a weights chip is shown`);
 await page.click('#nav a[href^="#/overview"]');
@@ -242,7 +251,7 @@ await page.waitForTimeout(200);
 ok(decodeURIComponent(await page.evaluate(() => location.hash)).includes('w=100-0-0'), '  ...the Overview link keeps the weights too');
 await page.click('.context .fchip[data-k="w"]');
 await page.waitForTimeout(200);
-ok(await page.evaluate(() => window.__ws.state().w.join('/')) === '40/30/30' && (await page.textContent('.opp-list li:first-child')).includes('Atakum'),
+ok(await page.evaluate(() => window.__ws.state().w.join('/')) === '40/30/30' && (await page.textContent('.opp-list li:first-child')).includes(nameOf(openList[0])),
   '  removing the weights chip restores 40 / 30 / 30');
 
 // several flags at once (any / all) + store quick filter, chart and table agree
@@ -258,7 +267,7 @@ const rowsN = async () => toNum(await page.textContent('#tbl .tools .muted'));
 const topN = async () => page.evaluate(() => { const el = document.getElementById('ch-top'); return el ? echarts.getInstanceByDom(el).getOption().series[0].data.length : 0; });
 ok(await rowsN() === inter && await topN() === Math.min(20, inter) && decodeURIComponent(await page.evaluate(() => location.hash)).includes('flag=white_space,housing_boom'),
   `white space + housing boom (default AND): only the ${inter} districts with both flags, chart agrees, kept in the URL`, `${await rowsN()} / ${await topN()}`);
-const bothFlags = await page.$$eval('#tbl tbody tr', trs => trs.every(tr => tr.querySelector('.flag-white_space') && tr.querySelector('.flag-housing_boom')));
+const bothFlags = await page.$$eval('#tbl tbody tr', trs => trs.every(tr => tr.querySelector('.fe-white_space') && tr.querySelector('.fe-housing_boom')));
 ok(bothFlags, '  ...every listed row carries both flags');
 await page.click('[data-act="fm"][data-v="any"]');
 await page.waitForTimeout(150);
@@ -291,9 +300,54 @@ for (const width of [1280, 390]) {
   ok(Math.abs(ratio - 19 / 6 * 0.78) < 0.05, `map at ${width}px keeps its aspect ratio (${(19 / 6 * 0.78).toFixed(2)})`, ratio.toFixed(2));
 }
 
+// ---------- phase 2: model outputs rendered as Python computed them
+console.log('\n== phase 2 (model)');
+ok(report.leakage_check.passed && report.test.metrics.ridge.mape < report.test.metrics.B1.mape && report.test.metrics.ridge.mape < report.test.metrics.B2.mape
+  && report.test.metrics.ridge.spearman > report.test.metrics.phase1_score.spearman, 'report: leakage check passed; model beats B1, B2 (MAPE) and the phase 1 score (Spearman)');
+await open('#/overview');
+k = await kpis();
+ok(toNum(k[6]) === openList.length, `overview KPI: 🟢 ${openList.length} open candidates`, k[6]);
+await open('#/ranking');
+const r1 = await page.textContent('#tbl tbody tr:first-child');
+ok(r1.includes(nameOf(topPred)) && r1.includes(Number(topPred.pred_units_2025).toLocaleString('en-GB')) && (await page.textContent('#tbl th[aria-sort="descending"]')).includes('Predicted demand'),
+  `ranking: sorted by predicted demand by default, row 1 = ${nameOf(topPred)} (${topPred.pred_units_2025} units)`, r1.slice(0, 90));
+const bothN = model.filter(m => m.flag_model_open === 'True' && byCode.get(m.tuik_code).flag_white_space === 'True').length;
+await open('#/ranking?flag=model_open,white_space');
+ok(toNum(await page.textContent('#tbl .tools .muted')) === bothN, `🟢 + 🔴 (AND): ${bothN} districts carry both`);
+await open('#/ranking?flag=model_open,under_served');
+ok(await page.isVisible('.notice.conflict') && toNum(await page.textContent('#tbl .tools .muted')) === 0, '🟢 + under-served (AND): 0, with the "never together" note');
+await open('#/model');
+const mtxt = await page.textContent('.mtable');
+ok(mtxt.includes((report.test.metrics.ridge.mape * 100).toFixed(1) + '%') && mtxt.includes((report.test.metrics.B1.mape * 100).toFixed(1) + '%') && await page.isVisible('.badge-chosen'),
+  'model page: test MAPE of the model and B1 as in the report, chosen model marked');
+ok((await page.textContent('.stamp')).includes('13:13'), 'model page: the first test-scoring time is shown', await page.textContent('.stamp'));
+const relN = await page.$$eval('.st', els => els.length);
+ok(relN === 8, 'model page: all 8 built-in relationships listed with a result');
+// cost sliders: threshold and the 🟢 count follow (P(open) itself is fixed by Python)
+const p50 = model.filter(m => +byCode.get(m.tuik_code).stores === 0 && +m.p_open >= 0.5).length;
+await page.$eval('[data-cost="cy"]', el => { el.value = '1.5'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+await page.waitForTimeout(150);
+ok(toNum(await page.textContent('#mopen')) === p50 && (await page.textContent('#mformula')).includes('0.50') && decodeURIComponent(await page.evaluate(() => location.hash)).includes('cy=1.5'),
+  `cost slider 1.5 / 1.5 -> threshold 0.50 and ${p50} candidates, kept in the URL`, await page.textContent('#mopen'));
+await page.click('#nav a[href^="#/ranking"]');
+await page.waitForSelector('#tbl table');
+ok(toNum(await page.$$eval('.chip b', e => e[0].textContent)) === p50, '  ...and the ranking page uses the same threshold');
+await open('#/segments');
+const segDistricts = await page.$$eval('.segcard dl > div:first-child dd', els => els.map(e => +e.textContent.replace(/\D/g, '')));
+ok(segDistricts.length === report.segments.k && segDistricts.reduce((a, b) => a + b, 0) === 973, `segments page: ${report.segments.k} cards covering all 973 districts`, segDistricts.join('+'));
+const vm = await page.evaluate(() => echarts.getInstanceByDom(document.getElementById('ch-segmap')).getOption().visualMap[0].type);
+ok(vm === 'piecewise' && await page.$('#ch-elbow canvas') && await page.$('#ch-sil canvas'), 'segments page: map coloured by segment, elbow and silhouette charts drawn');
+await open('#/overview?c=pred');
+ok((await page.evaluate(() => echarts.getInstanceByDom(document.getElementById('ch-map')).getOption().visualMap[0].max)) === 5, 'map colour toggle: predicted demand (log scale)');
+const esen = model.find(m => byCode.get(m.tuik_code).ilce === 'Esenyurt');
+await open('#/district/2053');
+const mc = await page.textContent('.model-card');
+ok(mc.includes(Number(esen.pred_units_2025).toLocaleString('en-GB')) && mc.includes(esen.segment_name) && await page.$('#ch-dmodel canvas'),
+  `district page: Esenyurt predicted ${esen.pred_units_2025} units, ${esen.segment_name}, actual vs predicted chart`);
+
 // ---------- S3-S5: pages x languages x widths; offline, no errors, no horizontal scroll, how-to + tooltips
 console.log('\n== pages x EN/TR x 1280/390 (S3-S5)');
-for (const lang of ['en', 'tr']) for (const width of [1280, 390]) for (const p of ['overview', 'ranking', 'district/2053', 'method']) {
+for (const lang of ['en', 'tr']) for (const width of [1280, 390]) for (const p of ['overview', 'ranking', 'district/2053', 'segments', 'model', 'method']) {
   await open('#/' + p, lang, width);
   const scroll = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   const howto = await page.$$eval('.howto', e => e.length);
