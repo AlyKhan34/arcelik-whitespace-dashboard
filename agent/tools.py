@@ -106,7 +106,7 @@ def _row_out(r, extra=()):
     out = {'district': f"{r['il']} / {r['ilce']}", 'code': r['code'], 'region': r['region'],
            'households_2025': r['households_2025'], 'stores': r['stores'],
            'predicted_demand_units_per_year': r['pred_units_2025'],
-           'predicted_rate_units_per_1k_hh_per_month': r['pred_rate_2025'],
+           'predicted_rate_units_per_1k_hh_per_month': round(r['pred_rate_2025'], 1),
            'p_open_pays': r['p_open'], 'phase1_score': r['score'],
            'flags': r['flags'] + (['model_open'] if r['flag_model_open'] else []),
            'segment': seg['name']}
@@ -193,9 +193,9 @@ def get_district(district):
                                   'national_per_100k_households': D['about']['national_stores_per_100k_hh']},
         'actual_2025': None if r['actual_units_2025'] is None else {
             'units': r['actual_units_2025'], 'months_with_a_store': r['actual_months_2025'],
-            'rate_units_per_1k_hh_per_month': r['actual_rate_2025']},
+            'rate_units_per_1k_hh_per_month': None if r['actual_rate_2025'] is None else round(r['actual_rate_2025'], 1)},
         'model': {'predicted_demand_units_per_year': r['pred_units_2025'],
-                  'predicted_rate_units_per_1k_hh_per_month': r['pred_rate_2025'],
+                  'predicted_rate_units_per_1k_hh_per_month': round(r['pred_rate_2025'], 1),
                   'p_open_pays': r['p_open'], 'break_even_units_per_year': M['break_even_units'],
                   'threshold': round(M['threshold'], 3), 'model_open_candidate': open_candidate},
         'phase1': {'score': r['score'], 'rank': r['rank'], 'out_of': len(D['districts']), 'flags': r['flags']},
@@ -381,9 +381,12 @@ _FILTER_PROPS = {
     'segment': {'type': 'string', 'description': 'Segment name, e.g. "Metropolitan cores", "Mid-size towns"'},
     'has_store': {'type': 'string', 'enum': ['yes', 'no', 'any'],
                   'description': 'yes = has an active Arçelik store (Oct 2026), no = no store'},
-    'flag': {'type': 'string', 'enum': FLAGS,
-             'description': 'white_space (phase 1: score >= 70, no store), model_open (phase 2: no store and '
-                            'P(open pays) >= 0.67), under_served, housing_boom, over_served'},
+    'flag': {'anyOf': [{'type': 'string', 'enum': FLAGS},
+                       {'type': 'array', 'items': {'type': 'string', 'enum': FLAGS}, 'minItems': 1}],
+             'description': 'One flag, or a list of flags that must ALL hold (e.g. ["white_space", "housing_boom"]). '
+                            'white_space (phase 1: score >= 70, no store), model_open (phase 2: no store and '
+                            'P(open pays) >= 0.67), under_served, housing_boom, over_served. For "districts with '
+                            'both X and Y" pass both here; never intersect two lists yourself'},
 }
 
 TOOL_SPECS = [

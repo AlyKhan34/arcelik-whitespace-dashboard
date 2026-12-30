@@ -110,6 +110,15 @@ outs = [T.rank_districts(), T.get_district('Atakum'), T.similar_districts('Ataku
 check('every tool returns a source', all(o.get('source') for o in outs))
 check('every tool spec has a function', {s['name'] for s in T.TOOL_SPECS} == set(T.TOOLS))
 
+# general review, 30 Dec 2026
+both = T.rank_districts(flag=['white_space', 'housing_boom'], limit=20)
+check('two flags must both hold (10 districts)', both['matching_districts'] == 10 and
+      all({'white_space', 'housing_boom'} <= set(x['flags']) for x in both['rows']))
+check('summary takes a flag list too', T.summary(flag=['white_space', 'housing_boom'])['districts'] == 10)
+check('segment totals given (no own sums)', T.segment_info()['all_segments_total'] == {'districts': 973, 'open_candidates': 61})
+rates = [x['predicted_rate_units_per_1k_hh_per_month'] for x in T.rank_districts(limit=20)['rows']]
+check('rates rounded to 1 decimal', all(round(r, 1) == r for r in rates))
+
 fails = [r for r in results if not r[1]]
 for n, ok, det in results:
     print(('  ok   ' if ok else '  FAIL ') + n + ('' if ok else f'  -> {det}'))
