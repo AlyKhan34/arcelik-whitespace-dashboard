@@ -1,6 +1,25 @@
 /* All page strings, EN + TR. District, province and region names are never translated. */
 window.WS_I18N = {
   en: {
+    // ---- phase 3 (chat)
+    chat_open: 'Ask the data', chat_title: 'Ask the data', chat_sub: 'Answers from this dashboard\'s data and the phase 2 model',
+    chat_close: 'Close', chat_clear: 'Clear chat', chat_logout: 'Log out',
+    chat_intro: 'Ask a question in plain language. Every number comes from the dashboard\'s data; the sources are listed under each answer. Try:',
+    chat_ex1: 'Which 5 districts without a store have the highest predicted demand?',
+    chat_ex2: 'What store format suits Atakum, and why?',
+    chat_ex3: 'How accurate is the demand model compared with a simple baseline?',
+    chat_login: 'The chat needs a username and password (from the hand-in mail).', chat_user: 'Username', chat_pass: 'Password', chat_login_btn: 'Log in',
+    chat_ph: 'Ask about districts, stores, the model… (Enter to send)', chat_send: 'Send', chat_wait: 'Looking it up…',
+    chat_fine: 'AI answers from dummy store and sales data. Check before you act.',
+    chat_sources: 'Sources', chat_src_none: 'Sources: none (no tool was called, so the answer has no numbers from the data)',
+    chat_err_auth: 'Wrong username or password. Please log in again.', chat_err_rate: 'The chat is busy. Please try again in a minute.',
+    chat_err_bad: 'The question could not be sent (too long or empty?).', chat_err_down: 'The chat backend is not reachable right now. The dashboard itself still works.',
+    chat_no_backend: 'The chat backend is not configured in this build.',
+    src_no_store: 'no store', src_has_store: 'has a store', src_any_store: 'with or without a store', src_sorted: 'sorted by {s}',
+    src_sort_predicted_demand: 'predicted demand', src_sort_score: 'phase 1 score', src_sort_p_open: 'P(open pays)', src_sort_households: 'households',
+    src_flag_model_open: 'model open candidates', src_flag_white_space: 'white space', src_flag_under_served: 'under-served',
+    src_flag_housing_boom: 'housing boom', src_flag_over_served: 'over-served', src_top: 'top {n}',
+    src_housing_sales_pct: 'housing sales {v}%', src_households_pct: 'households {v}%',
     // ---- phase 2 (models)
     nav_segments: 'Segments', nav_model: 'Model',
     howto_segments: 'Five district types found by k-means on all 973 districts. Each type gets a store format and one action.',
@@ -179,6 +198,25 @@ window.WS_I18N = {
     as6: 'Two names fixed to match TÜİK: SEGE\'s "Bahşili" → Bahşılı, "Ondokuzmayıs" → 19 Mayıs.',
   },
   tr: {
+    // ---- faz 3 (sohbet)
+    chat_open: 'Veriye sor', chat_title: 'Veriye sor', chat_sub: 'Yanıtlar bu panelin verisinden ve faz 2 modelinden',
+    chat_close: 'Kapat', chat_clear: 'Sohbeti temizle', chat_logout: 'Çıkış',
+    chat_intro: 'Sorunuzu düz bir dille yazın. Her sayı panelin verisinden gelir; kaynaklar her yanıtın altında listelenir. Örnekler:',
+    chat_ex1: 'Mağazası olmayan ve tahmini talebi en yüksek 5 ilçe hangileri?',
+    chat_ex2: 'Atakum için hangi mağaza formatı uygun, neden?',
+    chat_ex3: 'Talep modeli basit bir karşılaştırmaya göre ne kadar isabetli?',
+    chat_login: 'Sohbet için kullanıcı adı ve şifre gerekir (teslim e-postasında).', chat_user: 'Kullanıcı adı', chat_pass: 'Şifre', chat_login_btn: 'Giriş',
+    chat_ph: 'İlçeler, mağazalar, model hakkında sorun… (göndermek için Enter)', chat_send: 'Gönder', chat_wait: 'Veriye bakılıyor…',
+    chat_fine: 'Yapay zekâ yanıtı; mağaza ve satış verisi sahtedir. Karar vermeden önce kontrol edin.',
+    chat_sources: 'Kaynaklar', chat_src_none: 'Kaynak: yok (hiçbir araç çağrılmadı; yanıtta veriden sayı yok)',
+    chat_err_auth: 'Kullanıcı adı veya şifre yanlış. Lütfen yeniden giriş yapın.', chat_err_rate: 'Sohbet şu an yoğun. Lütfen bir dakika sonra tekrar deneyin.',
+    chat_err_bad: 'Soru gönderilemedi (çok uzun ya da boş mu?).', chat_err_down: 'Sohbet sunucusuna şu an ulaşılamıyor. Panelin kendisi çalışmaya devam ediyor.',
+    chat_no_backend: 'Bu sürümde sohbet sunucusu ayarlanmamış.',
+    src_no_store: 'mağazasız', src_has_store: 'mağazalı', src_any_store: 'mağazalı ya da mağazasız', src_sorted: '{s} sırasına göre',
+    src_sort_predicted_demand: 'tahmini talep', src_sort_score: 'faz 1 puanı', src_sort_p_open: 'P(açılış kârlı)', src_sort_households: 'hane',
+    src_flag_model_open: 'model açılış adayları', src_flag_white_space: 'boşluk', src_flag_under_served: 'az hizmet alan',
+    src_flag_housing_boom: 'konut patlaması', src_flag_over_served: 'fazla hizmet alan', src_top: 'ilk {n}',
+    src_housing_sales_pct: 'konut satışı %{v}', src_households_pct: 'hane %{v}',
     // ---- faz 2 (modeller)
     nav_segments: 'Segmentler', nav_model: 'Model',
     howto_segments: '973 ilçenin tamamında k-means ile bulunan beş ilçe tipi. Her tipin bir mağaza formatı ve bir aksiyonu var.',

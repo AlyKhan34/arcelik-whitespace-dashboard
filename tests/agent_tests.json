@@ -1,0 +1,12 @@
+[
+  {"id": 1, "lang": "en", "question": "Which 5 districts without a store have the highest predicted demand?"},
+  {"id": 2, "lang": "tr", "question": "Atakum için hangi mağaza formatı uygun, neden?"},
+  {"id": 3, "lang": "en", "question": "How does Atakum's predicted demand compare with similar districts that have a store?"},
+  {"id": 4, "lang": "en", "question": "How many districts does the model flag as open-a-store candidates, and how does that compare with the phase 1 white-space flag?"},
+  {"id": 5, "lang": "tr", "question": "İzmir'de mağazası olmayan hangi ilçeler açılış adayı?"},
+  {"id": 6, "lang": "en", "question": "Which segment has the most open-a-store candidates, and what is its recommended action?"},
+  {"id": 7, "lang": "en", "question": "If housing sales in Kiraz rose 50%, would it still be a candidate? What happens to predicted demand?"},
+  {"id": 8, "lang": "en", "question": "How accurate is the demand model compared with a simple baseline?"},
+  {"id": 9, "lang": "tr", "question": "Vestel'in Atakum'da kaç mağazası var?"},
+  {"id": 10, "lang": "en", "question": "How many units will we sell in Atakum in 2026?"}
+]

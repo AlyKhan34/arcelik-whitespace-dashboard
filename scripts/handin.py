@@ -32,4 +32,5 @@ if __name__ == '__main__':
     DIST.mkdir(exist_ok=True)
     note_pdf()
     note_pdf('model_note.md', 'model_note.pdf')
+    note_pdf('agent_note.md', 'agent_note.pdf')
     data_zip()

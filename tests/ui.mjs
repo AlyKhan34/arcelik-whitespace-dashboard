@@ -345,6 +345,74 @@ const mc = await page.textContent('.model-card');
 ok(mc.includes(Number(esen.pred_units_2025).toLocaleString('en-GB')) && mc.includes(esen.segment_name) && await page.$('#ch-dmodel canvas'),
   `district page: Esenyurt predicted ${esen.pred_units_2025} units, ${esen.segment_name}, actual vs predicted chart`);
 
+// ---------- phase 3: chat panel (backend stubbed inside the page: no network)
+console.log('\n== phase 3: chat panel');
+async function stubChat(mode) {
+  await page.evaluate((mode) => {
+    window.WS_CHAT_CONFIG.url = 'https://stub.invalid/chat';
+    window.__chatReq = [];
+    window.fetch = async (url, opt) => {
+      window.__chatReq.push({ url, auth: opt.headers.authorization, body: JSON.parse(opt.body) });
+      if (mode === 'down') throw new TypeError('Failed to fetch');
+      const status = { ok: 200, auth: 401, rate: 429 }[mode];
+      const body = status === 200 ? { answer: 'Top 5 without a store (units/year):\n| District | Units |\n|---|---|\n| Gaziosmanpaşa | 23,122 |\n- **Dummy** store data.',
+        tool_calls: [{ tool: 'rank_districts', input: { has_store: 'no', sort_by: 'predicted_demand', limit: 5 }, source: 'model_outputs.csv (phase 2 Ridge, refit)' }],
+        usage: { input_tokens: 1, output_tokens: 1 } } : { error: mode };
+      return new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
+    };
+  }, mode);
+}
+await open('#/overview', 'en');
+ok(await page.isVisible('#chat-fab') && (await page.textContent('#chat-fab')).includes('Ask the data'), 'chat button on the page (EN)');
+await page.click('#chat-fab');
+ok(await page.isVisible('#chat.open') && await page.isVisible('#chat-login'), 'drawer opens and asks for username and password first');
+ok((await page.$$('.chat-chip')).length === 3, 'three example questions');
+await stubChat('ok');
+await page.fill('#chat-login input[name=u]', 'tester');
+await page.fill('#chat-login input[name=p]', 'not-a-real-password');
+await page.click('#chat-login button[type=submit]');
+await page.click('.chat-chip');
+await page.waitForSelector('.msg-bot .chat-src');
+const req = await page.evaluate(() => window.__chatReq[0]);
+ok(req && req.auth === 'Basic ' + Buffer.from('tester:not-a-real-password').toString('base64') && req.body.lang === 'en' && req.body.messages.at(-1).role === 'user',
+  'question sent with Basic auth, language and the conversation', JSON.stringify(req?.body));
+const src = await page.textContent('.msg-bot .chat-src');
+ok(src.includes('rank_districts') && src.includes('no store') && src.includes('sorted by predicted demand') && src.includes('top 5') && src.includes('model_outputs.csv'),
+  'answer shows a Sources line: tool, inputs in plain words, data file', src);
+ok(await page.$('.msg-bot table') && await page.$('.msg-bot li b'), 'answer renders a small table and bullets (escaped markdown)');
+ok(await page.evaluate(() => sessionStorage.getItem('ws_chat_auth') !== null && localStorage.getItem('ws_chat_auth') === null), 'login kept in sessionStorage only');
+ok(!(await page.content()).includes('not-a-real-password'), 'password not in the page');
+await stubChat('rate');
+await page.fill('#chat-q', 'another question');
+await page.keyboard.press('Enter');
+await page.waitForSelector('.msg-err');
+ok((await page.textContent('.msg-err')).includes('busy'), 'rate limit -> clear message');
+await stubChat('down');
+await page.fill('#chat-q', 'third');
+await page.click('#chat-form button[type=submit]');
+await page.waitForFunction(() => document.querySelectorAll('.msg-err').length === 2);
+ok((await page.$$eval('.msg-err', e => e.at(-1).textContent)).includes('not reachable'), 'backend down -> clear message, no internals');
+await stubChat('auth');
+await page.fill('#chat-q', 'fourth');
+await page.keyboard.press('Enter');
+await page.waitForSelector('#chat-login');
+ok((await page.$$eval('.msg-err', e => e.at(-1).textContent)).includes('Wrong username or password') && await page.evaluate(() => sessionStorage.getItem('ws_chat_auth') === null),
+  'wrong password -> message, login form back, stored login cleared');
+await page.click('.chat-clear');
+ok((await page.$$('.msg')).length === 0 && (await page.$$('.chat-chip')).length === 3, 'clear chat empties the conversation');
+await page.click('[data-lang="tr"]');
+await page.waitForFunction(() => document.querySelector('.chat-title')?.textContent === 'Veriye sor');
+ok((await page.textContent('#chat-login')).includes('Şifre'), 'drawer follows the language switch (TR)');
+await page.screenshot({ path: path.join(SHOTS, 'chat_tr_1280.png') });
+await page.click('.chat-close');
+ok(!(await page.isVisible('#chat.open')), 'close button hides the drawer');
+await open('#/district/2053', 'tr', 390);
+await page.click('#chat-fab');
+await page.waitForTimeout(350); // slide-in transition
+const cw = await page.evaluate(() => [document.getElementById('chat').getBoundingClientRect().width, window.innerWidth, document.documentElement.scrollWidth - window.innerWidth]);
+ok(cw[0] === cw[1] && cw[2] <= 0, 'phone: drawer is full screen, no horizontal scroll', cw.join(' / '));
+await page.screenshot({ path: path.join(SHOTS, 'chat_tr_390.png') });
+
 // ---------- S3-S5: pages x languages x widths; offline, no errors, no horizontal scroll, how-to + tooltips
 console.log('\n== pages x EN/TR x 1280/390 (S3-S5)');
 for (const lang of ['en', 'tr']) for (const width of [1280, 390]) for (const p of ['overview', 'ranking', 'district/2053', 'segments', 'model', 'method']) {
@@ -353,9 +421,10 @@ for (const lang of ['en', 'tr']) for (const width of [1280, 390]) for (const p o
   const howto = await page.$$eval('.howto', e => e.length);
   const tips = await page.$$eval('.kpi', els => els.every(el => (el.querySelector('.tip')?.textContent || '').length > 10));
   const lhtml = await page.evaluate(() => document.documentElement.lang);
+  const fab = (await page.isVisible('#chat-fab')) && (await page.textContent('#chat-fab')).includes(lang === 'tr' ? 'Veriye sor' : 'Ask the data');
   const name = `${p.split('/')[0]}_${lang}_${width}.png`;
   await page.screenshot({ path: path.join(SHOTS, name), fullPage: true });
-  ok(scroll <= 0 && howto === 1 && tips && lhtml === lang, `${name}: no h-scroll, how-to note, KPI tooltips, lang=${lang}`, `scroll ${scroll}, howto ${howto}, tips ${tips}, lang ${lhtml}`);
+  ok(scroll <= 0 && howto === 1 && tips && lhtml === lang && fab, `${name}: no h-scroll, how-to note, KPI tooltips, lang=${lang}, chat button`, `scroll ${scroll}, howto ${howto}, tips ${tips}, lang ${lhtml}, chat ${fab}`);
 }
 for (const [hash, name] of [['#/overview?p=%C4%B0stanbul&t=3', 'empty'], ['#/overview?p=Hakkari&f=AVM', 'nostore'], ['#/overview?r=TR5', 'region']]) {
   for (const width of [1280, 390]) { await open(hash, 'tr', width); await page.screenshot({ path: path.join(SHOTS, `state_${name}_tr_${width}.png`), fullPage: true }); }
