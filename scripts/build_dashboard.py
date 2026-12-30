@@ -198,6 +198,8 @@ def build(data_dir, out):
         'I18N': js_safe((site / 'i18n.js').read_text(encoding='utf-8')),
         'METRICS': js_safe((site / 'metrics.js').read_text(encoding='utf-8')),
         'APP': js_safe((site / 'app.js').read_text(encoding='utf-8')),
+        'CONFIG': js_safe((site / 'config.js').read_text(encoding='utf-8')),
+        'CHAT': js_safe((site / 'chat.js').read_text(encoding='utf-8')),
         'DATA': js_safe(json.dumps(data, ensure_ascii=False, separators=(',', ':'))),
     }
     tpl = (site / 'index.html').read_text(encoding='utf-8')

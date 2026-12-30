@@ -17,3 +17,12 @@ playwright-report/
 
 # Generated hand-in archive (rebuild with: npm run handin)
 dist/whitespace_data.zip
+
+# Secrets (Anthropic key, chat password) and Terraform state
+.env
+.env.*
+infra/**/.terraform/
+infra/**/*.tfstate
+infra/**/*.tfstate.*
+infra/**/*.tfvars
+infra/**/build/
