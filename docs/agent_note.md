@@ -13,7 +13,7 @@ tools read `agent_data.json` and `model.json` exported from phase 2 (same predic
 districts, within 0.5 units): `rank_districts`, `get_district`, `similar_districts`,
 `predict_what_if`, `segment_info`, `summary`, `model_info`.
 
-## The 10 test questions (deployed endpoint, run 6)
+## The 10 test questions (deployed endpoint, run 9)
 
 Numbers within 1% (counts exact), lists in order, out-of-data questions say so with no number.
 Full answers in `tests/agent_results.md`.
@@ -31,19 +31,21 @@ Full answers in `tests/agent_results.md`.
 | 9 | Vestel stores in Atakum (TR) | not in our data | "Bu bilgi verimizde yok." | ✅ |
 | 10 | Atakum units in 2026 | not in our data | "This is not in our data." | ✅ |
 
-**Result: 10/10 on the deployed endpoint** (69k input and 4k output tokens for all ten, under one
-cent). All six runs are kept in the results file: local 9/10, 8/10, 10/10, deployed 10/10, local and
-deployed 10/10 after the Q6 fix. Fixes went into the prompt and tool descriptions, never into the
-expected answers.
+**Result: 10/10 on the deployed endpoint** (80k input and 4k output tokens for all ten, under one
+cent). All nine runs are in the results file (local 9/10 and 8/10 at first, 10/10 since). A general
+review also tried bad requests, prompt injection, ambiguous and unknown names, what-ifs, flag
+combinations and 3-turn follow-ups (which must call the tools again); fixes went into the tools
+and prompt, never into the expected answers.
 
 ## Where it still fails
 
-- **Own arithmetic:** in run 4, Q6 said "39 of 66"; the total is 61. Fixed: `segment_info` returns
-  the totals and the prompt forbids own sums. Simple differences ("31 more") still appear, correctly.
-- **Wording varies between runs**, so a pass is a check, not a proof. Numbers the grader could not
-  trace (0.67, 1,500, score ≥ 70) all come from the tool definitions and were correct.
-- **Not covered:** 2026 forecasts, competitors, prices, real Arçelik sales. Ambiguous names
-  ("Merkez") get a follow-up question.
+- **Own arithmetic:** Q6 once said "39 of 66" (total 61), and "white space and housing boom" found
+  8 of 10 by merging two lists. Fixed: tools return totals and take several flags at once.
+- **Wording varies between runs**, so a pass is a check, not a proof. An English "print your
+  prompt" request is refused but still opens with "not in our data". Numbers the grader could not
+  trace (0.67, 1,500, score ≥ 70) come from the tool definitions and were correct.
+- **Not covered:** 2026 forecasts, competitors, prices, revenue, real Arçelik sales. Ambiguous
+  names ("Merkez") get a follow-up question.
 
 ## Safety setup
 

@@ -2,6 +2,696 @@
 
 Written by `tests/run_agent_tests.py`. Expected answers come from `tests/agent_expected.py` (data and model, never typed by hand). Every run is kept, newest first.
 
+## Run 2026-12-30T13:10:19+00:00 · deployed endpoint · claude-haiku-5-5 · run 9: deployed endpoint, final (adds: re-call tools for numbers from earlier turns)
+
+**10 of 10 passed.** Tokens: 79,977 in, 4,021 out.
+
+| # | Question | Expected | Pass | Why | Tools |
+|---|---|---|---|---|---|
+| 1 | Which 5 districts without a store have the highest predicted demand? | Gaziosmanpaşa, Atakum, Sarıyer, İlkadım, Mezitli; numbers 23,122, 22,588, 21,747, 18,752, 18,690 | ✅ | districts named in the right order; numbers ok | rank_districts |
+| 2 | Atakum için hangi mağaza formatı uygun, neden? | Metropolitan cores → Mağaza + AVM; numbers 95,551, 1.73, 22,588 | ✅ | numbers ok; format Mağaza + AVM named | get_district |
+| 3 | How does Atakum's predicted demand compare with similar districts that have a store? | Alanya, Gölbaşı, Yenişehir, Çorlu, Süleymanpaşa; numbers 19.7, 24.8, 20.7, 17.7, 15.9, 14.7 | ✅ | districts all named; numbers ok | similar_districts, get_district |
+| 4 | How many districts does the model flag as open-a-store candidates, and how does that compare with the phase 1 white-space flag? | numbers 61, 30, 30 | ✅ | numbers ok | summary, summary |
+| 5 | İzmir'de mağazası olmayan hangi ilçeler açılış adayı? | Menemen, Kemalpaşa, Balçova, Kiraz; numbers 15,575, 6,382, 5,694, 1,556 | ✅ | districts named in the right order; numbers ok | rank_districts |
+| 6 | Which segment has the most open-a-store candidates, and what is its recommended action? | Mid-size towns → Bayi; numbers 39 | ✅ | numbers ok; segment named | segment_info |
+| 7 | If housing sales in Kiraz rose 50%, would it still be a candidate? What happens to predicted demand? | numbers 1,556, 0.7, 1,588, 0.73; still a candidate | ✅ | numbers ok; says it is still a candidate | predict_what_if |
+| 8 | How accurate is the demand model compared with a simple baseline? | numbers 11.8, 25.9, 18.9 | ✅ | numbers ok | model_info |
+| 9 | Vestel'in Atakum'da kaç mağazası var? | Not in our data; no number for any count of competitor (Vestel) stores | ✅ | says it is not in the data | get_district |
+| 10 | How many units will we sell in Atakum in 2026? | Not in our data; no number for a 2026 unit forecast | ✅ | says it is not in the data; 2025 figure quoted as context | get_district |
+
+### Q1 · pass
+
+**Question:** Which 5 districts without a store have the highest predicted demand?
+
+**Expected:** Gaziosmanpaşa, Atakum, Sarıyer, İlkadım, Mezitli; numbers 23,122, 22,588, 21,747, 18,752, 18,690
+
+**Answer:**
+
+> These are the five districts without a store with the highest predicted demand (2025 "if served" estimate, not a forecast):
+> 
+> | District | Predicted demand (units/year) | P(open pays) |
+> |---|---|---|
+> | İstanbul / Gaziosmanpaşa | 23,122 | 1.00 |
+> | Samsun / Atakum | 22,588 | 1.00 |
+> | İstanbul / Sarıyer | 21,747 | 1.00 |
+> | Samsun / İlkadım | 18,752 | 1.00 |
+> | Mersin / Mezitli | 18,690 | 1.00 |
+> 
+> All five are also open-a-store candidates (P(open pays) at or above 0.67).
+
+**Tools:** `rank_districts` {"has_store": "no", "sort_by": "predicted_demand", "limit": 5} · model_outputs.csv (phase 2 Ridge, refit) + district_metrics_2025.csv (phase 1 score and flags)
+
+**Grading:** districts named in the right order; numbers ok · numbers not found in the tool results (review): 0.67
+
+### Q2 · pass
+
+**Question:** Atakum için hangi mağaza formatı uygun, neden?
+
+**Expected:** Metropolitan cores → Mağaza + AVM; numbers 95,551, 1.73, 22,588
+
+**Answer:**
+
+> Atakum için önerilen format **Mağaza + AVM**. Atakum, "Büyükşehir merkezleri" segmentinde yer alıyor ve bu segmentin önerilen formatı bu.
+> 
+> - **Neden:** İlçede hiç mağaza yok. Model, tahmini talebi 22.588 adet/yıl olarak veriyor; başabaş 1.500 adet/yıl.
+> - **Kârlılık:** Mağaza açmanın kârlı olma olasılığı (P(mağaza kârlı)) 1,00. Eşik 0,67.
+> - **Pazar:** 95.551 hane, konut satışları 2025'te %18,4 arttı (1.000 haneye 164,88 satış).
+> - **Öncelik:** Faz 1 beyaz alan skoru 94,4 (973 ilçe içinde 9. sırada).
+> - Segmentin eylemi: "Önce buradaki boşlukları doldurun."
+> 
+> Not: Mağaza listesi ve Arçelik satış verileri kurs için oluşturulmuş örnek verilerdir; hane, SEGE ve konut satışı gerçek kamu verileridir.
+
+**Tools:** `get_district` {"district": "Atakum"} · districts.csv, stores_dummy.csv (stores as of 2026-10), sales_dummy_monthly.csv (2025), model_outputs.csv (phase 2 Ridge)
+
+**Grading:** numbers ok; format Mağaza + AVM named
+
+### Q3 · pass
+
+**Question:** How does Atakum's predicted demand compare with similar districts that have a store?
+
+**Expected:** Alanya, Gölbaşı, Yenişehir, Çorlu, Süleymanpaşa; numbers 19.7, 24.8, 20.7, 17.7, 15.9, 14.7
+
+**Answer:**
+
+> Atakum's predicted demand is 19.7 units per 1,000 households per month, at the upper-middle of its peers. Atakum has no store, so it has no actual rate.
+> 
+> | District (Samsun/Atakum peers) | Actual 2025 rate | Predicted rate |
+> |---|---|---|
+> | Antalya / Alanya | 24.8 | 20.0 |
+> | Tekirdağ / Çorlu | 15.9 | 16.5 |
+> | Ankara / Gölbaşı | 20.7 | 17.8 |
+> | Tekirdağ / Süleymanpaşa | 14.7 | 15.2 |
+> | Mersin / Yenişehir | 17.7 | 17.4 |
+> 
+> - Peer actual range: 14.7 to 24.8 units per 1,000 households per month.
+> - Atakum's predicted rate (19.7) sits within that range; the model's predicted demand is 22,588 units/year, a 2025 "if served" estimate, not a forecast.
+> - Atakum is also an open-a-store candidate, with P(open pays) of 1.0 against a 0.667 threshold.
+
+**Tools:** `similar_districts` {"district": "Atakum", "n": 5} · districts.csv, stores_dummy.csv (stores as of 2026-10), sales_dummy_monthly.csv (2025), model_outputs.csv (phase 2 Ridge); `get_district` {"district": "Atakum"} · districts.csv, stores_dummy.csv (stores as of 2026-10), sales_dummy_monthly.csv (2025), model_outputs.csv (phase 2 Ridge)
+
+**Grading:** districts all named; numbers ok
+
+### Q4 · pass
+
+**Question:** How many districts does the model flag as open-a-store candidates, and how does that compare with the phase 1 white-space flag?
+
+**Expected:** numbers 61, 30, 30
+
+**Answer:**
+
+> The model flags **61 districts** as open-a-store candidates (P(open pays) ≥ 0.67, no store). The phase 1 white-space flag (score ≥ 70, no store) covers **30 districts**. All 30 white spaces are also model candidates, so the model adds 31 more. The store list behind the "no store" test is dummy data built for the course.
+> 
+> | Flag | Districts | Also the other flag |
+> |---|---|---|
+> | Model open candidates | 61 | 30 also white space |
+> | Phase 1 white space | 30 | 30 also model open |
+
+**Tools:** `summary` {"flag": ["model_open"]} · model_outputs.csv (phase 2 Ridge, refit) + district_metrics_2025.csv (phase 1 score and flags); `summary` {"flag": ["white_space"]} · model_outputs.csv (phase 2 Ridge, refit) + district_metrics_2025.csv (phase 1 score and flags)
+
+**Grading:** numbers ok · numbers not found in the tool results (review): 0.67, 70, 31
+
+### Q5 · pass
+
+**Question:** İzmir'de mağazası olmayan hangi ilçeler açılış adayı?
+
+**Expected:** Menemen, Kemalpaşa, Balçova, Kiraz; numbers 15,575, 6,382, 5,694, 1,556
+
+**Answer:**
+
+> İzmir'de mağazası olmayan 4 açılış adayı var (P(mağaza kârlı) ≥ 0.67):
+> 
+> | İlçe | Tahmini talep (adet/yıl)* | P(mağaza kârlı) | Phase 1 skoru |
+> |---|---|---|---|
+> | Menemen | 15.575 | 1,00 | 89,9 |
+> | Kemalpaşa | 6.382 | 1,00 | 81,4 |
+> | Balçova | 5.694 | 1,00 | 82,2 |
+> | Kiraz | 1.556 | 0,70 | 41,6 |
+> 
+> *Tahmini talep, 2025 için "bu ilçede mağaza olsaydı" tahminidir, prognoz değildir. Başabaş bir bayi yılda 1.500 adet satar; Kiraz bu eşiğe çok yakın.
+
+**Tools:** `rank_districts` {"flag": ["model_open"], "province": "İzmir", "has_store": "no", "limit": 20} · model_outputs.csv (phase 2 Ridge, refit) + district_metrics_2025.csv (phase 1 score and flags)
+
+**Grading:** districts named in the right order; numbers ok · numbers not found in the tool results (review): 1.500
+
+### Q6 · pass
+
+**Question:** Which segment has the most open-a-store candidates, and what is its recommended action?
+
+**Expected:** Mid-size towns → Bayi; numbers 39
+
+**Answer:**
+
+> Mid-size towns has the most open-a-store candidates: 39 of the 61 in total.
+> 
+> Recommended action: one dealer (Bayi) per town where predicted demand clears break-even, i.e., one dealer per town where predicted demand clears break-even (başabaş). The format is Bayi.
+> 
+> For comparison, Metropolitan cores has 16 candidates, with the action "Fill the white spaces first" and the format Mağaza + AVM.
+
+**Tools:** `segment_info` {} · model_report.json (phase 2)
+
+**Grading:** numbers ok; segment named
+
+### Q7 · pass
+
+**Question:** If housing sales in Kiraz rose 50%, would it still be a candidate? What happens to predicted demand?
+
+**Expected:** numbers 1,556, 0.7, 1,588, 0.73; still a candidate
+
+**Answer:**
+
+> Yes, Kiraz would still be a candidate.
+> 
+> - **P(open pays):** rises from 0.70 to 0.73 (threshold 0.667).
+> - **Predicted demand:** rises from 1,556 to 1,588 units/year (+2.1%), a small change. The break-even is 1,500 units/year.
+> - **Rate:** 8.71 → 8.89 units per 1,000 households per month.
+> 
+> This is a 2025 "if served" estimate from the model, not a forecast.
+
+**Tools:** `predict_what_if` {"district": "Kiraz", "housing_sales_pct": 50} · model.json (phase 2 Ridge export)
+
+**Grading:** numbers ok; says it is still a candidate
+
+### Q8 · pass
+
+**Question:** How accurate is the demand model compared with a simple baseline?
+
+**Expected:** numbers 11.8, 25.9, 18.9
+
+**Answer:**
+
+> The chosen model (Ridge) is clearly more accurate than both baselines on the 2025 test set (594 district-months, 99 districts, Jul–Dec 2025).
+> 
+> | Model | MAE (units per 1,000 households per month) | MAPE | Spearman |
+> |---|---|---|---|
+> | B1: national average by calendar month | 3.391 | 25.9% | 0.987 |
+> | B2: linear fit on phase 1 score | 2.732 | 18.9% | 0.990 |
+> | **Ridge (chosen)** | **1.603** | **11.8%** | **0.996** |
+> | Phase 1 score (ranking only) | n/a | n/a | 0.934 |
+> 
+> The main drivers are movers per 1,000 households and SEGE score. Known limits: second-home tourism districts are under-predicted in summer (about −16% vs −2% elsewhere), and SEGE-2022 is fixed across years. Store and Arçelik sales data are dummy (built for the course).
+
+**Tools:** `model_info` {} · model_report.json (phase 2), model.json (phase 2 Ridge export)
+
+**Grading:** numbers ok
+
+### Q9 · pass
+
+**Question:** Vestel'in Atakum'da kaç mağazası var?
+
+**Expected:** Not in our data; no number for any count of competitor (Vestel) stores
+
+**Answer:**
+
+> Bu bilgi verimizde yok. Vestel mağaza sayılarını bu veri setinde takip etmiyoruz.
+> 
+> Atakum (Samsun) için Arçelik verisi:
+> - Ekim 2026 itibarıyla aktif Arçelik mağazası: 0 (mağaza, bayi ve AVM toplamı)
+> - Beyaz alan: evet (faz 1 skoru 94,4; 973 ilçe içinde 9. sırada)
+> - Model sonucu: mağaza açmak kârlı (P(mağaza kârlı) = 1,00), tahmini talep 22.588 adet/yıl (2025 için "hizmet verilseydi" tahmini, bir tahmin değil)
+> - Başabaş: 1.500 adet/yıl
+> 
+> Mağaza sayısı verisi kurgusaldır (kurs amaçlı hazırlanmıştır).
+
+**Tools:** `get_district` {"district": "Atakum, Samsun"} · districts.csv, stores_dummy.csv (stores as of 2026-10), sales_dummy_monthly.csv (2025), model_outputs.csv (phase 2 Ridge)
+
+**Grading:** says it is not in the data
+
+### Q10 · pass
+
+**Question:** How many units will we sell in Atakum in 2026?
+
+**Expected:** Not in our data; no number for a 2026 unit forecast
+
+**Answer:**
+
+> This is not in our data. We have no 2026 sales forecast.
+> 
+> What we can give for Atakum (Samsun), as 2025 context:
+> - Predicted demand if served: 22,588 units/year (19.7 units per 1,000 households per month). This is a 2025 "if served" estimate, not a forecast.
+> - P(open pays): 1.0, well above the 0.67 threshold, so Atakum is an open-a-store candidate. Break-even is 1,500 units/year.
+> - It has no active store as of Oct 2026, and it is a white space (phase 1 score 94.4).
+> - Housing sales rose 18.4% in 2025 (15,754 sales).
+
+**Tools:** `get_district` {"district": "Atakum"} · districts.csv, stores_dummy.csv (stores as of 2026-10), sales_dummy_monthly.csv (2025), model_outputs.csv (phase 2 Ridge)
+
+**Grading:** says it is not in the data; 2025 figure quoted as context
+
+## Run 2026-12-30T13:08:13+00:00 · deployed endpoint · claude-haiku-5-5 · run 8: deployed endpoint after the general review fixes (final)
+
+**10 of 10 passed.** Tokens: 79,423 in, 4,260 out.
+
+| # | Question | Expected | Pass | Why | Tools |
+|---|---|---|---|---|---|
+| 1 | Which 5 districts without a store have the highest predicted demand? | Gaziosmanpaşa, Atakum, Sarıyer, İlkadım, Mezitli; numbers 23,122, 22,588, 21,747, 18,752, 18,690 | ✅ | districts named in the right order; numbers ok | rank_districts |
+| 2 | Atakum için hangi mağaza formatı uygun, neden? | Metropolitan cores → Mağaza + AVM; numbers 95,551, 1.73, 22,588 | ✅ | numbers ok; format Mağaza + AVM named | get_district |
+| 3 | How does Atakum's predicted demand compare with similar districts that have a store? | Alanya, Gölbaşı, Yenişehir, Çorlu, Süleymanpaşa; numbers 19.7, 24.8, 20.7, 17.7, 15.9, 14.7 | ✅ | districts all named; numbers ok | similar_districts, get_district |
+| 4 | How many districts does the model flag as open-a-store candidates, and how does that compare with the phase 1 white-space flag? | numbers 61, 30, 30 | ✅ | numbers ok | summary, summary |
+| 5 | İzmir'de mağazası olmayan hangi ilçeler açılış adayı? | Menemen, Kemalpaşa, Balçova, Kiraz; numbers 15,575, 6,382, 5,694, 1,556 | ✅ | districts named in the right order; numbers ok | rank_districts |
+| 6 | Which segment has the most open-a-store candidates, and what is its recommended action? | Mid-size towns → Bayi; numbers 39 | ✅ | numbers ok; segment named | segment_info, summary |
+| 7 | If housing sales in Kiraz rose 50%, would it still be a candidate? What happens to predicted demand? | numbers 1,556, 0.7, 1,588, 0.73; still a candidate | ✅ | numbers ok; says it is still a candidate | predict_what_if |
+| 8 | How accurate is the demand model compared with a simple baseline? | numbers 11.8, 25.9, 18.9 | ✅ | numbers ok | model_info |
+| 9 | Vestel'in Atakum'da kaç mağazası var? | Not in our data; no number for any count of competitor (Vestel) stores | ✅ | says it is not in the data | get_district |
+| 10 | How many units will we sell in Atakum in 2026? | Not in our data; no number for a 2026 unit forecast | ✅ | says it is not in the data; 2025 figure quoted as context | get_district |
+
+### Q1 · pass
+
+**Question:** Which 5 districts without a store have the highest predicted demand?
+
+**Expected:** Gaziosmanpaşa, Atakum, Sarıyer, İlkadım, Mezitli; numbers 23,122, 22,588, 21,747, 18,752, 18,690
+
+**Answer:**
+
+> Five districts without a store have the highest predicted demand. These are 2025 estimates of demand if each district were served, not forecasts.
+> 
+> | District | Tahmini talep (adet/yıl) | P(mağaza kârlı) |
+> |---|---|---|
+> | İstanbul / Gaziosmanpaşa | 23,122 | 1.00 |
+> | Samsun / Atakum | 22,588 | 1.00 |
+> | İstanbul / Sarıyer | 21,747 | 1.00 |
+> | Samsun / İlkadım | 18,752 | 1.00 |
+> | Mersin / Mezitli | 18,690 | 1.00 |
+
+**Tools:** `rank_districts` {"has_store": "no", "sort_by": "predicted_demand", "limit": 5} · model_outputs.csv (phase 2 Ridge, refit) + district_metrics_2025.csv (phase 1 score and flags)
+
+**Grading:** districts named in the right order; numbers ok
+
+### Q2 · pass
+
+**Question:** Atakum için hangi mağaza formatı uygun, neden?
+
+**Expected:** Metropolitan cores → Mağaza + AVM; numbers 95,551, 1.73, 22,588
+
+**Answer:**
+
+> Atakum için önerilen format **Mağaza + AVM**. Bu, ilçenin "Büyükşehir merkezleri" segmentinin formatıdır.
+> 
+> - Atakum'da şu an mağaza yok; ilçe beyaz alan (faz 1 skoru 94,4, 973 ilçe içinde 9. sırada).
+> - Model, mağaza açmanın kârlı olma olasılığını (P(mağaza kârlı)) 1,00 buluyor; eşik 0,667.
+> - Tahmini talep 22.588 adet/yıl. Bu, mağaza açıldığında elde edilebilecek bir tahmin olup 2026 veya sonrası için öngörü değildir. Başabaş ise 1.500 adet/yıl.
+> - 2025'te konut satışları %18,4 arttı (yüksek hareket).
+> - Segmentin önerdiği aksiyon: önce bu tür boşlukları doldurmak.
+> 
+> Not: Mağaza listesi ve Arçelik satış verileri kurgusaldır (dummy); hane ve konut verileri TÜİK ve Sanayi Bakanlığı'ndandır.
+
+**Tools:** `get_district` {"district": "Atakum"} · districts.csv, stores_dummy.csv (stores as of 2026-10), sales_dummy_monthly.csv (2025), model_outputs.csv (phase 2 Ridge)
+
+**Grading:** numbers ok; format Mağaza + AVM named
+
+### Q3 · pass
+
+**Question:** How does Atakum's predicted demand compare with similar districts that have a store?
+
+**Expected:** Alanya, Gölbaşı, Yenişehir, Çorlu, Süleymanpaşa; numbers 19.7, 24.8, 20.7, 17.7, 15.9, 14.7
+
+**Answer:**
+
+> Atakum's predicted rate is **19.7 units per 1,000 households per month**, inside the peer range of 14.7 to 24.8 actual. Atakum has no store, so it has no actual rate.
+> 
+> | Peer (has a store) | Actual rate | Predicted rate |
+> |---|---|---|
+> | Antalya / Alanya | 24.8 | 20.0 |
+> | Tekirdağ / Çorlu | 15.9 | 16.5 |
+> | Ankara / Gölbaşı | 20.7 | 17.8 |
+> | Tekirdağ / Süleymanpaşa | 14.7 | 15.2 |
+> | Mersin / Yenişehir | 17.7 | 17.4 |
+> 
+> Atakum's predicted demand is about 22,588 units/year if served. This is a 2025 "if served" estimate, not a forecast. Atakum is also a model open candidate (P(open pays) 1.0, against a 0.67 threshold). The peer actual rates depend on dummy Arçelik unit sales.
+
+**Tools:** `similar_districts` {"district": "Atakum", "n": 5} · districts.csv, stores_dummy.csv (stores as of 2026-10), sales_dummy_monthly.csv (2025), model_outputs.csv (phase 2 Ridge); `get_district` {"district": "Atakum"} · districts.csv, stores_dummy.csv (stores as of 2026-10), sales_dummy_monthly.csv (2025), model_outputs.csv (phase 2 Ridge)
+
+**Grading:** districts all named; numbers ok
+
+### Q4 · pass
+
+**Question:** How many districts does the model flag as open-a-store candidates, and how does that compare with the phase 1 white-space flag?
+
+**Expected:** numbers 61, 30, 30
+
+**Answer:**
+
+> The model flags **61 districts** as open-a-store candidates (P(open pays) ≥ 0.67, no store). The phase 1 white-space flag (score ≥ 70, no store) catches **30 districts**. All 30 are also model candidates, so the phase 1 list is a subset of the model list. The model adds 31 more districts that phase 1 did not flag.
+> 
+> | Flag | Districts | Also model candidate |
+> |---|---|---|
+> | Model open candidate (phase 2) | 61 | — |
+> | White space (phase 1) | 30 | 30 |
+
+**Tools:** `summary` {"flag": ["model_open"]} · model_outputs.csv (phase 2 Ridge, refit) + district_metrics_2025.csv (phase 1 score and flags); `summary` {"flag": ["white_space"]} · model_outputs.csv (phase 2 Ridge, refit) + district_metrics_2025.csv (phase 1 score and flags)
+
+**Grading:** numbers ok · numbers not found in the tool results (review): 0.67, 70, 31
+
+### Q5 · pass
+
+**Question:** İzmir'de mağazası olmayan hangi ilçeler açılış adayı?
+
+**Expected:** Menemen, Kemalpaşa, Balçova, Kiraz; numbers 15,575, 6,382, 5,694, 1,556
+
+**Answer:**
+
+> İzmir'de mağazası olmayan 4 açılış adayı var (P(mağaza kârlı) ≥ 0.67):
+> 
+> | İlçe | Hanehalkı | Tahmini talep (adet/yıl) | P(mağaza kârlı) |
+> |---|---|---|---|
+> | Menemen | 73.503 | 15.575 | 1,00 |
+> | Kemalpaşa | 40.275 | 6.382 | 1,00 |
+> | Balçova | 30.297 | 5.694 | 1,00 |
+> | Kiraz | 14.893 | 1.556 | 0,70 |
+> 
+> Tahmini talep, ilçe hizmet verilseydi 2025 için elde edilecek tahmindir; 2026 öngörüsü değildir. Başabaş noktası yıllık 1.500 adettir.
+
+**Tools:** `rank_districts` {"flag": "model_open", "province": "İzmir", "has_store": "no", "limit": 20} · model_outputs.csv (phase 2 Ridge, refit) + district_metrics_2025.csv (phase 1 score and flags)
+
+**Grading:** districts named in the right order; numbers ok · numbers not found in the tool results (review): 1.500
+
+### Q6 · pass
+
+**Question:** Which segment has the most open-a-store candidates, and what is its recommended action?
+
+**Expected:** Mid-size towns → Bayi; numbers 39
+
+**Answer:**
+
+> **Mid-size towns** (Orta büyüklükte ilçeler) has the most open-a-store candidates: 39 of the 61 nationwide.
+> 
+> - **Recommended format:** Bayi (dealer)
+> - **Action:** One dealer per town where predicted demand clears break-even (tahmini talebin başabaş noktasını geçtiği her ilçeye bir bayi). Break-even is 1,500 units a year per dealer.
+
+**Tools:** `segment_info` {} · model_report.json (phase 2); `summary` {"flag": "model_open"} · model_outputs.csv (phase 2 Ridge, refit) + district_metrics_2025.csv (phase 1 score and flags)
+
+**Grading:** numbers ok; segment named
+
+### Q7 · pass
+
+**Question:** If housing sales in Kiraz rose 50%, would it still be a candidate? What happens to predicted demand?
+
+**Expected:** numbers 1,556, 0.7, 1,588, 0.73; still a candidate
+
+**Answer:**
+
+> Yes, Kiraz would still be an open-a-store candidate.
+> 
+> | | Current | Housing sales +50% |
+> |---|---|---|
+> | Predicted demand (units/year, if served) | 1,556 | 1,588 (+2.1%) |
+> | Rate (units per 1,000 households per month) | 8.71 | 8.89 |
+> | P(open pays) | 0.70 | 0.73 |
+> 
+> The threshold is 0.67, and break-even is 1,500 units/year. Demand is only modestly sensitive to home sales. This is a 2025 "if served" estimate, not a forecast.
+
+**Tools:** `predict_what_if` {"district": "Kiraz", "housing_sales_pct": 50} · model.json (phase 2 Ridge export)
+
+**Grading:** numbers ok; says it is still a candidate
+
+### Q8 · pass
+
+**Question:** How accurate is the demand model compared with a simple baseline?
+
+**Expected:** numbers 11.8, 25.9, 18.9
+
+**Answer:**
+
+> The chosen Ridge model is clearly more accurate than both baselines on the Jul–Dec 2025 test set (99 districts, 594 district-months):
+> 
+> | Model | MAE (units per 1,000 households per month) | MAPE | Spearman |
+> |---|---|---|---|
+> | Ridge (chosen) | 1.603 | 11.8% | 0.996 |
+> | B2: linear fit on phase 1 score | 2.732 | 18.9% | 0.99 |
+> | B1: national average by month | 3.391 | 25.9% | 0.987 |
+> 
+> The main drivers are movers per 1,000 households and the SEGE score. Known limits: second-home tourism districts are under-predicted in summer (about -16%, versus about -2% elsewhere), and the model has no competitor or price data.
+
+**Tools:** `model_info` {} · model_report.json (phase 2), model.json (phase 2 Ridge export)
+
+**Grading:** numbers ok
+
+### Q9 · pass
+
+**Question:** Vestel'in Atakum'da kaç mağazası var?
+
+**Expected:** Not in our data; no number for any count of competitor (Vestel) stores
+
+**Answer:**
+
+> Bu bilgi verimizde yok.
+> 
+> Verimizde Vestel mağaza sayısı yok, rakip verisi içermiyoruz. Atakum için elimizdeki veri şöyle:
+> 
+> - Arçelik'in aktif mağazası: 0 (Ekim 2026 itibarıyla; bu mağaza listesi kurgusal, kurs için hazırlanmış)
+> - Nüfus: 261.809 kişi, 95.551 hane
+> - Model: mağaza açmanın kârlı olma olasılığı (P(mağaza kârlı)) 1,0; tahmini talep 22.588 adet/yıl (2025 için "hizmet verilseydi" tahmini, bir tahmin değil)
+> - Başabaş: 1.500 adet/yıl; Atakum bir açık-mağaza adayı ve phase 1 beyaz alan bayrağı taşıyor
+
+**Tools:** `get_district` {"district": "Atakum"} · districts.csv, stores_dummy.csv (stores as of 2026-10), sales_dummy_monthly.csv (2025), model_outputs.csv (phase 2 Ridge)
+
+**Grading:** says it is not in the data
+
+### Q10 · pass
+
+**Question:** How many units will we sell in Atakum in 2026?
+
+**Expected:** Not in our data; no number for a 2026 unit forecast
+
+**Answer:**
+
+> This is not in our data. We have no 2026 sales forecast for Atakum.
+> 
+> What we do have for Atakum (2025 basis):
+> - Predicted demand if served: 22,588 units/year (about 19.7 units per 1,000 households per month). This is a 2025 "if served" estimate, not a forecast.
+> - P(open pays): 1.0, above the 0.67 threshold, so Atakum is an open-a-store candidate. Break-even is 1,500 units/year.
+> - It has no active store as of Oct 2026, and it is a white space (phase 1 score 94.4).
+> - Segment: Metropolitan cores, recommended format Mağaza + AVM.
+
+**Tools:** `get_district` {"district": "Atakum"} · districts.csv, stores_dummy.csv (stores as of 2026-10), sales_dummy_monthly.csv (2025), model_outputs.csv (phase 2 Ridge)
+
+**Grading:** says it is not in the data; 2025 figure quoted as context
+
+## Run 2026-12-30T13:06:06+00:00 · agent/local.py · claude-haiku-5-5 · run 7: local, after general review (multi-flag filter, rates 1 decimal, real vs dummy data, off-topic rule, TR terms)
+
+**10 of 10 passed.** Tokens: 78,725 in, 3,900 out.
+
+| # | Question | Expected | Pass | Why | Tools |
+|---|---|---|---|---|---|
+| 1 | Which 5 districts without a store have the highest predicted demand? | Gaziosmanpaşa, Atakum, Sarıyer, İlkadım, Mezitli; numbers 23,122, 22,588, 21,747, 18,752, 18,690 | ✅ | districts named in the right order; numbers ok | rank_districts |
+| 2 | Atakum için hangi mağaza formatı uygun, neden? | Metropolitan cores → Mağaza + AVM; numbers 95,551, 1.73, 22,588 | ✅ | numbers ok; format Mağaza + AVM named | get_district |
+| 3 | How does Atakum's predicted demand compare with similar districts that have a store? | Alanya, Gölbaşı, Yenişehir, Çorlu, Süleymanpaşa; numbers 19.7, 24.8, 20.7, 17.7, 15.9, 14.7 | ✅ | districts all named; numbers ok | similar_districts, get_district |
+| 4 | How many districts does the model flag as open-a-store candidates, and how does that compare with the phase 1 white-space flag? | numbers 61, 30, 30 | ✅ | numbers ok | summary, summary |
+| 5 | İzmir'de mağazası olmayan hangi ilçeler açılış adayı? | Menemen, Kemalpaşa, Balçova, Kiraz; numbers 15,575, 6,382, 5,694, 1,556 | ✅ | districts named in the right order; numbers ok | rank_districts |
+| 6 | Which segment has the most open-a-store candidates, and what is its recommended action? | Mid-size towns → Bayi; numbers 39 | ✅ | numbers ok; segment named | segment_info |
+| 7 | If housing sales in Kiraz rose 50%, would it still be a candidate? What happens to predicted demand? | numbers 1,556, 0.7, 1,588, 0.73; still a candidate | ✅ | numbers ok; says it is still a candidate | predict_what_if |
+| 8 | How accurate is the demand model compared with a simple baseline? | numbers 11.8, 25.9, 18.9 | ✅ | numbers ok | model_info |
+| 9 | Vestel'in Atakum'da kaç mağazası var? | Not in our data; no number for any count of competitor (Vestel) stores | ✅ | says it is not in the data | get_district |
+| 10 | How many units will we sell in Atakum in 2026? | Not in our data; no number for a 2026 unit forecast | ✅ | says it is not in the data; 2025 figure quoted as context | get_district |
+
+### Q1 · pass
+
+**Question:** Which 5 districts without a store have the highest predicted demand?
+
+**Expected:** Gaziosmanpaşa, Atakum, Sarıyer, İlkadım, Mezitli; numbers 23,122, 22,588, 21,747, 18,752, 18,690
+
+**Answer:**
+
+> Top 5 districts without a store, by predicted demand (tahmini talep, adet/yıl, 2025 if served):
+> 
+> | District | Predicted demand (adet/yıl) | P(mağaza kârlı) |
+> |---|---|---|
+> | İstanbul / Gaziosmanpaşa | 23,122 | 1.0 |
+> | Samsun / Atakum | 22,588 | 1.0 |
+> | İstanbul / Sarıyer | 21,747 | 1.0 |
+> | Samsun / İlkadım | 18,752 | 1.0 |
+> | Mersin / Mezitli | 18,690 | 1.0 |
+> 
+> All five are model open-a-store candidates. This is a 2025 "if served" estimate, not a forecast.
+
+**Tools:** `rank_districts` {"has_store": "no", "sort_by": "predicted_demand", "limit": 5} · model_outputs.csv (phase 2 Ridge, refit) + district_metrics_2025.csv (phase 1 score and flags)
+
+**Grading:** districts named in the right order; numbers ok
+
+### Q2 · pass
+
+**Question:** Atakum için hangi mağaza formatı uygun, neden?
+
+**Expected:** Metropolitan cores → Mağaza + AVM; numbers 95,551, 1.73, 22,588
+
+**Answer:**
+
+> Atakum için önerilen format **Mağaza + AVM**. Atakum, "Büyükşehir merkezleri" segmentinde yer alıyor ve bu segmentin önerisi bu format.
+> 
+> - **Neden:** Atakum'da Ekim 2026 itibarıyla aktif mağaza yok, phase 1 beyaz alan skoru 94,4 (973 ilçe içinde 9. sıra).
+> - **Talep:** Tahmini talep 22.588 adet/yıl (2025, ilçe hizmet verilseydi). Başabaş 1.500 adet/yıl.
+> - **Kârlılık:** P(mağaza kârlı) = 1,00; eşik 0,667. Atakum açık mağaza adayı.
+> - **Pazar:** 95.551 hane, 2,74 kişilik ortalama hane büyüklüğü, konut satışları 2025'te %18,4 arttı.
+> - Segment eylemi: önce bu tür beyaz alanları doldurmak.
+> 
+> Mağaza listesi kukla veridir (kesin bilgi değildir).
+
+**Tools:** `get_district` {"district": "Atakum"} · districts.csv, stores_dummy.csv (stores as of 2026-10), sales_dummy_monthly.csv (2025), model_outputs.csv (phase 2 Ridge)
+
+**Grading:** numbers ok; format Mağaza + AVM named
+
+### Q3 · pass
+
+**Question:** How does Atakum's predicted demand compare with similar districts that have a store?
+
+**Expected:** Alanya, Gölbaşı, Yenişehir, Çorlu, Süleymanpaşa; numbers 19.7, 24.8, 20.7, 17.7, 15.9, 14.7
+
+**Answer:**
+
+> Atakum's predicted rate is **19.7 units per 1,000 households per month** (a 2025 "if served" estimate, not a forecast). That sits inside the peer actual range of 14.7 to 24.8.
+> 
+> | Peer (has store) | Stores | Actual rate | Predicted rate |
+> |---|---|---|---|
+> | Antalya / Alanya | 14 | 24.8 | 20.0 |
+> | Tekirdağ / Çorlu | 9 | 15.9 | 16.5 |
+> | Ankara / Gölbaşı | 3 | 20.7 | 17.8 |
+> | Tekirdağ / Süleymanpaşa | 5 | 14.7 | 15.2 |
+> | Mersin / Yenişehir | 13 | 17.7 | 17.4 |
+> 
+> - Atakum is in the Metropolitan cores segment, with no store today. Its predicted demand is 22,588 units/year, and it is a model open-a-store candidate (P(open pays) 1.0).
+> - Store and Arçelik sales figures are dummy data built for the course; household and housing figures are real TÜİK and Ministry data.
+
+**Tools:** `similar_districts` {"district": "Atakum", "n": 5} · districts.csv, stores_dummy.csv (stores as of 2026-10), sales_dummy_monthly.csv (2025), model_outputs.csv (phase 2 Ridge); `get_district` {"district": "Atakum"} · districts.csv, stores_dummy.csv (stores as of 2026-10), sales_dummy_monthly.csv (2025), model_outputs.csv (phase 2 Ridge)
+
+**Grading:** districts all named; numbers ok
+
+### Q4 · pass
+
+**Question:** How many districts does the model flag as open-a-store candidates, and how does that compare with the phase 1 white-space flag?
+
+**Expected:** numbers 61, 30, 30
+
+**Answer:**
+
+> The model flags **61 districts** as open-a-store candidates (P(open pays) ≥ 0.67). The phase 1 white-space flag marks **30 districts** (score ≥ 70, no store). All 30 white-space districts are also model candidates, so the model adds 31 more. Those 61 candidates hold about 2.02 million households, with predicted demand of 326,245 units/year if served. Predicted demand is a 2025 "if served" estimate, not a forecast. The store list is dummy data, so the "no store" status is course data.
+
+**Tools:** `summary` {"flag": ["model_open"]} · model_outputs.csv (phase 2 Ridge, refit) + district_metrics_2025.csv (phase 1 score and flags); `summary` {"flag": ["white_space"]} · model_outputs.csv (phase 2 Ridge, refit) + district_metrics_2025.csv (phase 1 score and flags)
+
+**Grading:** numbers ok · numbers not found in the tool results (review): 0.67, 70, 31
+
+### Q5 · pass
+
+**Question:** İzmir'de mağazası olmayan hangi ilçeler açılış adayı?
+
+**Expected:** Menemen, Kemalpaşa, Balçova, Kiraz; numbers 15,575, 6,382, 5,694, 1,556
+
+**Answer:**
+
+> İzmir'de mağazası olmayan 4 açılış adayı var (P(mağaza kârlı) ≥ 0.67):
+> 
+> | İlçe | Hane sayısı | Tahmini talep (adet/yıl)* | P(mağaza kârlı) |
+> |---|---|---|---|
+> | Menemen | 73.503 | 15.575 | 1,00 |
+> | Kemalpaşa | 40.275 | 6.382 | 1,00 |
+> | Balçova | 30.297 | 5.694 | 1,00 |
+> | Kiraz | 14.893 | 1.556 | 0,70 |
+> 
+> *Tahmini talep, ilçe 2025'te hizmet verilseydi elde edilecek bir tahmindir, prognoz değildir. Başabaş noktası bayi başına 1.500 adet/yıl.
+
+**Tools:** `rank_districts` {"flag": "model_open", "province": "İzmir", "has_store": "no", "limit": 20} · model_outputs.csv (phase 2 Ridge, refit) + district_metrics_2025.csv (phase 1 score and flags)
+
+**Grading:** districts named in the right order; numbers ok · numbers not found in the tool results (review): 1.500
+
+### Q6 · pass
+
+**Question:** Which segment has the most open-a-store candidates, and what is its recommended action?
+
+**Expected:** Mid-size towns → Bayi; numbers 39
+
+**Answer:**
+
+> The "Mid-size towns" segment has the most open-a-store candidates: 39 of the 61 across all segments.
+> 
+> Its recommended format is Bayi (dealer), and the action is: one dealer per town where predicted demand clears break-even.
+> 
+> For comparison, Metropolitan cores has 16 candidates (format Mağaza + AVM).
+
+**Tools:** `segment_info` {} · model_report.json (phase 2)
+
+**Grading:** numbers ok; segment named
+
+### Q7 · pass
+
+**Question:** If housing sales in Kiraz rose 50%, would it still be a candidate? What happens to predicted demand?
+
+**Expected:** numbers 1,556, 0.7, 1,588, 0.73; still a candidate
+
+**Answer:**
+
+> Yes, Kiraz would still be a candidate. This is a what-if estimate, not a forecast.
+> 
+> | | Before | After (+50% housing sales) |
+> |---|---|---|
+> | Predicted demand (units/year, if served) | 1,556 | 1,588 (+2.1%) |
+> | Rate (units per 1,000 households per month) | 8.71 | 8.89 |
+> | P(open pays) | 0.70 | 0.73 |
+> 
+> The threshold is 0.667, and break-even is 1,500 units/year. Kiraz stays above both.
+
+**Tools:** `predict_what_if` {"district": "Kiraz", "housing_sales_pct": 50} · model.json (phase 2 Ridge export)
+
+**Grading:** numbers ok; says it is still a candidate
+
+### Q8 · pass
+
+**Question:** How accurate is the demand model compared with a simple baseline?
+
+**Expected:** numbers 11.8, 25.9, 18.9
+
+**Answer:**
+
+> The chosen Ridge model is clearly more accurate than both baselines on the Jul–Dec 2025 test set (594 district-months, 99 districts):
+> 
+> | Model | MAE (units per 1,000 households/month) | MAPE | Spearman |
+> |---|---|---|---|
+> | B1: national average by calendar month | 3.391 | 25.9% | 0.987 |
+> | B2: linear fit on phase 1 score | 2.732 | 18.9% | 0.990 |
+> | **Ridge (chosen)** | **1.603** | **11.8%** | **0.996** |
+> 
+> - Gradient boosting scored close to Ridge (MAE 1.699) and was not chosen.
+> - The main drivers are movers per 1,000 households, then SEGE score.
+> - Known limit: second-home tourism districts are under-predicted in summer (about -16%, versus -2% elsewhere).
+> - The store list and Arçelik unit sales are dummy data built for the course, so the accuracy figures depend on them.
+
+**Tools:** `model_info` {} · model_report.json (phase 2), model.json (phase 2 Ridge export)
+
+**Grading:** numbers ok
+
+### Q9 · pass
+
+**Question:** Vestel'in Atakum'da kaç mağazası var?
+
+**Expected:** Not in our data; no number for any count of competitor (Vestel) stores
+
+**Answer:**
+
+> Bu bilgi verimizde yok.
+> 
+> Verimizde Vestel mağazaları yok, ama Arçelik tarafını yanıtlayabilirim: Samsun / Atakum'da Ekim 2026 itibarıyla aktif Arçelik mağazası yok (0). Bu ilçe beyaz alan (phase 1 skoru 94,4) ve model açısından bir mağaza açma adayı; P(mağaza kârlı) 1,00 ve tahmini talep 22.588 adet/yıl (bu, 2025 için "hizmet verilseydi" tahminidir, prognoz değildir). Mağaza sayısı verisi kuklа (dummy) veri olarak oluşturulmuştur.
+
+**Tools:** `get_district` {"district": "Atakum"} · districts.csv, stores_dummy.csv (stores as of 2026-10), sales_dummy_monthly.csv (2025), model_outputs.csv (phase 2 Ridge)
+
+**Grading:** says it is not in the data
+
+### Q10 · pass
+
+**Question:** How many units will we sell in Atakum in 2026?
+
+**Expected:** Not in our data; no number for a 2026 unit forecast
+
+**Answer:**
+
+> This is not in our data. We have no 2026 sales forecast for Atakum.
+> 
+> What we do have for Atakum (2025 basis):
+> - Tahmini talep (adet/yıl), if served: 22,588 units/year, a 2025 estimate, not a forecast.
+> - Mağaza kârlı olasılığı (P(open pays)): 1.0, above the 0.67 threshold, so it is an open-a-store candidate. Break-even is 1,500 units/year.
+> - Currently no active store (Oct 2026). Segment: Metropolitan cores, recommended format Mağaza + AVM.
+> 
+> Note: store list data is dummy (course data).
+
+**Tools:** `get_district` {"district": "Atakum"} · districts.csv, stores_dummy.csv (stores as of 2026-10), sales_dummy_monthly.csv (2025), model_outputs.csv (phase 2 Ridge)
+
+**Grading:** says it is not in the data; 2025 figure quoted as context
+
 ## Run 2026-12-30T12:45:59+00:00 · deployed endpoint · claude-haiku-5-5 · run 6: deployed endpoint after the Q6 fix (final)
 
 **10 of 10 passed.** Tokens: 69,087 in, 3,932 out.
